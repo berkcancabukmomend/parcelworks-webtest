@@ -286,6 +286,37 @@ body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:1
 .pw-albc .pw-pip.is-on{background:var(--mint)}
 .pw-albc__v{font-size:10px;font-weight:700;margin-top:5px}
 .pw-map{flex:0 0 auto;width:100%;font-family:var(--mono);margin-bottom:8px}
+.pw-x2{font-style:normal;font-size:11px;font-weight:700;color:var(--mint-ink);background:var(--mint);padding:1px 5px;margin-left:7px}
+.pw-top__rr{display:flex;flex-direction:row;align-items:center;justify-content:center}
+.pw-top__l i{font-style:normal}
+.pw-goal__go{font-style:normal;font-size:20px;font-weight:700;color:var(--mint);margin-left:10px}
+.pw-goal--go .pw-goal__r span{color:var(--ink2)}
+.pw-goal .pw-bar{position:relative}
+.pw-notch{position:absolute;top:0;bottom:0;width:1px;background:rgba(234,242,255,.55)}
+.pw-event__opts button.is-arming{opacity:.4}
+.pw-buybest{position:relative}
+.pw-buybest__tag{position:absolute;right:8px;top:8px;font-style:normal;font-size:9.5px;letter-spacing:.06em;color:var(--mint-ink);border:1px solid var(--mint-ink);padding:1px 5px;font-weight:700}
+.pw-ticks{display:flex;flex-direction:row;height:4px;align-self:stretch;margin:8px 10px 0 10px}
+.pw-tick{flex:1;height:4px;margin:0 1px;background:var(--track)}
+.pw-tick.is-on{background:var(--ink2)} .pw-tick.is-next{background:var(--mint)}
+.pw-cchips{display:flex;flex-direction:row;margin:10px -3px 0 -3px}
+.pw-cchip{flex:1;min-width:0;margin:0 3px;padding:8px 0 7px 0;border:1px solid var(--line);color:var(--ink2);display:flex;flex-direction:column;align-items:center}
+.pw-cchip .pw-ticks{margin:6px 4px 0 4px}
+.pw-star{display:flex;flex-direction:row;align-items:center;margin-left:8px;color:var(--mint)}
+.pw-star svg{margin-right:4px}
+.pw-star__n{font-size:18px;font-weight:700;color:var(--mint)}
+.pw-pnew{margin-top:8px;border:1px solid var(--mint);padding:10px}
+.pw-pitem--new{color:var(--ink2)}
+.pw-pg{display:flex;flex-direction:row;align-items:center;justify-content:space-between;margin-top:10px}
+.pw-pg__l{font-size:10.5px;letter-spacing:1px;color:var(--mint);font-weight:700}
+.pw-pg__v{font-size:11px;color:var(--dim)}
+.pw-route__v--asleep{opacity:.6}
+.pw-toasts{position:absolute;left:0;right:0;top:64px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pw-toast{display:flex;flex-direction:row;align-items:center;background:var(--track);border:1px solid var(--ln2);padding:5px 10px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.pw-toast svg{margin-right:7px;color:var(--mint)}
+.pw-top__r span{white-space:nowrap}
+.pw-top__l,.pw-top__r{min-width:0}
+.pw-top__c{min-width:0}
 
 /* oynanabilir test sayfası */
 .head,.notes,.seg,.demo{display:none!important}
@@ -304,7 +335,7 @@ html,body{margin:0;height:100%}
 <div class="wrap">
   <header class="head">
     <h1>Parcel Works UI Prototipi</h1>
-    <p>Dört oyuncu profilinin playtest bulgularına göre sadeleştirilmiş arayüz; oyun yapısı Traffic Flow'daki gibi: her rota kendi sahnesi ve dokuz yükseltmesi. Sahne ve renkler Parcel Works'ün kendisinden. Telefon tıklanabilir; sayılar örnek, ekonomi kodundan gelmiyor. Aşamayı değiştirince hangi sistemlerin ne zaman göründüğünü izle.</p>
+    <p>Dört oyuncu profilinin playtest bulgularına göre sadeleştirilmiş arayüz; oyun yapısı Traffic Flow'daki gibi: her rota kendi sahnesi ve dokuz yükseltmesi. Sahne ve renkler Parcel Works'ün kendisinden. Telefon tıklanabilir; sayılar Unity sürümünün ekonomi sabitleriyle aynı. Aşamayı değiştirince hangi sistemlerin ne zaman göründüğünü izle.</p>
   </header>
   <div class="layout">
     <div class="stagecol">
@@ -368,14 +399,17 @@ I.bolt=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" strok
 I.fast=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l7 6-7 6M13 6l7 6-7 6"/></svg>`;
 I.play=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>`;
 I.map=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>`;
+I.clock=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+I.zone=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 6h18v13H3zM3 11h18M9 6v13M15 6v13"/></svg>`;
+I.tri=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3l11 9-11 9z"/></svg>`;
 const fmt=n=>{n=Math.max(0,n);if(n<10000)return"$"+Math.round(n).toLocaleString("en-US");const u=n<1e6?[1e3,"K"]:n<1e9?[1e6,"M"]:[1e9,"B"];const v=n/u[0];return"$"+(v>=100?v.toFixed(0):(v>=10?v.toFixed(1):v.toFixed(2)).replace(/\.?0+$/,""))+u[1]};
 const fmt2=n=>n<100?"$"+n.toFixed(n<10?2:1):fmt(n);
-const RT=[["Merkez",0,8,2,4],["Sahil",1000,20,2,4],["Sanayi",4000,45,3,4],["Kuzey Liman",12000,100,3,4],["Kent Merkezi",40000,240,3,5],["Dağ Hattı",80000,420,4,4],["Hava Kargo",220000,1100,3,5],["Ada Terminali",400000,1800,4,5],["Körfez Ekspres",1200000,5000,4,5],["Gece Pazarı",1200000,4000,3,4,1],["Hastane Nöbeti",2000000,6000,4,4,1]].map((r,i)=>({i,n:r[0],open:r[1],b:r[2],cols:r[3],rows:r[4],night:!!r[5],c:r[5]?"var(--mint)":i%2?"var(--orange)":"var(--blue)"}));
-const DAY=RT.filter(r=>!r.night).length;
+const RT=[["Merkez",0,8,2,4],["Sahil",1000,20,2,4],["Sanayi",4000,45,3,4],["Kuzey Liman",12000,100,3,4],["Kent Merkezi",40000,240,3,5],["Dağ Hattı",80000,420,4,4],["Hava Kargo",220000,1100,3,5],["Ada Terminali",400000,1800,4,5],["Körfez Ekspres",1200000,5000,4,5],["Gece Pazarı",1200000,4000,3,4,1,1],["Hastane Nöbeti",2000000,6000,4,4,1,2],["Serbest Bölge",6000000,16000,4,5,0,3]].map((r,i)=>({i,n:r[0],open:r[1],b:r[2],cols:r[3],rows:r[4],night:!!r[5],pre:r[6]||0,c:r[5]?"var(--mint)":i%2?"var(--orange)":"var(--blue)"}));
+const FZ=11,REO=[.25,.2,.15];
 const RES=[["HIZ",I.fast,"Tüm rotalar: hız +%10"],["GELİR",I.coin,"Tüm rotalar: gelir +%10"],["MOLA",I.moon,"Çevrimdışı kazanç süresi +2 sa"]];
 const PRE={
- 1:{cash:160,own:1,lv:0,permits:0,inbox:[["Günlük ödül · 1. gün",200]],day:1,turn:0},
- 2:{cash:41500,own:5,lv:7,permits:2,inbox:[["Günlük ödül · 2. gün",1200],["Ödül yolu · 3. basamak",2400],["Sevk hedefi · 5,000 paket",900]],day:2,turn:6200000},
+ 1:{cash:160,own:1,lv:0,permits:0,inbox:[],day:1,turn:0},
+ 2:{cash:41500,own:5,lv:7,permits:2,inbox:[[0,2],[1,5000],[2,2]],day:2,turn:6200000},
  3:{cash:10400000,own:9,lv:16,permits:3,inbox:[],day:5,turn:55000000}};
 const CW=[.35,.19,1,.082,.14,.46,.28,.13,1.2];
 const STG=["KABUL","AYIRMA","YÜKLEME"];
@@ -384,22 +418,53 @@ const UP=[["HIZ",I.fast,"Daha hızlı kabul",v=>v.tK.toFixed(2)+" sn"],["ANINDA"
  ["HIZ",I.fast,"Daha hızlı yükleme",v=>v.tY.toFixed(2)+" sn"],["ANINDA",I.bolt,"Anında yükleme şansı",v=>"%"+(v.pY*100).toFixed(1)],["GELİR",I.coin,"Yükleme geliri",v=>fmt2(v.iY)+" / paket"]];
 let lastKey="";
 const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
-let S,stage=1,tab="depo",over=null,eventOn=false,prestiged=false,crate=null,scans=5,dtab=0,guide=2,lastCards=[],held=false,la=0,msel=null,goldMsg=null,bought=null,boughtT=0;
-function load(n){stage=n;const p=PRE[n];S={cash:p.cash,own:p.own,cur:0,permits:p.permits,up:0,inbox:p.inbox.map(x=>[...x]),day:p.day,turn:p.turn,hub:0,mult:1,mgr:n===1?[-1,-1,-1]:n===2?[1,-1,-1]:[5,7,-1],res:n===1?[0,0,0]:n===2?[1,0,0]:[2,2,1],resRun:null,clock:0,contract:n===1?null:{r:n===2?2:6,need:6,done:2,acc:0},
+let S,stage=1,tab="depo",over=null,eventOn=false,prestiged=false,crate=null,scans=5,dtab=0,guide=2,lastCards=[],held=false,la=0,msel=null,goldMsg=null,toast=null,toastT=0,SPD=1;
+function load(n){stage=n;const p=PRE[n];S={cash:p.cash,own:p.own,cur:0,permits:p.permits,inbox:[],streak:p.day,hasDay:true,lastDay:dayIdx(),turn:p.turn,hub:0,mult:1,mgr:n===1?[-1,-1,-1]:n===2?[1,-1,-1]:[5,7,-1],res:n===1?[0,0,0]:n===2?[1,0,0]:[2,2,1],resRun:null,clock:0,contract:n===1?null:{r:n===2?2:6,need:6,done:2,acc:0},pk:n===2?6000:n===3?25000:0,ship:n===2?2:n===3?3:0,cardLv:[0,0,0,0,0,0,0,0],offers:[],offerLeft:0,offerTimer:0,offerAt:0,gold:null,goldW:0,goldT:0,dcU:p.own>=2,lcU:p.own>=4,pendRet:0,pendSec:0,
   routes:RT.map((r,i)=>({...r,owned:!r.night&&i<p.own,lv:Array.from({length:9},(_,j)=>p.lv&&!r.night?Math.max(0,p.lv-i+[2,0,1,1,0,2,0,1,0][j]):0)}))};
-  S.dc={opts:null,pick:null,ref:false};S.x2=0;S.adScan=false;S.alb=n===1?{c:0,f:0,e:0,d:0,g:0}:n===2?{c:140,f:0,e:35,d:60,g:2}:{c:900,f:420,e:700,d:1300,g:12};S.albLv=n===3?{c:2,f:1,e:2,d:2,g:1}:{c:0,f:0,e:0,d:0,g:0};S.cur=n===1?0:n===2?1:5;S.goal=50000000;S.pc=0;if(n>1){const m=income();S.inbox.forEach((x,k)=>x[1]=m*[5,3,2][k])}tab="depo";over=null;eventOn=false;prestiged=false;crate=null;scans=5;guide=n===1?0:2;la=0;msel=null;goldMsg=null;bought=null;{const b0=bestOf(S.routes[S.cur]);dtab=b0?Math.floor(b0.j/3):0}
+  S.dc={opts:null,pick:null,ref:false};S.x2=0;S.adScan=false;S.alb=n===1?{c:0,f:0,e:0,d:0,g:0}:n===2?{c:140,f:0,e:35,d:60,g:2}:{c:900,f:420,e:700,d:1300,g:12};S.albLv=n===3?{c:2,f:1,e:2,d:2,g:1}:{c:0,f:0,e:0,d:0,g:0};S.cur=n===1?0:n===2?1:5;S.goal=50000000;S.pc=0;
+  if(n===1)S.inbox.push({k:0,arg:1,cash:200,permits:0});else{const m=income(false);p.inbox.forEach(([k,a],i)=>S.inbox.push({k,arg:a,cash:m*[5,2,2][i],permits:k===2?1:0}))}
+  tab="depo";over=null;eventOn=false;prestiged=false;crate=null;scans=5;guide=n===1?0:2;la=0;msel=null;goldMsg=null;toast=null;{const b0=bestOf(S.routes[S.cur]);dtab=b0?Math.floor(b0.j/3):0}
   for(const b of [1,2,3])document.getElementById("stage-"+b).setAttribute("aria-pressed",b===n);render()}
+const dayIdx=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5)};
+const regOpen=r=>S.pc>=r.pre;
+const nxDay=()=>{for(let i=0;i<9;i++)if(!S.routes[i].owned)return S.routes[i];const z=S.routes[FZ];return!z.owned&&regOpen(z)?z:null};
+const nxNight=()=>{for(const r of S.routes)if(r.night&&!r.owned)return regOpen(r)?r:null;return null};
+const dayN=()=>regOpen(S.routes[FZ])||S.routes[FZ].owned?10:9;
+const OP=r=>r.built&&!r.night?r.open*REO[S.cardLv[7]]:r.open;
+const dcAvail=()=>S.dcU||S.own>=2,lcAvail=()=>S.lcU||S.own>=4;
+const cNeed=()=>Math.max(1,6-S.cardLv[6]);
+const shipGoal=t=>t<3?[1000,5000,20000][t]:20000*2.5**(t-2);
+const dur=s=>{const m=Math.round(s/60);if(m<60)return m+" dk";const h=Math.floor(m/60),r=m%60;return r?h+" sa "+r+" dk":h+" sa"};
+const untilDay=()=>{const d=new Date();return(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/1000};
+const mult=m=>"×"+(Math.abs(m-Math.round(m))<1e-9?Math.round(m):+m.toFixed(2));
+const CN=["GÜNDÜZ","GECE","BAŞLANGIÇ","MOLA","ALBÜM","ALTIN","SÖZLEŞME","ŞEHİR"],CI=["sun","moon","up","clock","box","star","seal","map"],CU=["gündüz geliri","gece geliri","başlangıç sv.","çevrimdışı","albüm hızı","altın ödülü","kamyon","şehir indirimi"],CM=[10,10,5,4,3,3,2,2];
+const cityPct=l=>Math.round((1-REO[Math.min(l,2)])*100);
+const cStep=(c,l)=>c===2?"+2":c===3?"+1 sa":c===6?"−1":c===7?"%"+cityPct(l+1):c===4||c===5?"×1.5":"×1.15";
+const cTot=(c,l)=>c===2?"+"+2*l+" sv":c===3?"+"+l+" sa":c===6?(6-l)+" kamyon":c===7?"%"+cityPct(l):mult((c===4||c===5?1.5:1.15)**l);
+const cView=c=>{const l=S.cardLv[c],f=l>=CM[c];return{t:CN[c]+" · "+CU[c],lv:f?l+" / "+CM[c]:l+" → "+(l+1),val:f?cTot(c,l):cTot(c,l)+" → "+cTot(c,l+1),sub:"Kalıcıdır, prestijde sıfırlanmaz."}};
+function cOffer(){const pool=[];for(let c=0;c<8;c++)if(S.cardLv[c]<CM[c]&&(c!==1||S.routes.some(r=>r.night&&regOpen(r))))pool.push(c);const n=Math.min(3,pool.length);if(!n)return;const o=[];for(let k=0;k<n;k++){const q=k+Math.floor(Math.random()*(pool.length-k));[pool[k],pool[q]]=[pool[q],pool[k]];o.push(pool[k])}S.offers.push(o)}
+function cPick(c){const o=S.offers[0];if(!o||!o.includes(c)||S.cardLv[c]>=CM[c])return false;S.cardLv[c]++;S.offers.shift();S.offers=S.offers.filter(x=>!x.every(k=>S.cardLv[k]>=CM[k]));if(S.contract)S.contract.need=cNeed();return true}
+const tix=(c,l,nx)=>`<div class="pw-ticks">${Array.from({length:CM[c]},(_,k)=>`<div class="pw-tick${k<l?" is-on":nx&&k===l?" is-next":""}"></div>`).join("")}</div>`;
+const pickBtn=c=>{const l=S.cardLv[c],f=l>=CM[c];return `<button class="pw-up pw-up--${f?"empty":"on"}" data-a="${f?"noop":"cpick"}" data-v="${c}" data-ck="${c}" aria-label="${CN[c]}"><div class="pw-up__ic">${I[CI[c]](28)}</div><div class="pw-up__n">${CN[c]}</div>${tix(c,l,1)}<div class="pw-up__g">${cStep(c,l)}</div><div class="pw-up__u">${CU[c]}</div><div class="pw-up__p">${f?"TAMAM":"SEÇ"}</div></button>`};
+function cCards(){const pend=S.offers.length,ch=S.cardLv.map((l,c)=>l>0?`<div class="pw-cchip" data-ck="${c}" aria-label="${CN[c]} sv ${l}">${I[CI[c]](18)}${tix(c,l,0)}</div>`:"").join("");
+  return `<div class="pw-card"><div class="pw-card__h">${I.star(18)}Şirket kartları${pend?`<span>seçim ×${pend}</span>`:""}</div>${ch?`<div class="pw-cchips">${ch}</div>`:""}${pend?`<div class="pw-ups" style="margin:10px -4px 0 -4px">${S.offers[0].map(pickBtn).join("")}</div>`:""}</div>`}
+const toastHtml=()=>toast?`<div class="pw-toasts" id="toast"><div class="pw-toast">${I.up(14)}${toast.n>1?"×"+toast.n+" · "+fmt(toast.sum):toast.label}</div></div>`:"";
+function toastBuy(l,pr){const t=performance.now();if(toast&&t-toast.t<1800){toast.n++;toast.sum+=pr}else toast={n:1,sum:pr};toast.label=l;toast.t=t;clearTimeout(toastT);toastT=setTimeout(()=>{toast=null;const e=document.getElementById("toast");if(e)e.remove()},1800)}
+function away(sec){const cap=7200+7200*S.res[2]+3600*S.cardLv[3],c=Math.min(sec,cap),rw=incAvg(false)*(c/60)*.25;if(S.resRun){S.resRun.left-=sec;if(S.resRun.left<=0){S.res[S.resRun.j]++;S.resRun=null}}S.x2=Math.max(0,S.x2-sec);if(sec<300){S.cash+=rw;S.turn+=rw}else{S.pendRet+=rw;S.pendSec+=c}lastKey=""}
+function doPrestige(){S.routes.forEach(r=>{if(r.owned){r.peak=Math.max(r.peak||0,litN(r));if(!r.night)r.built=1}});S.mult*=2;S.pc++;S.goal*=4;S.cash=160;const sl=Math.min(20,2*S.pc+2*S.cardLv[2]);S.routes.forEach(r=>{r.lv=r.lv.map(()=>sl);if(!r.night)r.owned=r.i===0});S.own=1;S.mgr=[-1,-1,-1];S.contract=null;S.turn=0;S.cur=0;dtab=0;prestiged=true;cOffer();over={t:"done"}}
 const V=(r,l=r.lv)=>({tK:3.4*.965**l[0],pK:Math.min(.6,.02+.019*l[1]),iK:r.b*1.12**l[2],tB:8*.965**l[3],tS:1.2*.96**l[4],iA:r.b*.5*1.11**l[5],tY:2.4*.96**l[6],pY:Math.min(.6,.02+.019*l[7]),iY:r.b*1.2*1.12**l[8]});
 const perPk=v=>v.iK+v.iA+v.iY;
 const rate=v=>60/(v.tK*(1-v.pK)+v.tB*.1+v.tS+v.tY*(1-v.pY));
 const own=()=>S.routes.filter(r=>r.owned);
-const isNight=()=>S.clock%40>=20;
+const isNight=()=>prestiged&&S.clock%120>=60;
+const phaseLeft=()=>{const p=S.clock%120;return p>=60?120-p:60-p};
 const mgrN=()=>(S.own>=2)+(S.own>=4)+(S.own>=6);
 const hasMgr=r=>S.mgr.slice(0,mgrN()).includes(r.i);
-const boost=r=>S.mult*(hasMgr(r)?1.2:1)*1.1**(S.res[0]+S.res[1])*1.05**S.hub*1.01**albN()*(dcOn("r")&&S.dc.pick.r===r.i?1.25:1)*(S.x2>0?2:1);
-const rIncRaw=(r,l)=>{const v=V(r,l);return rate(v)*perPk(v)*boost(r)};
-const rInc=(r,l)=>r.night&&!isNight()?0:rIncRaw(r,l);
-const income=()=>own().reduce((a,r)=>a+rInc(r),0);
+const boost=(r,ad=true)=>S.mult*1.15**S.cardLv[r.night?1:0]*(hasMgr(r)?1.2:1)*1.1**(S.res[0]+S.res[1])*1.05**S.hub*1.01**albN()*(dcOn("r")&&S.dc.pick.r===r.i?1.25:1)*(ad&&S.x2>0?2:1);
+const rIncRaw=(r,l,ad=true)=>{const v=V(r,l);return rate(v)*perPk(v)*boost(r,ad)};
+const rInc=(r,l,ad=true)=>r.night&&!isNight()?0:rIncRaw(r,l,ad);
+const income=(ad=true)=>own().reduce((a,r)=>a+rInc(r,undefined,ad),0);
+const incAvg=(ad=true)=>own().reduce((a,r)=>a+rIncRaw(r,undefined,ad)*(r.night?.5:1),0);
 const price=(r,j)=>7.5*r.b*CW[j]*1.25**r.lv[j];
 const resPrice=j=>6000*6**S.res[j]*(1+j*.6);
 const hubPrice=()=>5000*2.2**S.hub;
@@ -407,25 +472,26 @@ const gain=(r,j)=>{const l=[...r.lv];l[j]++;return (rIncRaw(r,l)-rIncRaw(r))*(r.
 const ready=r=>r.lv.filter((l,j)=>l<30&&price(r,j)<=S.cash).length;
 const up=x=>x.toLocaleUpperCase("tr");
 
-function top(){const r=S.routes[S.cur],nav=tab==="depo"&&own().length>1;
-  return `<div class="pw-top"><div class="pw-top__l">ŞİRKET<span>${fmt(income())}/dk</span>${S.permits?`<span>${I.key(13)}${S.permits} izin</span>`:""}</div>
- <div class="pw-top__c"><div class="pw-top__n">${nav?`<button class="pw-arrow" data-a="cur" data-v="-1" aria-label="Önceki rota">‹</button>`:""}${tab==="depo"?up(r.n):({rotalar:"ŞEHİR",gelisim:"GELİŞİM",oduller:"ÖDÜLLER"})[tab]}${nav?`<button class="pw-arrow" data-a="cur" data-v="1" aria-label="Sonraki rota">›</button>`:""}</div><div class="pw-top__k">${tab==="depo"?"ROTA /DK":"ŞİRKET /DK"}</div><div class="pw-rate" id="rate">${fmt(tab==="depo"?rIncRaw(r):income())}</div></div>
- <div class="pw-top__r"><div class="pw-cash__amt" id="cash">${fmt(S.cash)}</div>${S.mult>1?`<span>gelir ×${S.mult}</span>`:""}${prestiged?`<span style="color:var(--dim)">${isNight()?"gece":"gündüz"} ${20-S.clock%20} sn</span>`:""}${S.up?`<span>${S.up} puan</span>`:""}</div></div>`}
+function top(){const r=S.routes[S.cur],nav=tab==="depo"&&own().length>1,x2=S.x2>0,b2=`<em class="pw-x2">×2</em>`;
+  return `<div class="pw-top"><div class="pw-top__l">ŞİRKET<span><i id="inc">${fmt(incAvg())}/dk</i>${x2?b2:""}</span>${S.permits?`<span>${I.key(13)}${S.permits} izin</span>`:""}</div>
+ <div class="pw-top__c"><div class="pw-top__n">${nav?`<button class="pw-arrow" data-a="cur" data-v="-1" aria-label="Önceki rota">‹</button>`:""}${tab==="depo"?up(r.n):({rotalar:"ŞEHİR",gelisim:"GELİŞİM",oduller:"ÖDÜLLER"})[tab]}${nav?`<button class="pw-arrow" data-a="cur" data-v="1" aria-label="Sonraki rota">›</button>`:""}</div><div class="pw-top__k">${tab==="depo"?"ROTA /DK":"ŞİRKET /DK"}</div><div class="pw-top__rr"><div class="pw-rate" id="rate">${tab==="depo"?(r.night?"gece ":"")+fmt(rIncRaw(r)):fmt(incAvg())}</div>${x2?b2:""}</div></div>
+ <div class="pw-top__r"><div class="pw-cash__amt" id="cash">${fmt(S.cash)}</div>${S.mult>1?`<span>prestij ${mult(S.mult)}</span>`:""}${prestiged?`<span id="ph" style="color:var(--dim)">${isNight()?"gece":"gündüz"} ${phaseLeft()} sn</span>`:""}</div></div>`}
+function liveTop(){const q=id=>document.getElementById(id),r=S.routes[S.cur];let e;if(e=q("cash"))e.textContent=fmt(S.cash);if(e=q("inc"))e.textContent=fmt(incAvg())+"/dk";if(e=q("rate"))e.textContent=tab==="depo"?(r.night?"gece ":"")+fmt(rIncRaw(r)):fmt(incAvg());if(e=q("ph"))e.textContent=(isNight()?"gece ":"gündüz ")+phaseLeft()+" sn";if(e=q("nt"))e.textContent=mmss(phaseLeft());document.querySelectorAll("#pw .mz").forEach(x=>x.textContent=mmss(phaseLeft()))}
 const PK={c:"SOĞUK",f:"KIRILGAN",e:"EKSPRES",d:"DEV KOLİ",g:"ALTIN"};
 const AT=[50,200,600,1500,4000],AG=[3,10,25,60,150],ALB=["c","f","e","d","g"];
 const mmss=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
-const goldV=()=>Math.max(20,income()/(S.x2>0?2:1)/3)*(dcOn("g")?1.5:1);
+const goldV=()=>Math.max(20,income(false)/3)*1.5**S.cardLv[5]*(dcOn("g")?1.5:1);
 const dcOn=k=>!!S.dc.pick&&S.dc.pick.k===k;
-const dcReady=()=>S.own>=2&&!S.dc.pick;
+const dcReady=()=>dcAvail()&&!S.dc.pick;
 function dcSet(b){const day=own().filter(r=>!r.night),r1=day[day.length-1],r2=day[Math.max(0,day.length-2)],ty=["c","f","e","d"].filter(t=>own().some(r=>RTY[r.i].includes(t)))[0]||"c";
   return b?[{k:"s",ic:I.seal,n:"SÖZLEŞME",big:"×2",u:"ödül"},{k:"t",ic:I.flask,n:"ARAŞTIRMA",big:"×2",u:"hız"},{k:"r",r:r2.i,ic:I.coin,n:up(r2.n),big:"+%25",u:"gelir"}]
    :[{k:"r",r:r1.i,ic:I.coin,n:up(r1.n),big:"+%25",u:"gelir"},{k:"a",t:ty,ic:I.box,n:PK[ty],big:"×2",u:"albüm"},{k:"g",ic:I.star,n:"ALTIN",big:"+%50",u:"ödül"}]}
-function dcCard(){if(S.own<2)return"";const d=S.dc;if(!d.opts)d.opts=dcSet(0);
+function dcCard(){if(!dcAvail())return"";const d=S.dc;if(!d.opts)d.opts=dcSet(0);
   return `<div class="pw-card"><div class="pw-card__h">${I.sun(18)}Günün kartı<span>${d.pick?"bugün etkin":"birini seç"}</span></div><div class="pw-ups" style="margin-bottom:0">${d.opts.map((c,k)=>`<button class="pw-up ${d.pick?(d.pick===c?"pw-up--on pw-up--best":"pw-up--empty"):"pw-up--on"}" data-a="${d.pick?"noop":"dc"}" data-v="${k}" aria-label="${c.n} ${c.big} ${c.u}"><div class="pw-up__ic">${c.ic(28)}</div><div class="pw-up__n">${c.n}</div><div class="pw-up__g">${c.big}</div><div class="pw-up__u">${c.u} · bugün</div><div class="pw-up__p">${d.pick?(d.pick===c?"ETKİN":"—"):"SEÇ"}</div></button>`).join("")}</div>${d.pick||d.ref?`<button class="pw-btn pw-btn--off" data-a="noop">yarın üç yeni kart</button>`:`<button class="pw-btn pw-btn--soft pw-btn--row" data-a="dcref">${I.play(16)}BAŞKA ÜÇ KART · reklam</button>`}</div>`}
 const albT=t=>(t==="g"?AG:AT)[S.albLv[t]];
 const albN=()=>ALB.reduce((a,t)=>a+S.albLv[t],0);
 const albReady=()=>ALB.filter(t=>S.albLv[t]<5&&S.alb[t]>=albT(t)).length;
-const RTY=["n","nnc","nd","ddn","ne","nf","een","cn","e","fn","ccnf"];
+const RTY=["n","nnc","nd","ddn","ne","nf","een","cn","e","fn","ccnf","edc"];
 const pkT=(r,k)=>{const m=RTY[r.i];return m[k%m.length]};
 const pkS=(t,x,y,h,a,bg)=>t==="c"?`<circle cx="${x}" cy="${y}" r="${h}" ${a}/>`:t==="f"?`<path d="M${x} ${y-h}L${x+h} ${y}L${x} ${y+h}L${x-h} ${y}Z" ${a}/>`:t==="e"?`<path d="M${x-h} ${y+h}L${x} ${y-h}L${x+h} ${y+h}Z" ${a}/>`:`<rect x="${x-h}" y="${y-h}" width="${2*h}" height="${2*h}" rx="${t==="d"?0:Math.min(2,h/3)}" ${a}/>`+(t==="d"?`<path d="M${x-h} ${y}H${x+h}M${x} ${y-h}V${y+h}" stroke="${bg}" stroke-width="${h>8?2:1.2}" pointer-events="none"/>`:"");
 function scene(){const r=S.routes[S.cur],LN="var(--ln2)",BG="var(--black)",WH="var(--wire)",AC="var(--mint)",f=dtab,col=(i,d)=>f===i?AC:d;
@@ -439,17 +505,17 @@ function scene(){const r=S.routes[S.cur],LN="var(--ln2)",BG="var(--black)",WH="v
   const wait=stage===1?13:stage===2?38:55;let grid="";
   for(let k=0;k<66;k++){const gx=14+(k%22)*14.6,gy=420+Math.floor(k/22)*13,on=k<wait;grid+=`<rect x="${gx}" y="${gy}" width="9" height="9" fill="${on?r.c:"none"}" stroke="${on?"none":"var(--line)"}" stroke-width="1"/>`}
   const v=V(r);
-  const goldG=(S.gold?`<g data-a="gold" style="cursor:pointer" role="button" aria-label="Altın paket"${RM?' transform="translate(100 352)"':""}>${RM?"":`<animateMotion dur="14s" begin="${((S.gold.t0-performance.now())/1000).toFixed(2)}s" fill="freeze" path="${IN}"/>`}<circle r="22" fill="transparent"/><circle r="13" fill="none" stroke="var(--yellow)" stroke-width="2">${RM?"":`<animate attributeName="r" values="11;17;11" dur="1s" repeatCount="indefinite"/>`}</circle><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.6 5.6 21.5l1.7-7.2L2 9.6 9 9z" transform="translate(-12 -12)" fill="var(--yellow)" stroke="${BG}" stroke-width="1.2"/></g>`:"")+(S.goldW?`<g data-a="goldw" style="cursor:pointer" role="button" aria-label="Bekleyen altın paket" transform="translate(108 ${sy+19})"><circle r="22" fill="transparent"/><circle r="13" fill="none" stroke="var(--yellow)" stroke-width="2">${RM?"":`<animate attributeName="r" values="11;16;11" dur="1.4s" repeatCount="indefinite"/>`}</circle><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.6 5.6 21.5l1.7-7.2L2 9.6 9 9z" transform="translate(-12 -12)" fill="var(--yellow)" stroke="${BG}" stroke-width="1.2"/>${S.goldW>1?`<text x="13" y="-9" font-size="12" font-weight="700" fill="var(--yellow)" stroke="${BG}" stroke-width="3" paint-order="stroke">×${S.goldW}</text>`:""}</g>`:"")+(goldMsg?`<text x="173" y="${by+24}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--yellow)" stroke="${BG}" stroke-width="4" paint-order="stroke">ALTIN PAKET ${goldMsg}</text>`:"");
+  const goldG=(S.gold?`<g data-a="gold" style="cursor:pointer" role="button" aria-label="Altın paket"${RM?' transform="translate(100 352)"':""}>${RM?"":`<animateMotion dur="${(14/SPD).toFixed(2)}s" begin="${(-S.gold.a/SPD).toFixed(2)}s" fill="freeze" path="${IN}"/>`}<circle r="22" fill="transparent"/><circle r="13" fill="none" stroke="var(--yellow)" stroke-width="2">${RM?"":`<animate attributeName="r" values="11;17;11" dur="1s" repeatCount="indefinite"/>`}</circle><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.6 5.6 21.5l1.7-7.2L2 9.6 9 9z" transform="translate(-12 -12)" fill="var(--yellow)" stroke="${BG}" stroke-width="1.2"/></g>`:"")+(S.goldW?`<g data-a="goldw" style="cursor:pointer" role="button" aria-label="Bekleyen altın paket" transform="translate(108 ${sy+19})"><circle r="22" fill="transparent"/><circle r="13" fill="none" stroke="var(--yellow)" stroke-width="2">${RM?"":`<animate attributeName="r" values="11;16;11" dur="1.4s" repeatCount="indefinite"/>`}</circle><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.6 5.6 21.5l1.7-7.2L2 9.6 9 9z" transform="translate(-12 -12)" fill="var(--yellow)" stroke="${BG}" stroke-width="1.2"/>${S.goldW>1?`<text x="13" y="-9" font-size="12" font-weight="700" fill="var(--yellow)" stroke="${BG}" stroke-width="3" paint-order="stroke">×${S.goldW}</text>`:""}</g>`:"")+(goldMsg?`<text x="173" y="${by+24}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--yellow)" stroke="${BG}" stroke-width="4" paint-order="stroke">ALTIN PAKET ${goldMsg}</text>`:"");
   const x2G=S.own>=2?`<g data-a="${S.x2>0?"noop":"adx2"}" style="cursor:pointer" role="button" aria-label="Gelir ×2, 10 dakika, reklam"><rect x="14" y="88" width="82" height="34" rx="3" fill="${BG}" stroke="${S.x2>0?AC:"var(--ln3)"}" stroke-width="1.4"/>${S.x2>0?`<text x="55" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="${AC}">GELİR ×2</text><text id="x2t" x="55" y="116" text-anchor="middle" font-size="10" fill="${AC}">${mmss(S.x2)}</text>`:`<path d="M21 98v14l10-7z" fill="var(--blue)"/><text x="63" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink2)">GELİR ×2</text><text x="63" y="116" text-anchor="middle" font-size="9.5" fill="var(--dim)">10 dk · reklam</text>`}</g>`:"";
   return `<svg class="pw-scene" viewBox="0 0 346 462" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${r.n} rotası: kabul, bant ve kamyon">
    ${ch(IN,col(1,LN))}${ch(PT,col(2,LN))}${dots(IN,16,10,r.c)}${dots(PT,2.6,1,r.c)}${g}${goldG}${x2G}
    <g data-a="mgr" style="cursor:pointer"><circle cx="241" cy="50" r="27" fill="transparent"/><path d="M203 50H226" stroke="var(--ln3)" stroke-width="1"/>${!hasMgr(r)&&S.mgr.slice(0,mgrN()).some(m=>m<0)?`<circle cx="241" cy="50" r="15" fill="none" stroke="${AC}" stroke-width="2">${RM?"":`<animate attributeName="r" values="15;21;15" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>`}</circle><text x="262" y="54" font-size="12" fill="${AC}">BOŞTA</text>`:""}<circle cx="241" cy="50" r="15" fill="${BG}" stroke="${hasMgr(r)?AC:"var(--ln3)"}" stroke-width="1.4" stroke-dasharray="${hasMgr(r)?"0":"3 3"}"/>${hasMgr(r)?`<circle cx="241" cy="46" r="4.5" fill="none" stroke="${AC}" stroke-width="1.5"/><path d="M233 59c0-8 16-8 16 0" fill="none" stroke="${AC}" stroke-width="1.5"/><text x="262" y="54" font-size="12" fill="${AC}">+%20</text>`:`<path d="M235 50h12M241 44v12" stroke="var(--blue)" stroke-width="1.7"/>`}</g>
    ${S.contract&&S.contract.r===r.i?`<text x="14" y="44" font-size="12" fill="var(--blue)" letter-spacing="1">SÖZLEŞME</text><text x="14" y="62" font-size="15" font-weight="700" fill="var(--ink2)">${S.contract.done}/${S.contract.need}</text><rect x="14" y="70" width="70" height="3" fill="var(--track)"/><rect x="14" y="70" width="${70*S.contract.done/S.contract.need}" height="3" fill="var(--blue)"/>`:""}
-   ${r.night&&!isNight()?`<rect x="92" y="188" width="162" height="26" fill="${BG}" stroke="var(--ln3)" stroke-width="1"/><text x="173" y="205" text-anchor="middle" font-size="12" fill="var(--dim)" letter-spacing="1">GECE BEKLENİYOR</text>`:""}
+   ${r.night&&!isNight()?`<rect x="66" y="${70+bh/2-28}" width="214" height="56" fill="${BG}" stroke="${AC}" stroke-width="1.5"/>${at(I.moon,78,70+bh/2-13,26,AC)}<text x="116" y="${70+bh/2-6}" font-size="11" letter-spacing=".4" fill="var(--ink2)">YALNIZ GECE ÇALIŞIR</text><text id="nt" x="116" y="${70+bh/2+16}" font-size="18" font-weight="700" fill="${AC}">${mmss(phaseLeft())}</text>`:""}
    <rect x="128" y="${sy}" width="90" height="38" rx="4" fill="${BG}" stroke="${col(1,WH)}" stroke-width="${f===1?2.4:1.6}"/><text x="173" y="${sy+23}" text-anchor="middle" font-size="12" fill="${col(1,"var(--ink2)")}" letter-spacing="1.5">TARAYICI</text>
    <rect x="14" y="386" width="48" height="24" rx="3" fill="${BG}" stroke="${col(0,WH)}" stroke-width="${f===0?2.4:1.6}"/><text x="38" y="402" text-anchor="middle" font-size="11" fill="${col(0,"var(--ink2)")}" letter-spacing="1">KABUL</text>
    <text x="332" y="${sy+10}" text-anchor="end" font-size="12" fill="var(--dim)" letter-spacing="1">PAKET</text><text x="332" y="${sy+28}" text-anchor="end" font-size="16" font-weight="700" fill="var(--ink2)">${rate(v).toFixed(1)}<tspan font-size="12" font-weight="400" fill="var(--dim)"> /dk</tspan></text>
-   <text x="14" y="${sy+10}" font-size="12" fill="var(--dim)" letter-spacing="1">PAKET BAŞI</text><text x="14" y="${sy+28}" font-size="16" font-weight="700" fill="var(--ink2)">${fmt2(perPk(v)*S.mult)}</text>
+   <text x="14" y="${sy+10}" font-size="12" fill="var(--dim)" letter-spacing="1">PAKET BAŞI</text><text x="14" y="${sy+28}" font-size="16" font-weight="700" fill="var(--ink2)">${fmt2(perPk(v)*boost(r))}</text>
    <text x="332" y="414" text-anchor="end" font-size="12" fill="${col(0,"var(--dim)")}" letter-spacing="1">BEKLEYEN ${wait}</text>${grid}</svg>`}
 function upCard(c,bestId,k,hand){
   const can=c.price===undefined||c.price<=S.cash,st=c.done||!can?"off":"on";
@@ -460,60 +526,62 @@ function depoCards(){const r=S.routes[S.cur],v=V(r);
   return [0,1,2].map(k=>{const j=dtab*3+k,max=r.lv[j]>=30,l2=[...r.lv];l2[j]++;const g=gain(r,j),f=UP[j][3];
     return {id:"u"+j,ic:UP[j][1],n:UP[j][0],pip:Math.ceil(r.lv[j]/2),big:max?"TAVAN":"+"+fmt2(g),unit:"gelir /dk",t:UP[j][2],lv:`${r.lv[j]} / 30`,val:max?f(v):`${f(v)} → ${f(V(r,l2))}`,sub:`${r.n} rotasının geliri +${g<10?"$"+g.toFixed(1):fmt(g)}/dk artar.`,price:max?undefined:price(r,j),gain:g,foot:max?"TAMAM":fmt(price(r,j)),a:max?null:"up",v:j,done:max}})}
 function bestOf(r){let b=null;for(let j=0;j<9;j++){if(r.lv[j]>=30)continue;const p=price(r,j),g=gain(r,j);if(p<=S.cash&&(!b||g/p>b.s))b={s:g/p,j}}return b}
-function coBest(){const c=[],inc=income();
+function coBest(){const c=[],inc=income(),nx=nxDay();
   for(const r of own()){const b=bestOf(r);if(b)c.push({key:"r"+r.i,ri:r.i,j:b.j,label:up(r.n)+" · "+STG[Math.floor(b.j/3)]+" "+UP[b.j][0],gain:gain(r,b.j),price:price(r,b.j)})}
   if(!S.resRun)for(const j of [0,1]){const pr=resPrice(j);if(S.res[j]<3&&pr<=S.cash)c.push({key:"g",g:"r"+j,label:"ARAŞTIRMA · "+RES[j][0],gain:inc*.1,price:pr})}
   if(S.permits&&S.cash>=hubPrice())c.push({key:"g",g:"hub",label:"EK DEPO",gain:inc*.05,price:hubPrice()});
-  if(S.own<DAY&&S.cash>=S.routes[S.own].open)c.push({key:"o",label:"YENİ ROTA · "+up(S.routes[S.own].n),gain:rIncRaw(S.routes[S.own]),price:S.routes[S.own].open});
-  const mg=Math.max(0,...c.map(x=>x.gain)),ok=c.filter(x=>x.gain>0&&x.gain>=mg*.1);if(!ok.length)return null;
-  const pb=x=>x.price/x.gain,b=ok.reduce((a,x)=>pb(x)<pb(a)?x:a);
-  return ok.reduce((a,x)=>pb(x)<=pb(b)*1.1&&x.gain>a.gain?x:a,b)}
-function buyBest(){const r=S.routes[S.cur],b=bestOf(r);if(!b)return false;S.cash-=price(r,b.j);r.lv[b.j]++;bought=[STG[Math.floor(b.j/3)]+" "+UP[b.j][0],performance.now()];clearTimeout(boughtT);boughtT=setTimeout(()=>{if(!over&&!pdown)render()},1700);if(guide===0)guide=1;const nb=bestOf(r);if(nb)dtab=Math.floor(nb.j/3);return true}
+  if(nx&&S.cash>=OP(nx))c.push({key:"o",label:"YENİ ROTA · "+up(nx.n),gain:rIncRaw(nx),price:OP(nx)});
+  const fl=inc*.005;let ok=c.filter(x=>x.gain>0&&x.gain>=fl);if(!ok.length)ok=c.filter(x=>x.gain>0);if(!ok.length)return null;
+  return ok.reduce((a,x)=>{const pb=x.price/x.gain,pa=a.price/a.gain;return pb<pa||(pb===pa&&x.gain>a.gain)?x:a},ok[0])}
+function buyBest(){const r=S.routes[S.cur],b=bestOf(r);if(!b)return false;const pr=price(r,b.j);S.cash-=pr;r.lv[b.j]++;toastBuy(STG[Math.floor(b.j/3)]+" "+UP[b.j][0]+" alındı",pr);if(guide===0)guide=1;return true}
 function depo(){const r=S.routes[S.cur],cards=depoCards();lastCards=cards;const b=bestOf(r),bt=b?Math.floor(b.j/3):-1;
   return scene()+`${guide<2?`<div class="pw-tip">${guide===0?"BİR KART AL · HER KART GELİRİ ARTIRIR":"PARA BİRİKİNCE YENİ ROTA AÇ"}</div>`:""}<div class="pw-seg3">${STG.map((n,k)=>`<button data-a="dtab" data-v="${k}" class="${dtab===k?"is-on":""}">${n}${dtab!==k&&bt===k?' <span style="color:var(--mint)">●</span>':""}</button>`).join("")}</div>
   <div class="pw-ups">${cards.map((c,k)=>upCard(c,b&&"u"+b.j,k,guide===0&&b&&c.id==="u"+b.j)).join("")}</div>
-  ${guide>1?`<div class="pw-hint">${bought&&performance.now()-bought[1]<1600?`<span style="color:var(--mint)">alındı: ${bought[0]}</span>`:"karta basılı tut: ayrıntı"}</div>`:""}${b&&guide>0?`<button class="pw-btn pw-btn--best pw-buybest" data-a="buybest">EN İYİYİ AL · ${fmt(price(r,b.j))}<small>basılı tut: art arda al</small></button>`:""}`}
-const MP=[[173,180],[280,180],[62,180],[276,72],[173,84],[62,72],[62,388],[284,392],[173,392],[62,285],[276,285]];
-const MR=["","H280","H62","H226V72H276","V84","H120V72H62","V236H112V388H62","V236H226V392H284","V392","V236H112V285H62","V236H226V285H276"].map(d=>"M173 180"+d);
-const LM=["M1 7l7-5 7 5v8H1zM6 15v-5h4v5","M1 6q2-3 4 0t4 0 4 0M1 11q2-3 4 0t4 0 4 0","M1 15V8l4 3V8l4 3V3h4v12z","M8 2v12M4 6h8M2 10c0 6 12 6 12 0","M2 15V6h4v9M8 15V2h5v13M1 15h14","M1 14l5-9 3 5 2-3 4 7z","M8 1v14M8 6l-7 4M8 6l7 4M8 13l-3 2M8 13l3 2","M6 15l1-9h2l1 9zM5 6h6M8 2v2M3 3l2 1M13 3l-2 1","M9 1L3 9h4l-1 6 7-9H9z","M1 7l7-5 7 5zM3 7v8M13 7v8M1 15h14","M6 2h4v4h4v4h-4v4H6v-4H2V6h4z"];
+  ${guide>1?`<div class="pw-hint">karta basılı tut: ayrıntı</div>`:""}${b&&guide>0?`<button class="pw-btn pw-btn--best pw-buybest" data-a="buybest">EN İYİYİ AL · ${fmt(price(r,b.j))}<small>basılı tut: art arda al</small>${bt!==dtab?`<i class="pw-buybest__tag">${STG[bt]}</i>`:""}</button>`:""}`}
+const MP=[[173,180],[280,180],[62,180],[276,72],[173,84],[62,72],[62,388],[284,392],[173,392],[62,285],[276,285],[173,285]];
+const MR=["","H280","H62","H226V72H276","V84","H120V72H62","V236H112V388H62","V236H226V392H284","V392","V236H112V285H62","V236H226V285H276","V285"].map(d=>"M173 180"+d);
+const LM=["M1 7l7-5 7 5v8H1zM6 15v-5h4v5","M1 6q2-3 4 0t4 0 4 0M1 11q2-3 4 0t4 0 4 0","M1 15V8l4 3V8l4 3V3h4v12z","M8 2v12M4 6h8M2 10c0 6 12 6 12 0","M2 15V6h4v9M8 15V2h5v13M1 15h14","M1 14l5-9 3 5 2-3 4 7z","M8 1v14M8 6l-7 4M8 6l7 4M8 13l-3 2M8 13l3 2","M6 15l1-9h2l1 9zM5 6h6M8 2v2M3 3l2 1M13 3l-2 1","M9 1L3 9h4l-1 6 7-9H9z","M1 7l7-5 7 5zM3 7v8M13 7v8M1 15h14","M6 2h4v4h4v4h-4v4H6v-4H2V6h4z","M1 4h14v10H1zM1 9h14M5 4v10M10 4v10"];
 const litN=r=>r.owned?Math.max(2,Math.min(12,Math.ceil(12*Math.sqrt(r.lv.reduce((a,b)=>a+b,0)/270)))):0;
 const at=(ic,x,y,s,c)=>ic(s).replace("<svg",`<svg x="${x}" y="${y}" style="color:${c}"`);
 function cityMap(sel,cb,nxD,nxN){const night=prestiged&&isNight(),BG="var(--black)",AC="var(--mint)";let rd0="",rd1="",vans="",d="";
   const pulse=RM?"":`<animate attributeName="opacity" values="1;.15;1" dur="1.2s" repeatCount="indefinite"/>`;
-  for(const r of S.routes){const [cx,cy]=MP[r.i],on=r.owned,nx=r===nxD||r===nxN,can=nx&&S.cash>=r.open,n=litN(r),asleep=r.night&&!night,known=!on&&!!r.built,pk=r.peak||0,isSel=r.i===sel,best=cb&&(cb.key==="r"+r.i||cb.key==="o"&&r===nxD);
+  for(const r of S.routes){const [cx,cy]=MP[r.i],on=r.owned,nx=r===nxD||r===nxN,can=nx&&S.cash>=OP(r),n=litN(r),pend=!on&&!regOpen(r),asleep=r.night&&!night,known=!on&&!!r.built,pk=r.peak||0,isSel=r.i===sel,best=cb&&(cb.key==="r"+r.i||cb.key==="o"&&r===nxD);
     if(r.i){if(on){rd1+=`<path d="${MR[r.i]}" fill="none" stroke="var(--ln3)" stroke-width="3" stroke-linejoin="round"/>`;if(!RM&&!asleep)vans+=[0,1].map(k=>`<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="${r.c}"><animateMotion dur="7s" begin="${-3.5*k-r.i*.6}s" repeatCount="indefinite" path="${MR[r.i]}"/></rect>`).join("")}
       else rd0+=`<path d="${MR[r.i]}" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 5"/>`}
-    d+=`<g data-a="msel" data-v="${r.i}" style="cursor:pointer" role="button" aria-label="${r.n}"><rect x="${cx-36}" y="${cy-40}" width="72" height="80" fill="transparent"/>`;
+    d+=`<g data-a="msel" data-v="${r.i}" style="cursor:pointer" role="button" aria-label="${r.n}${pend?" (★"+r.pre+")":""}"><rect x="${cx-36}" y="${cy-40}" width="72" height="80" fill="transparent"/>`;
     if(best||can)d+=`<rect x="${cx-36}" y="${cy-26}" width="72" height="52" rx="6" fill="none" stroke="${AC}" stroke-width="2">${pulse}</rect>`;
     d+=`<rect x="${cx-32}" y="${cy-22}" width="64" height="44" rx="4" fill="${BG}" stroke="${isSel?"var(--wire)":on?"var(--ln3)":nx?"var(--ln2)":"var(--line)"}" stroke-width="${isSel?2.4:1.2}"${on||known?"":' stroke-dasharray="4 3"'}/>`;
-    if(nx&&!on)d+=(known?"":at(I.lock,cx-9,cy-11,18,can?AC:"var(--dim)"))+`<rect x="${cx-32}" y="${cy+19}" width="${64*Math.min(1,S.cash/r.open)}" height="3" fill="${AC}"/><text x="${cx+32}" y="${cy-28}" text-anchor="end" font-size="10.5" font-weight="700" fill="${can?AC:"var(--dim)"}">${fmt(r.open)}</text>`;
-    if(on||known||!nx)for(let k=0;k<12;k++){const o=(k*5+r.i)%12,l=on&&o<n,gh=!l&&o<pk;d+=`<rect x="${cx-26.5+(k%4)*14}" y="${cy-16.5+Math.floor(k/4)*12}" width="11" height="9" rx="1" fill="${l&&!asleep||gh?r.c:"none"}" stroke="${l||gh?r.c:on||known?"var(--ln2)":"var(--line)"}" stroke-width="1"${gh?' opacity=".3"':l&&night&&!r.night?' opacity=".4"':""}/>`}
+    if(pend)d+=at(I.star,cx-21,cy-10,20,AC)+`<text x="${cx+2}" y="${cy+7}" font-size="14" font-weight="700" fill="${AC}">${r.pre}</text>`;
+    else if(r.night&&!on&&!nx)d+=at(I.lock,cx-9,cy-11,18,"var(--lock)");
+    if(r.night&&on&&asleep)d+=at(I.moon,cx-24,cy-12,22,AC)+`<text class="mz" x="${cx+8}" y="${cy+8}" font-size="10.5" font-weight="700" fill="${AC}">${mmss(phaseLeft())}</text>`;
+    if(nx&&!on)d+=(known?"":at(I.lock,cx-9,cy-11,18,can?AC:"var(--dim)"))+`<rect x="${cx-32}" y="${cy+19}" width="${64*Math.min(1,S.cash/OP(r))}" height="3" fill="${AC}"/><text x="${cx+32}" y="${cy-28}" text-anchor="end" font-size="10.5" font-weight="700" fill="${can?AC:"var(--dim)"}">${fmt(OP(r))}</text>`;
+    if((on||known||!nx)&&!pend&&!(r.night&&(!on||asleep)))for(let k=0;k<12;k++){const o=(k*5+r.i)%12,l=on&&o<n,gh=!l&&o<pk;d+=`<rect x="${cx-26.5+(k%4)*14}" y="${cy-16.5+Math.floor(k/4)*12}" width="11" height="9" rx="1" fill="${l&&!asleep||gh?r.c:"none"}" stroke="${l||gh?r.c:on||known?"var(--ln2)":"var(--line)"}" stroke-width="1"${gh?' opacity=".3"':l&&night&&!r.night?' opacity=".4"':""}/>`}
     d+=`<path d="${LM[r.i]}" transform="translate(${cx-32} ${cy-40})" fill="none" stroke="${on||known?r.c:nx?"var(--dim)":"var(--lock)"}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-    if(on)d+=`<text x="${cx}" y="${cy+46}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${asleep?"var(--dim)":AC}">${asleep?"gece":fmt(rInc(r))+"/dk"}</text>`;
+    if(on)d+=`<text x="${cx}" y="${cy+46}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${asleep?"var(--dim)":AC}">${r.night?"gece "+fmt(rIncRaw(r))+"/dk":fmt(rInc(r))+"/dk"}</text>`;
     if(on&&dcOn("r")&&S.dc.pick.r===r.i)d+=`<text x="${cx+32}" y="${cy-28}" text-anchor="end" font-size="10.5" font-weight="700" fill="${AC}">+%25</text>`;
-    d+=`<text x="${cx}" y="${cy+35}" text-anchor="middle" font-size="9.5" letter-spacing=".3" fill="${on?"var(--ink2)":nx||known?"var(--dim)":"var(--lock)"}">${up(r.n)}</text></g>`}
+    d+=`<text x="${cx}" y="${cy+35}" text-anchor="middle" font-size="9.5" letter-spacing=".3" fill="${on?"var(--ink2)":nx||known||pend?"var(--dim)":"var(--lock)"}">${up(r.n)}</text></g>`}
   return `<svg class="pw-map" viewBox="0 0 346 452" role="img" aria-label="Şehir haritası: ${S.own} bölge açık">
    <path d="M324 0C316 120 320 250 316 318C300 338 250 332 234 352C224 380 228 420 226 452H346V0Z" fill="var(--track)" stroke="var(--ln2)" stroke-width="1"/>
    <path d="M330 130q3-4 6 0M328 250q3-4 6 0M250 420q3-4 6 0M318 350q3-4 6 0M300 432q3-4 6 0" fill="none" stroke="var(--ln3)" stroke-width="1.2" stroke-linecap="round"/>
    <ellipse cx="284" cy="390" rx="44" ry="36" fill="${BG}" stroke="var(--ln2)" stroke-width="1"/>
    ${prestiged?at(night?I.moon:I.sun,8,8,16,"var(--dim)"):""}${rd0}${rd1}${vans}${d}</svg>`}
-function rotalar(){const cb=coBest();const row=r=>{const n=ready(r),c=S.contract&&S.contract.r===r.i,bb=bestOf(r),top=cb&&cb.key==="r"+r.i;return `<div class="pw-route"><div class="pw-route__stripe" style="background:${r.c}"></div><button class="pw-route__m" data-a="watch" data-v="${r.i}"><div class="pw-route__n">${r.n}${[...new Set(RTY[r.i])].filter(t=>t!=="n").map(t=>`<svg width="12" height="12" viewBox="-7 -7 14 14" style="color:${r.c}" role="img" aria-label="${PK[t]}">${pkS(t,0,0,5,'fill="currentColor"',"var(--black)")}</svg>`).join("")}${hasMgr(r)?I.user(14):""}${c?I.seal(14)+`<small>&nbsp;${S.contract.done}/${S.contract.need}</small>`:""}</div><div class="pw-route__v">${fmt(rInc(r))}<small> /dk</small></div><div class="pw-route__s${n?" is-on":""}">${bb?`en iyi +${fmt(gain(r,bb.j))}/dk · ${fmt(price(r,bb.j))}`:"para biriktir"}</div></button>
-   <button class="pw-act${top?" pw-act--best":r.i===S.cur?"":" pw-act--soft"}" style="width:104px" data-a="watch" data-v="${r.i}">${I.truck(18)}<div class="pw-act__p">${top?"EN İYİ ALIM":r.i===S.cur?"İZLENİYOR":"İZLE"}</div></button></div>`};
-  const lock=(r,a)=>{const can=S.cash>=r.open,p=Math.min(1,S.cash/r.open);return `<div class="pw-route pw-route--locked"><div class="pw-goal__ic">${I.lock(18)}</div><div class="pw-goal__m"><div class="pw-route__n">${r.n}</div><div class="pw-route__s is-on">gelir +${fmt(rIncRaw(r))}/dk</div><div class="pw-bar" style="margin:7px 10px 0 0"><div class="pw-bar__f pw-bar__f--mint" style="width:${p*100}%"></div></div></div>
-   <button class="pw-act${can?" pw-act--best":" pw-act--off"}" style="width:104px" data-a="${a}" data-v="${r.i}">${I.lock(16)}<div class="pw-act__p">${fmt(r.open)}</div></button></div>`};
-  const nxD=S.own<DAY?S.routes[S.own]:null,nxN=prestiged?S.routes.find(r=>r.night&&!r.owned)||null:null;
-  if(msel===null)msel=cb&&cb.key[0]==="r"?cb.ri:nxD&&S.cash>=nxD.open?nxD.i:S.cur;
-  const r=S.routes[msel],lit=S.routes.reduce((a,x)=>a+litN(x),0);
-  let h=`<div class="pw-h"><div class="pw-h__t">Şehir</div><div class="pw-h__r" style="font-size:11px;color:var(--dim)">${S.own} / ${DAY} gündüz${prestiged?" · "+S.routes.filter(r=>r.night&&r.owned).length+" / "+(RT.length-DAY)+" gece":""}</div></div>`+cityMap(msel,cb,nxD,nxN);
-  h+=r.owned?row(r):r===nxD?lock(r,"open"):r===nxN?lock(r,"openn"):`<div class="pw-route pw-route--locked"><div class="pw-goal__ic">${r.night?I.moon(18):I.lock(18)}</div><div class="pw-goal__m"><div class="pw-route__n">${r.n}</div><div class="pw-route__s">${r.night&&!prestiged?"ilk prestijle açılır":"önce "+(r.night?nxN:nxD).n}</div></div></div>`;
+function rotalar(){const cb=coBest();const row=r=>{const n=ready(r),c=S.contract&&S.contract.r===r.i,bb=bestOf(r),top=cb&&cb.key==="r"+r.i,sl=r.night&&!isNight();return `<div class="pw-route"><div class="pw-route__stripe" style="background:${r.c}"></div><button class="pw-route__m" data-a="watch" data-v="${r.i}"><div class="pw-route__n">${r.n}${[...new Set(RTY[r.i])].filter(t=>t!=="n").map(t=>`<svg width="12" height="12" viewBox="-7 -7 14 14" style="color:${r.c}" role="img" aria-label="${PK[t]}">${pkS(t,0,0,5,'fill="currentColor"',"var(--black)")}</svg>`).join("")}${r.night?I.moon(14):""}${hasMgr(r)?I.user(14):""}${c?I.seal(14)+`<small>&nbsp;${S.contract.done}/${cNeed()}</small>`:""}</div><div class="pw-route__v${sl?" pw-route__v--asleep":""}">${r.night?"gece ":""}${fmt(rIncRaw(r))}<small> /dk</small></div><div class="pw-route__s${n?" is-on":""}">${bb?`en iyi +${fmt(gain(r,bb.j))}/dk · ${fmt(price(r,bb.j))}`:"para biriktir"}</div></button>
+   <button class="pw-act${top?" pw-act--best":r.i===S.cur?"":" pw-act--soft"}" style="width:104px" data-a="watch" data-v="${r.i}">${top?I.tri(18):I.truck(18)}<div class="pw-act__p">${top?"GİT ›":r.i===S.cur?"İZLENİYOR":"İZLE"}</div></button></div>`};
+  const lock=(r,a)=>{const pr=OP(r),can=S.cash>=pr,p=Math.min(1,S.cash/pr);return `<div class="pw-route pw-route--locked"><div class="pw-goal__ic">${I.lock(18)}</div><div class="pw-goal__m"><div class="pw-route__n">${r.n}</div><div class="pw-route__s is-on">gelir +${fmt(rIncRaw(r))}/dk</div><div class="pw-bar" style="margin:7px 10px 0 0"><div class="pw-bar__f pw-bar__f--mint" style="width:${p*100}%"></div></div></div>
+   <button class="pw-act${can?" pw-act--best":" pw-act--off"}" style="width:104px" data-a="${a}" data-v="${r.i}">${I.lock(16)}<div class="pw-act__p">${fmt(pr)}</div></button></div>`};
+  const nxD=nxDay(),nxN=nxNight();
+  if(msel===null)msel=cb&&cb.key[0]==="r"?cb.ri:nxD&&S.cash>=OP(nxD)?nxD.i:S.cur;
+  const r=S.routes[msel],nOwn=S.routes.filter(x=>x.night&&x.owned).length;
+  let h=`<div class="pw-h"><div class="pw-h__t">Şehir</div><div class="pw-h__r" style="font-size:11px;color:var(--dim)">${S.own} / ${dayN()} gündüz${prestiged?" · "+nOwn+" / 2 gece":""}</div></div>`+cityMap(msel,cb,nxD,nxN);
+  h+=r.owned?row(r):r===nxD?lock(r,"open"):r===nxN?lock(r,"openn"):!regOpen(r)?`<div class="pw-route pw-route--locked"><div class="pw-goal__ic">${r.night?I.moon(18):r.i===FZ?I.zone(18):I.map(18)}</div><div class="pw-goal__m"><div class="pw-route__n">${r.n}</div><div class="pw-route__s">prestijle açılır</div></div><div class="pw-star">${I.star(16)}<span class="pw-star__n">${r.pre}</span></div></div>`:`<div class="pw-route pw-route--locked"><div class="pw-goal__ic">${r.night?I.moon(18):I.lock(18)}</div><div class="pw-goal__m"><div class="pw-route__n">${r.n}</div><div class="pw-route__s">önce ${(r.night?nxN:nxD).n}</div></div></div>`;
   return h}
 function resCards(){return RES.map((x,j)=>{const lv=S.res[j],max=lv>=3,run=S.resRun&&S.resRun.j===j,busy=S.resRun&&!run,pr=resPrice(j);
   return {id:"r"+j,ic:x[1],n:x[0],pip:lv*5,big:j<2?"+"+fmt(income()*.1):"+2 sa",unit:j<2?"gelir /dk":"çevrimdışı",t:x[2],lv:`${lv} / 3`,val:x[2],sub:run?"Araştırma sürüyor.":busy?"Aynı anda tek araştırma yürür.":"Kalıcıdır, prestijde sıfırlanmaz.",price:max||run||busy?undefined:pr,gain:1,foot:max?"TAMAM":run?S.resRun.left+" sn":fmt(pr),a:max||run||busy?null:"res",v:j,done:max||busy||run}})}
-function gelisim(){const rdy=S.turn>=S.goal,p=Math.min(1,S.turn/S.goal),newMult=S.mult*2;
+function gelisim(){const rdy=S.turn>=S.goal,p=Math.min(1,S.turn/S.goal);
   let h=`<div class="pw-h"><div class="pw-h__t">Gelişim</div></div>`;
-  if(rdy)h+=`<button class="pw-prestige" data-a="prestige">${I.star(26)}<span style="margin-left:10px">Prestij hazır</span><b>×${newMult}</b></button>`;
-  else h+=`<div class="pw-card"><div class="pw-card__h">${I.star(18)}Prestij<span>${fmt(S.turn)} / ${fmt(S.goal)}</span></div><div class="pw-bar" style="height:8px;margin-top:10px"><div class="pw-bar__f pw-bar__f--mint" style="width:${p*100}%"></div></div><div class="pw-diag" style="color:var(--dim)">${S.pc?"Gelir yine ikiye katlanır.":"Gelir kalıcı olarak ikiye katlanır; gece rotaları açılır."} Kasa, kartlar ve gündüz rotaları sıfırlanır.</div></div>`;
-  if(prestiged)h+=`<div class="pw-card"><div class="pw-card__h">${I.star(18)}Uzmanlık<span>${S.up} puan</span></div><div class="pw-card__row"><button class="pw-btn${S.up?"":" pw-btn--off"}" data-a="spec">GÜNDÜZ +%15</button><button class="pw-btn${S.up?"":" pw-btn--off"}" data-a="spec">GECE +%15</button></div></div>`;
+  if(rdy)h+=`<button class="pw-prestige" data-a="prestige">${I.star(26)}<span style="margin-left:10px">Prestij hazır</span><b>${mult(S.mult*2)}</b></button>`;
+  else h+=`<div class="pw-card"><div class="pw-card__h">${I.star(18)}Prestij</div><div class="pw-pg"><span class="pw-pg__l">BU TUR KAZANÇ</span><span class="pw-pg__v">${fmt(S.turn)} / ${fmt(S.goal)}</span></div><div class="pw-bar" style="height:8px;margin-top:6px"><div class="pw-bar__f pw-bar__f--mint" style="width:${p*100}%"></div></div><div class="pw-diag" style="color:var(--dim)">${S.pc?"Gelir yine ikiye katlanır.":"Gelir kalıcı olarak ikiye katlanır."} Yeni bölge ve kalıcı kart gelir. Kasa, yükseltmeler ve gündüz rotaları sıfırlanır.</div></div>`;
+  if(prestiged||S.offers.length)h+=cCards();
   const cards=resCards();lastCards=cards;const cb=coBest(),bg=cb&&cb.key==="g"?cb.g:null;
   h+=`<div class="pw-h" style="margin-top:6px"><div class="pw-h__t" style="font-size:12px">Araştırma</div><div class="pw-h__r" style="font-size:11px;color:var(--dim)">kalıcı · tüm rotalar</div></div><div class="pw-ups" style="margin-top:0">${cards.map((c,k)=>upCard(c,bg,k,false)).join("")}</div>`;
   h+=`<div class="pw-card"><div class="pw-card__h">${I.home(18)}Ek depo<span>seviye ${S.hub} · her seviye gelir +%5</span></div><div class="pw-keys"><div class="pw-key${S.permits>=1?" is-on":""}">${I.key(14)}</div><span style="color:var(--dim);font-size:11.5px">1 izin gerekir · ${S.permits} var · izin sözleşmeden gelir</span></div>
@@ -521,14 +589,16 @@ function gelisim(){const rdy=S.turn>=S.goal,p=Math.min(1,S.turn/S.goal),newMult=
   return h}
 function album(){return `<div class="pw-card"><div class="pw-card__h">${I.box(18)}Albüm<span>gelir +%${albN()} · kalıcı</span></div><div class="pw-alb">${ALB.map(t=>{const lv=S.albLv[t],max=lv>=5,need=max?0:albT(t),n=Math.floor(S.alb[t]),ok=!max&&n>=need;
   return `<button class="pw-albc${ok?" is-on":""}" data-a="${ok?"alb":"noop"}" data-v="${t}" aria-label="${PK[t]}">${t==="g"?`<svg width="26" height="26" viewBox="0 0 24 24" style="color:var(--yellow)"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.6 5.6 21.5l1.7-7.2L2 9.6 9 9z" fill="currentColor"/></svg>`:`<svg width="26" height="26" viewBox="-12 -12 24 24">${pkS(t,0,0,9,'fill="currentColor"',"var(--black)")}</svg>`}<div class="pw-albc__n">${PK[t]}</div><div class="pw-pips">${[0,1,2,3,4].map(k=>`<div class="pw-pip${k<lv?" is-on":""}"></div>`).join("")}</div><div class="pw-bar" style="align-self:stretch;margin:6px 5px 0"><div class="pw-bar__f pw-bar__f--mint" style="width:${max?100:Math.min(100,n/need*100)}%"></div></div><div class="pw-albc__v">${max?"TAMAM":ok?"AL +%1":n+"/"+need}</div></button>`}).join("")}</div></div>`}
-function oduller(){const total=S.inbox.reduce((a,x)=>a+x[1],0);
+function groups(){const l=[];for(const x of S.inbox){const g=l.find(y=>y.k===x.k);if(!g)l.push({k:x.k,n:1,arg:x.arg,cash:x.cash,permits:x.permits});else{g.n++;g.cash+=x.cash;g.permits+=x.permits}}return l}
+const inboxT=g=>g.k===0?(g.n>1?"Günlük ödül ×"+g.n:"Günlük ödül · "+g.arg+". gün"):g.k===1?(g.n>1?"Sevk hedefi ×"+g.n:"Sevk hedefi · "+Math.round(g.arg).toLocaleString("en-US")+" paket"):(g.n>1?"Sözleşme ×"+g.n:"Sözleşme · "+S.routes[g.arg].n);
+function oduller(){const total=S.inbox.reduce((a,x)=>a+x.cash,0);
   let h=`<div class="pw-h"><div class="pw-h__t">Ödüller</div></div>`+dcCard();
   h+=`<div class="pw-card"><div class="pw-card__h">${I.gift(18)}Toplanacaklar<span>${S.inbox.length}</span></div>`+
-   (S.inbox.length?S.inbox.map(x=>`<div class="pw-inbox">${x[2]?I.seal(20):I.coin(20)}${x[0]}<b>+${fmt(x[1])}${x[2]?" · +"+x[2]+" izin":""}</b></div>`).join("")+`<button class="pw-btn" style="margin-top:10px;padding:12px" data-a="collect">HEPSİNİ TOPLA · ${fmt(total)}</button>`
-    :`<div class="pw-empty">${I.check(34)}Hepsi toplandı<span>Sıradaki ödül 3 sa 12 dk sonra</span></div>`)+`</div>`;
+   (S.inbox.length?`<button class="pw-btn" style="margin-top:10px;padding:12px" data-a="collect">HEPSİNİ TOPLA · ${fmt(total)}</button>`+groups().map(g=>`<div class="pw-inbox">${g.permits?I.seal(20):I.coin(20)}${inboxT(g)}<b>+${fmt(g.cash)}${g.permits?" · +"+g.permits+" izin":""}</b></div>`).join("")
+    :`<div class="pw-empty">${I.check(34)}Hepsi toplandı<span>Sıradaki ödül ${dur(untilDay())} sonra</span></div>`)+`</div>`;
   h+=album();
-  h+=`<div class="pw-card"><div class="pw-card__h">${I.sun(18)}Günlük seri<span>sezon bitimine ${8-S.day} gün</span></div><div class="pw-streak">${[1,2,3,4,5,6,7].map(d=>`<div class="pw-day${d<S.day?" is-done":d===S.day?" is-now":""}">${d<S.day?I.check(16):d}</div>`).join("")}</div></div>`;
-  if(S.own>=4)h+=`<div class="pw-card"><div class="pw-card__h">${I.box(18)}Kayıp Kargo<span>${scans} tarama</span></div><div class="pw-crates">${[0,1,2].map(k=>`<button class="pw-crate${crate===null?(scans?"":" is-miss"):crate===k?" is-hit":" is-miss"}" data-a="crate" data-v="${k}" aria-label="Kutu ${k+1}">${crate===k?"+"+fmt(income()*.5):I.box(28)}</button>`).join("")}</div>${!scans&&crate===null&&!S.adScan?`<button class="pw-btn pw-btn--soft pw-btn--row" data-a="adscan">${I.play(16)}+3 TARAMA · reklam</button>`:""}</div>`;
+  h+=`<div class="pw-card"><div class="pw-card__h">${I.sun(18)}Günlük seri<span>sezon bitimine ${8-S.streak} gün</span></div><div class="pw-streak">${[1,2,3,4,5,6,7].map(d=>`<div class="pw-day${d<S.streak?" is-done":d===S.streak?" is-now":""}">${d<S.streak?I.check(16):d}</div>`).join("")}</div></div>`;
+  if(lcAvail())h+=`<div class="pw-card"><div class="pw-card__h">${I.box(18)}Kayıp Kargo<span>${scans} tarama</span></div><div class="pw-crates">${[0,1,2].map(k=>`<button class="pw-crate${crate===null?(scans?"":" is-miss"):crate===k?" is-hit":" is-miss"}" data-a="crate" data-v="${k}" aria-label="Kutu ${k+1}">${crate===k?"+"+fmt(income(false)*.5):I.box(28)}</button>`).join("")}</div>${!scans&&crate===null&&!S.adScan?`<button class="pw-btn pw-btn--soft pw-btn--row" data-a="adscan">${I.play(16)}+3 TARAMA · reklam</button>`:""}</div>`;
   return h}
 function overlay(){if(!over)return"";
   if(over.t==="up"){const c=over.c;return `<div class="pw-over" data-a="close"><div class="pw-sheet" data-a="noop"><div class="pw-sheet__h">${c.t}<button class="pw-x" data-a="close" aria-label="Kapat">✕</button></div>
@@ -538,43 +608,48 @@ function overlay(){if(!over)return"";
     <div class="pw-diag" style="margin:0 0 10px;color:var(--dim)">Atandığı rotanın geliri +%20. Her yönetici tek rotada çalışır.</div>
     ${[0,1,2].map(k=>{const at=S.mgr[k],here=at===r.i,net=.2*rIncRaw(r)/(hasMgr(r)?1.2:1)-(at>=0?.2*rIncRaw(S.routes[at])/1.2:0);return k<n?`<div class="pw-route"><div class="pw-goal__ic" style="color:var(--mint)">${I.user(18)}</div><div class="pw-goal__m"><div class="pw-route__n">Yönetici ${k+1}</div><div class="pw-route__s">${at<0?"boşta":S.routes[at].n+" rotasında"}</div></div><button class="pw-act${here?" pw-act--off":net>0?" pw-act--best":" pw-act--soft"}" style="width:112px" data-a="assign" data-v="${k}"><div class="pw-act__p">${here?"BURADA":"BURAYA ATA"}</div>${here?"":`<div class="pw-act__g">${net>=0?"+":"−"}${fmt(Math.abs(net))}/dk</div>`}</button></div>`
       :`<div class="pw-route pw-route--locked"><div class="pw-goal__ic">${I.lock(18)}</div><div class="pw-goal__m"><div class="pw-route__n">Yönetici ${k+1}</div><div class="pw-route__s">${[2,4,6][k]}. rotayla gelir</div></div></div>`}).join("")}</div></div>`}
-  if(over.t==="prestige"){const m=S.mult*2;
+  if(over.t==="prestige"){const m=S.mult*2,sl=Math.min(20,2*(S.pc+1)+2*S.cardLv[2]),dp=Math.round((1-REO[S.cardLv[7]])*100),rg=S.routes.find(r=>r.pre===S.pc+1);
    return `<div class="pw-over"><div class="pw-sheet"><div class="pw-sheet__h">Prestij<button class="pw-x" data-a="close" aria-label="Kapat">✕</button></div>
     <div class="pw-pcols"><div class="pw-pcol"><div class="pw-pcol__t">SIFIRLANIR</div>${[[I.coin,"Kasa "+fmt(S.cash)],[I.box,"Yükseltmeler"],[I.route,"Gündüz rotaları ("+own().filter(r=>!r.night).length+")"],[I.user,"Yönetici atamaları"]].map(x=>`<div class="pw-pitem pw-pitem--lose">${x[0](18)}${x[1]}</div>`).join("")}</div>
-    <div class="pw-pcol"><div class="pw-pcol__t">KALIR</div>${[[I.flask,"Araştırma"],[I.home,"Ek depo"],[I.map,"Şehir · −%75"],[I.box,"Albüm"],[I.up,"Kartlar sv "+Math.min(20,2*(S.pc+1))+"'den"]].concat(S.pc?[[I.moon,"Gece rotaları"]]:[]).map(x=>`<div class="pw-pitem pw-pitem--keep">${x[0](18)}${x[1]}</div>`).join("")}</div></div>
-    <div class="pw-diag" style="color:var(--dim)">Gelir sıfırdan başlar (şimdi ${fmt(income())}/dk). Bölgeler kurulu kalır, yeniden açmak %75 ucuz. Bütün kartlar ${Math.min(20,2*(S.pc+1))}. seviyeden başlar. Sonraki eşik ${fmt(S.goal*4)}.${S.pc?"":" Gece rotaları satın alınabilir olur."}</div>
-    <div class="pw-big">×${S.mult}<span>→</span><b>×${m}</b></div>
+    <div class="pw-pcol"><div class="pw-pcol__t">KALIR</div>${[[I.flask,"Araştırma"],[I.home,"Ek depo"],[I.map,"Şehir · −%"+dp],[I.box,"Albüm"],[I.up,"Kartlar sv "+sl+"'den"]].concat(S.pc?[[I.moon,"Gece rotaları"]]:[]).map(x=>`<div class="pw-pitem pw-pitem--keep">${x[0](18)}${x[1]}</div>`).join("")}</div></div>
+    <div class="pw-pnew"><div class="pw-pcol__t">YENİ</div>${rg?`<div class="pw-pitem pw-pitem--new">${(rg.night?I.moon:rg.i===FZ?I.zone:I.map)(18)}${rg.n}</div>`:""}<div class="pw-pitem pw-pitem--new">${I.star(18)}+1 kalıcı kart</div></div>
+    <div class="pw-diag" style="color:var(--dim)">Gelir sıfırdan başlar (döngü ort. ${fmt(incAvg(false))}/dk). Bölgeler kurulu kalır, yeniden açmak %${dp} ucuz. Bütün kartlar ${sl}. seviyeden başlar. Sonraki eşik ${fmt(S.goal*4)}.</div>
+    <div class="pw-big">${mult(S.mult)}<span>→</span><b>${mult(m)}</b></div>
     <button class="pw-hold" id="hold" data-a="noop"><div class="pw-hold__f"></div><div class="pw-hold__t">Onaylamak için basılı tut</div></button></div></div>`}
-  if(over.t==="back"){const v=income()*30/(S.x2>0?2:1);return `<div class="pw-over"><div class="pw-sheet"><div class="pw-sheet__h">Sen yokken<button class="pw-x" data-a="back" data-v="1" aria-label="Topla ve kapat">✕</button></div><div class="pw-diag" style="margin:0;color:var(--dim)">${I.moon(18)}2 saat · çevrimdışı kazanç %25</div><div class="pw-big"><b>+${fmt(v)}</b></div><div class="pw-card__row"><button class="pw-btn" data-a="back" data-v="1">TOPLA</button><button class="pw-btn pw-btn--best pw-btn--row" data-a="back" data-v="2">${I.play(16)}×2 · reklam</button></div></div></div>`}
-  if(over.t==="done")return `<div class="pw-over"><div class="pw-sheet"><div class="pw-big"><b>×${S.mult}</b></div><div class="pw-diag" style="justify-content:center;color:var(--blue)">${I.star(20)}+1 uzmanlık puanı</div><div class="pw-diag" style="justify-content:center;color:var(--mint)">${I.up(20)}Kartlar ${Math.min(20,2*S.pc)}. seviyeden başlıyor</div><button class="pw-btn" style="margin-top:14px;padding:12px" data-a="tab" data-v="gelisim">PUANI HARCA</button></div></div>`;
+  if(over.t==="back"){return `<div class="pw-over"><div class="pw-sheet"><div class="pw-sheet__h">Sen yokken<button class="pw-x" data-a="back" data-v="1" aria-label="Topla ve kapat">✕</button></div><div class="pw-diag" style="margin:0;color:var(--dim)">${I.moon(18)}${dur(S.pendSec)} · çevrimdışı kazanç %25</div><div class="pw-big"><b>+${fmt(S.pendRet)}</b></div><div class="pw-card__row"><button class="pw-btn" data-a="back" data-v="1">TOPLA</button><button class="pw-btn pw-btn--best pw-btn--row" data-a="back" data-v="2">${I.play(16)}×2 · reklam</button></div></div></div>`}
+  if(over.t==="done"){const o=S.offers[0]||[];return `<div class="pw-over"><div class="pw-sheet"><div class="pw-sheet__h">Şirket kartı<button class="pw-x" data-a="close" aria-label="Kapat">✕</button></div><div class="pw-big"><b>${mult(S.mult)}</b></div><div class="pw-diag" style="justify-content:center;color:var(--mint)">${I.up(20)}Kartlar ${Math.min(20,2*S.pc+2*S.cardLv[2])}. seviyeden başlıyor</div><div class="pw-ups" style="margin:12px -4px 0 -4px">${o.map(pickBtn).join("")}</div></div></div>`}
   return""}
-function goal(){let t,s,to=null,buy=0,cb=null;const nx=S.own<DAY?S.routes[S.own]:null,pr=S.turn>=S.goal,bar=nx&&!pr?Math.min(1,S.cash/nx.open):null;
-  if(pr){t="PRESTİJ HAZIR";s="gelir ×"+S.mult*2;to="gelisim"}
-  else if(nx&&S.cash>=nx.open){t="YENİ ROTA: "+up(nx.n);buy=1}
-  else if(guide>1&&S.mgr.slice(0,mgrN()).some(m=>m<0)&&!over){t="BOŞTA YÖNETİCİ";s="gelir +%20 ›";to="mgr"}
-  else if((cb=coBest())&&cb.key!=="o"&&guide>1&&!(nx&&cb.price/cb.gain>=Math.max(0,nx.open-S.cash)/Math.max(1,income()))&&!(cb.ri===S.cur&&tab==="depo")){t="EN İYİ: "+cb.label;if(cb.key==="g"&&tab==="gelisim")s="bu ekranda ↑";else{s="+"+fmt(cb.gain)+"/dk · "+fmt(cb.price)+" ›";to="best"}}
-  else if(nx){t="YENİ ROTA: "+up(nx.n);s=fmt(S.cash)+" / "+fmt(nx.open);to="rotalar"}
+function goal(){let t,s="",to=null,buy=0,cb=null;const nx=nxDay(),pr=S.turn>=S.goal,bar=nx&&!pr?Math.min(1,S.cash/OP(nx)):null,sg=guide>1;
+  if(pr){t="PRESTİJ HAZIR";s="prestij "+mult(S.mult*2);to="gelisim"}
+  else if(nx&&S.cash>=OP(nx)){t="YENİ ROTA: "+up(nx.n);buy=1}
+  else if(S.offers.length){t="KART SEÇ";s=tab==="gelisim"?"bu ekranda ↑":S.offers.length>1?"×"+S.offers.length:"";to="gelisim"}
+  else if(sg&&(cb=coBest())&&cb.key!=="o"&&!(nx&&cb.price/cb.gain>=Math.max(0,OP(nx)-S.cash)/Math.max(1,income()))&&!(cb.key==="r"+S.cur&&tab==="depo")){t="EN İYİ: "+cb.label;if(cb.key==="g"&&tab==="gelisim")s="bu ekranda ↑";else{s="+"+fmt(cb.gain)+"/dk";to="best"}}
+  else if(nx){t="YENİ ROTA: "+up(nx.n);s=fmt(S.cash)+" / "+fmt(OP(nx));to="rotalar"}
+  else if(sg&&S.mgr.slice(0,mgrN()).some(m=>m<0)){t="BOŞTA YÖNETİCİ";s="gelir +%20";to="mgr"}
   else if(S.inbox.length){t="ÖDÜL HAZIR";s=S.inbox.length+" ödül";to="oduller"}
   else{t="TÜM ROTALAR AÇIK";s="kartları yükselt"}
   if(to===tab)to=null;
-  return `<button class="pw-goal${buy?" pw-goal--buy":""}" ${buy?'data-a="open"':to==="best"?'data-a="gobest"':to==="mgr"?'data-a="freemgr"':to?`data-a="tab" data-v="${to}"`:'data-a="noop"'}><div class="pw-goal__r"><b>▸</b>${t}<span>${buy?"AÇ · "+fmt(nx.open):s}</span></div>${guide===1&&(to||buy)?`<div class="pw-hand pw-hand--goal">${I.hand(36)}</div>`:""}${bar!==null?`<div class="pw-bar"><div class="pw-bar__f pw-bar__f--mint" style="width:${bar*100}%"></div></div>`:""}</button>`}
-function tabs(){const other=own().some(r=>r.i!==S.cur&&ready(r)>0)||(S.own<DAY&&S.cash>=S.routes[S.own].open),cb=coBest();
-  const defs=[["depo",I.home,true,0],["rotalar",I.map,true,other?1:0],["gelisim",I.up,stage>1||S.own>1,(S.turn>=S.goal?1:0)+(S.up?1:0)+(cb&&cb.key==="g"?1:0)],["oduller",I.gift,true,S.inbox.length+albReady()+(dcReady()?1:0)]];
+  const go=!buy&&to!==null;
+  return `<button class="pw-goal${buy?" pw-goal--buy":go?" pw-goal--go":""}" ${buy?'data-a="open"':to==="best"?'data-a="gobest"':to==="mgr"?'data-a="freemgr"':to?`data-a="tab" data-v="${to}"`:'data-a="noop"'}><div class="pw-goal__r"><b>▸</b>${t}<span>${buy?"AÇ · "+fmt(OP(nx)):s}</span>${go?`<i class="pw-goal__go">›</i>`:""}</div>${guide===1&&(to||buy)?`<div class="pw-hand pw-hand--goal">${I.hand(36)}</div>`:""}${bar!==null?`<div class="pw-bar" style="height:5px"><div class="pw-bar__f pw-bar__f--mint" style="width:${bar*100}%"></div>${[25,50,75].map(k=>`<div class="pw-notch" style="left:${k}%"></div>`).join("")}</div>`:""}</button>`}
+function idleMgr(){return S.mgr.slice(0,mgrN()).some(m=>m<0)}
+function tabs(){const nx=nxDay(),other=own().some(r=>r.i!==S.cur&&ready(r)>0)||(nx&&S.cash>=OP(nx)),cb=coBest();
+  const defs=[["depo",I.home,true,guide>1&&idleMgr()?1:0],["rotalar",I.map,true,other?1:0],["gelisim",I.up,S.own>1||prestiged,(S.turn>=S.goal?1:0)+(S.offers.length?1:0)+(cb&&cb.key==="g"?1:0)],["oduller",I.gift,true,S.inbox.length+albReady()+(dcReady()?1:0)]];
   return `<div class="pw-tabs">${defs.map(([id,ic,on,n])=>on?`<button class="pw-tab${tab===id?" is-on":""}" data-a="tab" data-v="${id}" aria-label="${id}">${ic(26)}${n&&tab!==id?`<div class="pw-badge"></div>`:""}</button>`:`<div class="pw-tab pw-tab--locked">${I.lock(26)}</div>`).join("")}</div>`}
-function render(){const ob=document.querySelector("#pw .pw-body"),keep=ob&&ob.dataset.tab===tab?ob.scrollTop:0;const body={depo,rotalar,gelisim,oduller}[tab]();
-  lastGoal=eventOn?"":goal();
-  document.getElementById("pw").innerHTML=top()+`<div class="pw-body" data-tab="${tab}">${body}</div><div class="pw-slot">${eventOn?`<div class="pw-event"><div class="pw-event__h">${I.box(16)}&nbsp;ACİL SİPARİŞ<span>18 sn</span></div><div class="pw-bar"><div class="pw-bar__f pw-bar__f--yellow" style="width:70%"></div></div><div class="pw-event__opts"><button data-a="event" data-v="${income()*.5}">+${fmt(income()*.5)}<small>kesin</small></button><button data-a="event" data-v="${Math.random()<.5?income():0}">+${fmt(income())}<small>%50 şans</small></button></div></div>`:""}${lastGoal}</div>`+tabs()+overlay();
+function render(){eventOn=S.offerLeft>0;if(over&&over.t==="done"&&!S.offers.length)over=null;if(over&&over.t==="back"&&S.pendRet<=0)over=null;const ob=document.querySelector("#pw .pw-body"),keep=ob&&ob.dataset.tab===tab?ob.scrollTop:0;const body={depo,rotalar,gelisim,oduller}[tab]();
+  lastGoal=goal();
+  document.getElementById("pw").innerHTML=top()+toastHtml()+`<div class="pw-body" data-tab="${tab}">${body}</div><div class="pw-slot">${eventOn?`<div class="pw-event" id="ev"><div class="pw-event__h">${I.box(16)}&nbsp;ACİL SİPARİŞ<span id="evt">${Math.ceil(S.offerLeft)} sn</span></div><div class="pw-bar"><div class="pw-bar__f pw-bar__f--yellow" id="evb" style="width:${S.offerLeft/20*100}%"></div></div><div class="pw-event__opts"><button class="${armed()?"":"is-arming"}" data-a="event" data-v="0">+${fmt(income(false)*.5)}<small>kesin</small></button><button class="${armed()?"":"is-arming"}" data-a="event" data-v="1">+${fmt(income(false))}<small>%50 şans</small></button></div></div>`:""}${lastGoal}</div>`+tabs()+overlay();
   if(keep)document.querySelector("#pw .pw-body").scrollTop=keep;
   notes();const hold=document.getElementById("hold");
   if(hold){let t;const stop=()=>{clearTimeout(t);hold.classList.remove("is-holding")};
-   hold.onpointerdown=()=>{hold.classList.add("is-holding");t=setTimeout(()=>{S.routes.forEach(r=>{if(r.owned){r.peak=Math.max(r.peak||0,litN(r));if(!r.night){r.built=1;r.open=RT[r.i].open*.25}}});S.mult*=2;S.pc++;S.goal*=4;S.cash=160;S.routes.forEach(r=>{r.lv=r.lv.map(()=>Math.min(20,2*S.pc));if(!r.night)r.owned=r.i===0});S.own=1;S.mgr=[-1,-1,-1];S.contract=null;S.turn=0;S.up++;S.cur=0;dtab=0;prestiged=true;over={t:"done"};render()},1200)};
+   hold.onpointerdown=()=>{hold.classList.add("is-holding");t=setTimeout(()=>{doPrestige();render()},1200)};
    hold.onpointerup=stop;hold.onpointerleave=stop;hold.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")hold.onpointerdown()};hold.onkeyup=stop}}
-function openNext(){const r=S.routes[S.own];if(S.cash>=r.open){S.cash-=r.open;r.owned=true;S.cur=S.own;S.own++;la=0;tab="depo";dtab=0;guide=2;if(!S.contract)S.contract={r:S.cur,need:6,done:0,acc:0}}}
+const armed=()=>performance.now()-(S.offerAt||0)>=500;
+function openNext(){const r=nxDay();if(r&&S.cash>=OP(r)){S.cash-=OP(r);r.owned=true;S.cur=r.i;S.own++;la=0;tab="depo";dtab=0;guide=2;if(S.own>=2)S.dcU=true;if(S.own>=4)S.lcU=true;if(!S.contract)S.contract={r:r.i,need:cNeed(),done:0,acc:0}}}
 function bump(){const r=document.getElementById("rate");if(!r)return;r.classList.add("pw-rate--bump");setTimeout(()=>r.classList.remove("pw-rate--bump"),260)}
 const pwEl=document.getElementById("pw");let holdT=0;
 let repT=0,lastGoal="",pdown=false;const stopRep=()=>{clearTimeout(holdT);clearInterval(repT)};
 for(const ev of ["pointerup","pointercancel"])window.addEventListener(ev,()=>{pdown=false});
-pwEl.addEventListener("pointerdown",e=>{pdown=true;held=false;stopRep();const cd=e.target.closest(".pw-up[data-k]");if(cd){const c=lastCards[+cd.dataset.k];if(c)holdT=setTimeout(()=>{held=true;over={t:"up",c};render()},480);return}
+pwEl.addEventListener("pointerdown",e=>{pdown=true;held=false;stopRep();const ck=e.target.closest("[data-ck]");if(ck){const c=+ck.dataset.ck;holdT=setTimeout(()=>{held=true;over={t:"up",c:cView(c)};render()},480);return}const cd=e.target.closest(".pw-up[data-k]");if(cd){const c=lastCards[+cd.dataset.k];if(c)holdT=setTimeout(()=>{held=true;over={t:"up",c};render()},480);return}
   if(!e.target.closest('[data-a="buybest"]'))return;holdT=setTimeout(()=>{held=true;repT=setInterval(()=>{if(buyBest()){render();bump()}else stopRep()},150)},380)});
 for(const ev of ["pointerup","pointerleave","pointercancel"])pwEl.addEventListener(ev,stopRep);
 pwEl.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,v=el.dataset.v;
@@ -591,12 +666,12 @@ pwEl.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)r
   else if(a==="assign"){S.mgr[+v]=S.cur;over=null}
   else if(a==="res"){const j=+v,pr=resPrice(j);if(!S.resRun&&S.cash>=pr&&S.res[j]<3){S.cash-=pr;S.resRun={j,left:(dcOn("t")?6:12)*(S.res[j]+1)}}}
   else if(a==="openn"){const r=S.routes[+v];if(S.cash>=r.open){S.cash-=r.open;r.owned=true;S.cur=r.i;la=0;tab="depo"}}
-  else if(a==="msel"){const r=S.routes[+v];if(msel===+v&&r.owned){S.cur=+v;la=0;tab="depo";dtab=0}else if(msel===+v&&!r.night&&S.own<DAY&&r.i===S.own&&S.cash>=r.open)openNext();else msel=+v}
+  else if(a==="msel"){const r=S.routes[+v];if(msel===+v&&r.owned){S.cur=+v;la=0;tab="depo";dtab=0}else if(msel===+v&&nxDay()===r&&S.cash>=OP(r))openNext();else msel=+v}
   else if(a==="gold"){if(S.gold){const g=goldV();S.cash+=g;S.gold=null;S.alb.g++;goldMsg="+"+fmt(g);setTimeout(()=>{goldMsg=null;render()},1500)}}
   else if(a==="freemgr"){const c=own().filter(r=>!hasMgr(r)&&!(r.night&&!isNight()));if(c.length){S.cur=c.reduce((x,y)=>rIncRaw(y)>rIncRaw(x)?y:x).i;la=0;tab="depo";over={t:"mgr"}}}
   else if(a==="adx2"){if(S.x2<=0)S.x2=600}
   else if(a==="adscan"){if(!S.adScan){S.adScan=true;scans+=3}}
-  else if(a==="back"){const g=income()*30/(S.x2>0?2:1)*(+v);S.cash+=g;S.turn+=g;over=null}
+  else if(a==="back"){const g=S.pendRet*(+v);S.cash+=g;S.turn+=g;S.pendRet=0;S.pendSec=0;over=null}
   else if(a==="dc"){if(!S.dc.pick)S.dc.pick=S.dc.opts[+v]}
   else if(a==="dcref"){if(!S.dc.pick&&!S.dc.ref){S.dc.ref=true;S.dc.opts=dcSet(1)}}
   else if(a==="alb"){if(S.albLv[v]<5&&S.alb[v]>=albT(v))S.albLv[v]++}
@@ -606,94 +681,107 @@ pwEl.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)r
   else if(a==="up"){const r=S.routes[S.cur],j=+v,p=price(r,j);if(p<=S.cash&&r.lv[j]<30){S.cash-=p;r.lv[j]++;if(guide===0)guide=1}}
   else if(a==="open")openNext();
   else if(a==="prestige")over={t:"prestige"};
-  else if(a==="collect"){S.cash+=S.inbox.reduce((x,y)=>x+y[1],0);S.permits+=S.inbox.reduce((x,y)=>x+(y[2]||0),0);S.inbox=[]}
+  else if(a==="collect"){S.cash+=S.inbox.reduce((x,y)=>x+y.cash,0);S.permits+=S.inbox.reduce((x,y)=>x+y.permits,0);S.inbox=[]}
   else if(a==="hub"){if(S.cash>=hubPrice()&&S.permits){S.cash-=hubPrice();S.permits--;S.hub++}}
-  else if(a==="spec"){if(S.up){S.up--;S.mult=Math.round(S.mult*1.15*100)/100}}
-  else if(a==="crate"){if(scans&&crate===null){scans--;crate=+v;S.cash+=income()*.5;setTimeout(()=>{crate=null;render()},1100)}}
-  else if(a==="event"){S.cash+=+v;eventOn=false}
+  else if(a==="cpick"){if(cPick(+v)&&over&&over.t==="done"&&!S.offers.length)over=null}
+  else if(a==="crate"){if(scans&&crate===null){scans--;crate=+v;S.cash+=income(false)*.5;setTimeout(()=>{crate=null;render()},1100)}}
+  else if(a==="event"){if(armed()){const inc=income(false);S.cash+=+v?(Math.random()<.5?inc:0):inc*.5;S.offerLeft=0;eventOn=false}}
   render();bump()});
 for(const n of [1,2,3])document.getElementById("stage-"+n).addEventListener("click",()=>load(n));
 const SK=["sinyal","gunduz","plan","seker"];
 function skin(n){pwEl.dataset.skin=n;for(const x of SK)document.getElementById("skin-"+x).setAttribute("aria-pressed",x===n)}
 for(const x of SK)document.getElementById("skin-"+x).addEventListener("click",()=>skin(x));
-document.getElementById("demo-event").addEventListener("click",()=>{eventOn=true;tab="depo";over=null;render()});
-document.getElementById("demo-back").addEventListener("click",()=>{over={t:"back"};render()});
+document.getElementById("demo-event").addEventListener("click",()=>{S.offerLeft=20;S.offerAt=performance.now();tab="depo";over=null;render();setTimeout(()=>document.querySelectorAll("#pw .is-arming").forEach(b=>b.classList.remove("is-arming")),520)});
+document.getElementById("demo-back").addEventListener("click",()=>{away(7200);if(S.pendRet>0)over={t:"back"};render()});
 document.getElementById("demo-reset").addEventListener("click",()=>load(stage));
-function contractStep(){const c=S.contract;if(!c)return;c.done++;if(c.done>=c.need){const r=S.routes[c.r];S.inbox.push(["Sözleşme · "+r.n,rIncRaw(r)*(dcOn("s")?4:2),1]);const o=own().filter(x=>!x.night),k=o.findIndex(x=>x.i===c.r);S.contract={r:o[(k+1)%o.length].i,need:6,done:0,acc:0}}lastKey=""}
+function contractStep(){const c=S.contract;if(!c)return;c.done++;if(c.done>=cNeed()){const r=S.routes[c.r];S.inbox.push({k:2,arg:c.r,cash:rIncRaw(r,undefined,false)*(dcOn("s")?4:2),permits:1});const o=own().filter(x=>!x.night),k=o.findIndex(x=>x.i===c.r);S.contract={r:o[(k+1)%o.length].i,need:cNeed(),done:0,acc:0}}lastKey=""}
 const tickA=()=>{if(tab!=="depo")return;const r=S.routes[S.cur],of=r.cols*r.rows;if(r.night&&!isNight())return;la=la>=of+2?0:la+1;const n=Math.min(la,of);
   document.querySelectorAll(".sa").forEach((el,k)=>{const c=el.dataset.c;el.setAttribute("fill",k<n?c:"none");el.setAttribute("stroke",k<n?c:"var(--ln2)")});
   const t=document.getElementById("san");if(t)t.textContent=n+"/"+of;
   const g=document.getElementById("ta"),p=document.getElementById("sap");if(!g||!p)return;
-  if(la===of+1){if(S.contract&&S.contract.r===r.i)contractStep();g.classList.add("is-out");p.textContent="+"+fmt(of*perPk(V(r))*S.mult);p.classList.add("is-on")}
+  if(la===of+1){if(S.contract&&S.contract.r===r.i)contractStep();g.classList.add("is-out");p.textContent="+"+fmt(of*perPk(V(r))*boost(r));p.classList.add("is-on")}
   else if(la===0){g.classList.remove("is-out");p.classList.remove("is-on")}};
-const tickB=()=>{const inc=income()/60;S.cash+=inc;S.turn+=inc;S.clock++;
-  if(S.x2>0){S.x2--;const e=document.getElementById("x2t");if(e)e.textContent=mmss(S.x2);if(!S.x2)lastKey=""}
-  for(const r of own()){if(r.night&&!isNight())continue;const m=RTY[r.i],pk=rate(V(r))/60;for(const t of m)if(t!=="n")S.alb[t]+=pk/m.length*(dcOn("a")&&S.dc.pick.t===t?2:1)}
-  {const cr=S.routes[S.cur],now=performance.now();S.goldW=S.goldW||0;if(S.gold&&now-S.gold.t0>14000){S.gold=null;S.goldW=Math.min(3,S.goldW+1);lastKey=""}else if(!S.gold&&S.goldW<3&&S.clock%60===6){if(tab==="depo"&&!(cr.night&&!isNight()))S.gold={t0:now};else S.goldW++;lastKey=""}}
+(function loopA(){try{tickA()}catch(e){}setTimeout(loopA,Math.max(60,600/SPD))})();
+function dayCheck(){const d=dayIdx();if(S.hasDay&&S.lastDay===d)return;let rw;if(!S.hasDay){S.streak=1;rw=200}else{S.streak=S.streak>=7?1:S.streak+1;rw=Math.max(200,income(false)*5)}S.hasDay=true;S.lastDay=d;scans=5;S.adScan=false;S.dc={opts:null,pick:null,ref:false};crate=null;S.inbox.push({k:0,arg:S.streak,cash:rw,permits:0});lastKey=""}
+function stepB(){const inc=income()/60;S.cash+=inc;S.turn+=inc;S.clock++;dayCheck();
+  if(S.x2>0){S.x2--;if(!S.x2)lastKey=""}
+  if(S.own>=2)S.dcU=true;if(S.own>=4)S.lcU=true;
+  for(const r of own()){if(r.night&&!isNight())continue;const m=RTY[r.i],pk=rate(V(r))/60;S.pk+=pk;for(const t of m)if(t!=="n")S.alb[t]+=pk/m.length*1.5**S.cardLv[4]*(dcOn("a")&&S.dc.pick.t===t?2:1)}
+  while(S.pk>=shipGoal(S.ship)){const g=shipGoal(S.ship++);S.inbox.push({k:1,arg:g,cash:income(false)*2,permits:0});lastKey=""}
+  S.goldT=Math.min(S.goldT+1,60);
+  if(S.gold){if(++S.gold.a>=14){S.gold=null;S.goldW=Math.min(3,S.goldW+1);lastKey=""}}else if(S.goldT>=60&&S.goldW<3){S.gold={a:0};S.goldT=0;lastKey=""}
+  if(S.offerLeft>0){S.offerLeft-=1/SPD;if(S.offerLeft<=0){S.offerLeft=0;lastKey=""}}
+  else if(S.own<2)S.offerTimer=0;
+  else if(++S.offerTimer>=300){S.offerTimer=0;S.offerLeft=20;S.offerAt=performance.now();lastKey="";setTimeout(()=>document.querySelectorAll("#pw .is-arming").forEach(b=>b.classList.remove("is-arming")),520)}
   if(S.resRun&&--S.resRun.left<=0){S.res[S.resRun.j]++;S.resRun=null;lastKey=""}
-  if(S.contract&&S.contract.r!==S.cur){const cr=S.routes[S.contract.r];S.contract.acc+=rate(V(cr))/(cr.cols*cr.rows)/60;if(S.contract.acc>=1){S.contract.acc=0;contractStep()}}
-  const r=S.routes[S.cur],cb=coBest(),key=[r.lv.map((l,j)=>price(r,j)<=S.cash?1:0).join(""),S.own<DAY&&S.cash>=S.routes[S.own].open,S.turn>=S.goal,prestiged&&S.clock%20===0?S.clock:"",S.resRun?S.resRun.left:"",S.inbox.length,albReady(),cb?cb.label:"-",S.permits&&S.cash>=hubPrice(),[0,1,2].map(j=>resPrice(j)<=S.cash?1:0).join(""),own().map(x=>{const b=bestOf(x);return b?b.j:"-"}).join("")].join("|");
+  if(S.contract&&S.contract.r!==S.cur){const cr=S.routes[S.contract.r];S.contract.acc+=rate(V(cr))/(cr.cols*cr.rows)/60;if(S.contract.acc>=1){S.contract.acc=0;contractStep()}}}
+function uiB(){let e;if(S.x2>0&&(e=document.getElementById("x2t")))e.textContent=mmss(S.x2);
+  if(S.offerLeft>0){if(e=document.getElementById("evt"))e.textContent=Math.ceil(S.offerLeft)+" sn";if(e=document.getElementById("evb"))e.style.width=S.offerLeft/20*100+"%"}
+  const r=S.routes[S.cur],cb=coBest(),nx=nxDay(),key=[r.lv.map((l,j)=>price(r,j)<=S.cash?1:0).join(""),nx&&S.cash>=OP(nx),S.turn>=S.goal,prestiged?isNight():"",S.resRun?S.resRun.left:"",S.inbox.length,albReady(),cb?cb.label:"-",S.permits&&S.cash>=hubPrice(),[0,1,2].map(j=>resPrice(j)<=S.cash?1:0).join(""),own().map(x=>{const b=bestOf(x);return b?b.j:"-"}).join(""),S.offerLeft>0,S.offers.length,S.gold?1:0,S.goldW,S.x2>0,S.pc,S.cardLv.join("")].join("|");
   if(key!==lastKey&&!pdown&&!document.querySelector(".pw-hold.is-holding")&&!over){lastKey=key;render()}
-  else{const c=document.getElementById("cash");if(c)c.textContent=fmt(S.cash);const sl=document.querySelector("#pw .pw-slot");if(sl&&!eventOn&&!pdown){const g=goal();if(g!==lastGoal){lastGoal=g;sl.innerHTML=g}}}};
+  else{liveTop();const sl=document.querySelector("#pw .pw-slot"),gb=sl&&sl.querySelector(".pw-goal");if(gb&&!pdown){const g=goal();if(g!==lastGoal){lastGoal=g;gb.outerHTML=g}}}}
+setInterval(()=>{for(let i=0;i<SPD;i++)stepB();uiB()},1000);
 const NOTES={
  depo:["Rota sahnesi","Traffic Flow'un yapısı: her rota kendi sahnesi, üç aşama, aşama başına üç kart. Ortak depo darboğazı yok.",[
   ["Her kart gelir artırır","Dokuz yükseltmenin hiçbiri \"+0\" vermez; kartın üstündeki sayı o alımın rotaya kazandıracağı dakikalık gelirdir. <i>Bulgu:</i> eski yapıda dört oyuncudan dördü etkisiz alıma para harcadı."],
   ["Bir seferde tek rota","Sahne yalnız izlenen rotayı gösterir: kabul, bant ve tarayıcı, kamyon. Üstteki oklarla ya da rota listesinden başka rotaya geçilir."],
   ["Seçili aşama sahnede yanar","KABUL, AYIRMA, YÜKLEME sekmesine dokununca sahnedeki karşılığı vurgulanır; sekme adının neyi kastettiği görünür."],
   ["En iyi alım işaretli","Parası yeten kartlar arasında parayı en hızlı geri kazandıran dolu renkle gösterilir; başka sekmedeyse sekmede nokta çıkar."],
-  ["EN İYİYİ AL düğmesi","Kartların altındaki tek düğme o rotanın en hızlı geri kazandıran kartını alır; basılı tutunca art arda alır ve en iyi kart değiştikçe onu izler; hangi kartı aldığı düğmenin üstünde kısa süre yazar. <i>Bulgu:</i> kasa $697K iken $180'lik karta 11 kez basıldı, en iyi kart parmağın altından kaydı."],
-  ["Şirket geneli en iyi alım","Alt şerit bütün rotalar, araştırma ve ek depo arasında en hızlı geri kazandıranı gösterir ve oraya götürür (›). En büyük getirili adayın onda birinden az getiren alım önerilmez; geri ödemeler %10 içindeyse büyük getirili seçilir. Gelişim'deki en iyi alım kalın çerçeveyle işaretlenir. <i>Bulgu:</i> şirket $1,1M/dk iken şerit 12 dakika +$46/dk'lık kartı önerdi."],
-  ["Şerit rotayı saklamaz","Rota birikim çubuğu şeridin altında hep durur, para yetince şerit AÇ olur. Ödüller hediye ikonundaki noktayla bildirilir, şeridi işgal etmez. <i>Bulgu:</i> kasada rota parası varken şerit ÖDÜL HAZIR yazıyordu."],
+  ["EN İYİYİ AL düğmesi","Kartların altındaki tek düğme o rotanın en hızlı geri kazandıran kartını alır; basılı tutunca art arda alır. En iyi kart başka aşamadaysa düğmede aşamanın adı çıkar; alımdan sonra aşama sekmesi kendiliğinden değişmez; art arda alımda tek kısa bildirim ×N · $toplam yazar. <i>Bulgu:</i> kasa $697K iken $180'lik karta 11 kez basıldı, en iyi kart parmağın altından kaydı."],
+  ["Şirket geneli en iyi alım","Alt şerit bütün rotalar, araştırma ve ek depo arasında en hızlı geri kazandıranı gösterir ve oraya götürür (›). Alınabilirler arasında en kısa geri ödemeli alım seçilir; getirisi şirket gelirinin binde 5'inden küçük olanlar elenir, hepsi elenirse en kısa geri ödemeli kalır. Şerit sırası: prestij, yeni rota, kart seç, en iyi alım, rota birikimi, boşta yönetici, ödül. Götüren şerit okla (›), satın alan şerit fiyatla ve dolu renkle. <i>Bulgu:</i> şirket $1,1M/dk iken şerit 12 dakika +$46/dk'lık kartı önerdi."],
+  ["Şerit rotayı saklamaz","Rota birikim çubuğu (çeyrek çentikli) şeridin altında hep durur, para yetince şerit AÇ olur. Boşta yönetici en iyi alımın ve rota birikiminin altında önerilir. <i>Bulgu:</i> kasada rota parası varken şerit ÖDÜL HAZIR yazıyordu."],
+  ["Gündüz ve gece","Üstteki şirket geliri 60 sn gündüz + 60 sn gece döngüsünün ortalamasıdır; reklam ×2 açıkken yanında ×2 rozeti durur. Gece rotası gündüzken sahnede ay ve geceye kalan süre, üstte gece $X/dk. Çarpan yalnız prestij çarpanıdır (×2, ×4). <i>Kaynak:</i> Unity sürümüyle eşitlendi."],
+  ["Acil sipariş şeridin üstünde","İkinci rotadan sonra her 300 oyun saniyesinde belirir, şerit yerinde kalır; ilk yarım saniye dokunuş almaz, süresi hızdan bağımsız 20 gerçek saniye. <i>Kaynak:</i> Unity sürümüyle eşitlendi."],
   ["Ayrıntı basılı tutunca","Kartta ikon, seviye, tek sayı ve fiyat var. Süre, şans ve paket geliri değerleri önce → sonra olarak karta basılı tutunca açılır. Köşedeki i düğmesi 23 piksellik hedefi yüzünden kaldırıldı."],
   ["Biriktirmeyi de önerir","Yeni rota birikmeden önce kendini ödemeyecek bir alım şeritte önerilmez; şerit rota birikimini gösterir. <i>Simülasyon:</i> şeridi harfiyen izleyen oyuncu ilk rotayı 50. dakikada açıyordu."],
   ["Yönetici sahnedeki yuvada","Kamyonun yanındaki halkaya dokun, yöneticiyi bu rotaya ata: gelir +%20. İki rampa arasında seçim yerine hangi rotaya koyacağın kararı."],
   ["Sözleşme rotanın köşesinde","Sözleşmeli rotada sahnenin sol üstünde sayaç var; kamyon kalktıkça dolar, ödülü Ödüller'e düşer ve izin verir."],
   ["Paket türü rotanın kimliği","Bantta ve kamyonda dört özel tür ayrı şekille görünür: soğuk (daire), kırılgan (eşkenar), ekspres (üçgen), dev koli (şeritli kare). Hangi rotada hangisinin aktığı sabit; şehir satırında rota adının yanında da durur. Kartları değiştirmez, karar istemez; teslim edilen türler Ödüller'deki albümde sayılır."],
-  ["Altın paket","Yaklaşık yarım dakikada bir bantta yanıp sönen altın paket geçer; dokununca şirketin 20 saniyelik geliri kadar ödül verir (dakikada bir gelir). Dokunulmazsa tarayıcının yanında bekler, en çok üç tane birikir; başka sekmedeyken de birikir. <i>Bulgu:</i> arada bir bakan oyuncu yedi paketin çoğunu kaçırdı. <i>Yorum bulgusu:</i> Traffic Flow oyuncuları yapacak bir şey olmamasından ve ödülün reklama bağlanmasından şikâyetçi; bu ödül reklamsız."],
-  ["Gelir ×2: sahnede tek düğme","İkinci rotadan sonra sahnenin solunda durur; isteğe bağlı reklamla 10 dakika bütün gelir ikiye katlanır, sayaç düğmenin içinde. Kendiliğinden açılan pencere yok. <i>Yorum bulgusu:</i> Traffic Flow'da uzun reklama kısa ödül ve gelmeyen ödül en sık reklam şikâyetiydi; burada ödül anında başlar. Reklamsız paketi alan oyuncuda aynı düğme reklamsız çalışır."],
+  ["Altın paket","Yaklaşık yarım dakikada bir bantta yanıp sönen altın paket geçer; dokununca şirketin 20 saniyelik geliri kadar ödül verir (dakikada bir, reklam ×2 tabana girmez). Dokunulmazsa tarayıcının yanında bekler, en çok üç tane birikir; başka sekmedeyken de birikir. <i>Bulgu:</i> arada bir bakan oyuncu yedi paketin çoğunu kaçırdı. <i>Yorum bulgusu:</i> Traffic Flow oyuncuları yapacak bir şey olmamasından ve ödülün reklama bağlanmasından şikâyetçi; bu ödül reklamsız."],
+  ["Gelir ×2: sahnede tek düğme","İkinci rotadan sonra sahnenin solunda durur; isteğe bağlı reklamla 10 dakika bütün gelir ikiye katlanır, sayaç düğmenin içinde. Kendiliğinden açılan pencere yok. <i>Yorum bulgusu:</i> Traffic Flow'da uzun reklama kısa ödül ve gelmeyen ödül en sık reklam şikâyetiydi; burada ödül anında başlar. Hiçbir ödül tabanına (altın, sözleşme, dönüş, acil sipariş, kayıp kargo, sevk) girmez. Reklamsız paketi alan oyuncuda aynı düğme reklamsız çalışır."],
   ["Kazanç anı sahnede","Kamyon dolunca kalkar ve taşıdığı yükün tutarı üstünde belirir."]]],
  rotalar:["Şehir haritası","Rota listesi yerine tek şehir: her rota bir bölge. Kural eklenmedi; aynı bilgiler haritadan okunuyor.",[
-  ["Her rota bir bölge","Merkez depodan on bölgeye yol çıkar. Açık rotanın yolunda araçlar gider; kilitli bölge kesik çizgili boş arsadır."],
+  ["Her rota bir bölge","Merkez depodan on bir bölgeye yol çıkar. Açık rotanın yolunda araçlar gider; kilitli bölge kesik çizgili boş arsadır."],
   ["Yükselttikçe bölge aydınlanır","Bölgedeki on iki binadan kaçının yandığı o rotanın toplam kart seviyesine bağlı. Açık bölgenin altında dakikalık geliri yazar; rotaları karşılaştırmak için dokunmak gerekmez. <i>Bulgu:</i> optimizasyoncu beş rotayı görmek için beş kez dokundu."],
   ["Sıradaki bölge fiyatıyla görünür","Kilit, fiyat ve birikim çubuğu arsanın üstünde; para yetince çerçeve yanıp söner ve bölgeye ikinci dokunuş rotayı açar. <i>Bulgu:</i> yeni oyuncu kutuya dokunup açmayı denedi, yol bulamadı."],
   ["Dokun: bilgi, tekrar dokun: sahne","Seçilen bölgenin geliri ve en iyi alımı haritanın altındaki tek satırda. Liste dokuz satırdı, şimdi bir satır."],
   ["En iyi alım haritada","Şirket genelinde en iyi alımın olduğu bölge yanıp söner. Köşedeki nokta ve aydınlık yüzdesi kaldırıldı; playtestte kimse çözemedi."],
-  ["Gece haritası","İlk prestijden sonra gece bölgeleri yalnız gece yanar, gündüz bölgeleri gece soluklaşır."],
-  ["Prestijde şehir kurulu kalır","Kapanan bölgelerin binaları soluk renkte durur ve yeniden açmak %75 ucuzdur; prestij ekranı gelirin sıfırdan başlayacağını yazar. <i>Bulgu:</i> prestijde harita 9/9'dan 1/9'a düştü, gelir $1.41M'den $494'e; ajan ikinci prestiji yapmazdı. <i>Simülasyon:</i> %75 indirimle şeridi izleyen oyuncu eski gelirine 21 dakikada, dikkatsiz oyuncu 25 dakikada dönüyor (indirimsiz 33 ve 36); %90 ile yapılan testte ajan 6,5 dakikada dönmüştü."],
+  ["Gece haritası","Gece bölgeleri yalnız gece yanar, gündüz bölgeleri gece soluklaşır; uyuyan gece bölgesinde ay ve geceye kalan süre görünür."],
+  ["Prestijle açılan bölgeler","Gece Pazarı ★1, Hastane Nöbeti ★2, Serbest Bölge ★3: haritada kilit yerine yıldız ve prestij numarası; Serbest Bölge ortadaki boş yuvada. Gündüz sayacı açılabilir rota sayısına göre (9, sonra 10). <i>Kaynak:</i> Unity sürümüyle eşitlendi."],
+  ["Şerit ve düğme dili","Götüren öğe okla (›), satın alan öğe fiyatla ve dolu renkle; haritadaki EN İYİ ALIM düğmesi GİT › oldu. <i>Kaynak:</i> Unity sürümüyle eşitlendi."],
+  ["Prestijde şehir kurulu kalır","Kapanan bölgelerin binaları soluk renkte durur ve yeniden açmak %75 ucuzdur (Şehir kartıyla %80, %85); prestij ekranı gelirin sıfırdan başlayacağını yazar. <i>Bulgu:</i> prestijde harita 9/9'dan 1/9'a düştü, gelir $1.41M'den $494'e; ajan ikinci prestiji yapmazdı. <i>Simülasyon:</i> %75 indirimle şeridi izleyen oyuncu eski gelirine 21 dakikada, dikkatsiz oyuncu 25 dakikada dönüyor (indirimsiz 33 ve 36); %90 ile yapılan testte ajan 6,5 dakikada dönmüştü."],
   ["Yeni rota eskisini etkilemez","Her rota kendi paketini işler; yeni rota açmak başka rotanın gelirini düşürmez. <i>Bulgu:</i> eski yapıda Hava Kargo açılınca Kent Merkezi akışı 28'den 9'a düştü."]]],
  gelisim:["Gelişim","Bütün şirketi etkileyen kalıcı güçler tek ekranda: prestij, araştırma, ek depo.",[
   ["Araştırma rota kartlarıyla aynı kalıpta","Üç kart: hız, gelir, çevrimdışı süre. Etkisi tüm rotalara ve kalıcı; aynı anda biri yürür, süresi kartın altında sayar."],
   ["Ek depo iznin harcandığı yer","İzin sözleşmeden gelir, burada harcanır: her seviye tüm rotalara +%5. Eski yapıda bilgisi bir sekmede, düğmesi başka sekmedeydi."],
-  ["Prestij tekrarlanır","Her prestij geliri ikiye katlar; kasa, kartlar ve gündüz rotaları sıfırlanır, araştırma, ek depo ve gece rotaları kalır. Eşik her turda büyür. Hazır olunca giden ve kalan yan yana, basılı tutarak onay."],
-  ["Her prestij bir öncekinden ileriden başlar","Her prestijde bütün kartlar iki seviye daha yukarıdan başlar (2, 4, 6 ...) ve eşik 5 yerine 4 kat büyür. <i>Simülasyon:</i> eski sayılarla turlar 39, 49, 62 dakika sürüyor ve her turun 22–45 dakikası eski gelire dönmekle geçiyordu; yeni sayılarla turlar 30, 30, 33 dakika, toparlanma 5–14 dakika. İki rota açık başlamak hiçbir şey değiştirmedi, eklenmedi. <i>Bulgu:</i> üç testte de ajan ikinci prestiji yapmadı."],
-  ["Uzmanlık ilk prestijden sonra","Öncesinde hiç görünmez; sonra tek soru sorar: gündüz mü, gece mi."]]],
+  ["Prestij tekrarlanır","Her prestij geliri ikiye katlar; kasa, kartlar ve gündüz rotaları sıfırlanır, araştırma, ek depo ve gece rotaları kalır. Eşik her turda büyür. Hazır olunca giden ve kalan yan yana, altında YENİ kutusu (açılacak bölge, +1 kalıcı kart); basılı tutarak onay. Gelişim sekmesi prestij yapmış oyuncuya hep açık."],
+  ["Her prestij bir öncekinden ileriden başlar","Her prestijde bütün kartlar iki seviye daha yukarıdan başlar (2, 4, 6 ...; Başlangıç kartı başına +2, tavan 20) ve eşik 5 yerine 4 kat büyür. <i>Simülasyon:</i> eski sayılarla turlar 39, 49, 62 dakika sürüyor ve her turun 22–45 dakikası eski gelire dönmekle geçiyordu; yeni sayılarla turlar 30, 30, 33 dakika, toparlanma 5–14 dakika. İki rota açık başlamak hiçbir şey değiştirmedi, eklenmedi. <i>Bulgu:</i> üç testte de ajan ikinci prestiji yapmadı."],
+  ["Şirket kartları","Uzmanlık puanı kalktı. Her prestijde üç farklı kalıcı karttan biri seçilir: Gündüz, Gece (×1,15; tavan 10), Başlangıç (+2 seviye; 5), Mola (+1 sa; 4), Albüm (×1,5; 3), Altın (×1,5; 3), Sözleşme (−1 kamyon; 2), Şehir (%80, %85; 2). Seçim prestij sonrası panelde ya da Gelişim'de; bekleyen seçimde alt şerit KART SEÇ ›. <i>Kaynak:</i> Unity sürümüyle eşitlendi."]]],
  oduller:["Ödüller","Toplanacak her şey tek gelen kutusunda; sözleşme ödülü de buraya düşer.",[
-  ["Tek TOPLA","Günlük, ödül yolu, sevk hedefi ve sözleşme ödülleri aynı listede. Sözleşme satırı izin de verir."],
+  ["Tek TOPLA, türe göre tek satır","Günlük, sevk hedefi ve sözleşme ödülleri aynı listede; aynı türden ödüller tek satırda (Sözleşme ×18, toplam tutar ve izin). HEPSİNİ TOPLA listenin üstünde. <i>Kaynak:</i> Unity sürümüyle eşitlendi."],
   ["Boşken ölü ekran yok","Sıradaki ödüle kalan süre ve sezon sayacı görünür."],
   ["Günün kartı: üçünden biri, bedelsiz","İkinci rota açılınca belirir. Günde bir kez üç kart çıkar, biri seçilir, etkisi gün boyu sürer; ceza yok, bedel seçilmeyen iki kart. Kartlar farklı şeyleri ödüllendirir (bir rotanın geliri, albüm, altın paket, sözleşme, araştırma) ki her gün aynı kart seçilmesin. Seçilen rota haritada +%25 etiketi taşır. <i>Bulgu:</i> +%50 rota kartı şirket gelirini %26 artırıyor, diğer kartları anlamsız kılıyordu."],
   ["Bir kez yenileme, isteğe bağlı reklamla","Seçmeden önce BAŞKA ÜÇ KART düğmesi üç farklı kart getirir; günde bir kez. Prototipte reklam oynatılmaz, düğme doğrudan yeniler. <i>Yorum bulgusu:</i> Traffic Flow'da en sık övgü zorunlu reklam olmaması, en sık reklam şikâyeti ödülün gelmemesi; bu yüzden reklam yalnız isteğe bağlı ve ödülü kesin."],
   ["Kayıp Kargo'da ek tarama","Taramalar bitince kutular söner ve +3 TARAMA · reklam düğmesi çıkar; günde bir kez. <i>Bulgu:</i> 0 taramada kutular parlak kalıyor, dokununca tepki vermiyordu."],
-  ["Dönüş ekranı","Alttaki Dönüş ekranı göster düğmesiyle açılır: çevrimdışı kazanç tek sayı, TOPLA ya da reklamla ×2. Reklamsız ödül %25 verimle hesaplanır, reklam bunu %50'ye çıkarır. <i>Simülasyon:</i> %50 ile bir dönüş sıradaki rota fiyatının 10–34 katını verip ilk dakikada 3 rota açtırıyordu; %25 ile ilk prestij günü değişmiyor (aktif 2. gün, idle 4. gün). Kapatma düğmesi de kazancı verir; reklam izlemeyen bir şey kaybetmez."],
+  ["Dönüş ekranı","Alttaki Dönüş ekranı göster düğmesiyle açılır: çevrimdışı kazanç tek sayı, TOPLA ya da reklamla ×2. Reklamsız ödül %25 verimle hesaplanır, reklam bunu %50'ye çıkarır; süre sınırı Mola araştırması ve Mola kartıyla uzar. <i>Simülasyon:</i> %50 ile bir dönüş sıradaki rota fiyatının 10–34 katını verip ilk dakikada 3 rota açtırıyordu; %25 ile ilk prestij günü değişmiyor (aktif 2. gün, idle 4. gün). Kapatma düğmesi de kazancı verir; reklam izlemeyen bir şey kaybetmez."],
   ["Albüm paket türlerine anlam verir","Her özel türden ve altın paketten teslim ettikçe sayaç dolar; eşik dolunca kutu yanar, dokununca kalıcı +%1 gelir verir. Tür başına beş basamak, toplam en çok +%25; prestijde sıfırlanmaz. Karar istemez, yalnız toplanır. <i>Bulgu:</i> dört oyuncu da şekilleri gördü, hiçbiri anlam veremedi. Eşikler ve +%1 denge denetiminden geçmedi."],
-  ["Kayıp Kargo açılınca belirir","Kilitliyken gösterilmez; ödülü gelire oranlı."]]]};
+  ["Günün kartı ve Kayıp Kargo kilitlenmez","Bir kez açılınca prestij rotaları sıfırlasa da kapanmaz; Kayıp Kargo ödülü reklamsız gelire oranlı."]]]};
 function notes(){const n=NOTES[tab];document.getElementById("notes-title").textContent=n[0]+" ekranında ne değişti";document.getElementById("notes-sub").textContent=n[1];
   document.getElementById("notes-list").innerHTML=n[2].map(x=>`<div class="note"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}
 
 /* --- oynanabilir test sayfası: hız, kayıt, test düğmeleri --- */
-let SPD=1;const KEY="parcelworks-proto-save";
+const KEY="parcelworks-proto-save";
 const DCI={r:I.coin,a:I.box,g:I.star,s:I.seal,t:I.flask};
 function snap(){const d=S.dc,o=d.opts?d.opts.map(x=>({...x,ic:undefined})):null;
-  return JSON.stringify({S:{...S,gold:null,dc:{...d,opts:o,pick:d.pick?d.opts.indexOf(d.pick):-1}},prestiged,guide,scans,v:1})}
+  return JSON.stringify({S:{...S,dc:{...d,opts:o,pick:d.pick?d.opts.indexOf(d.pick):-1}},prestiged,guide,scans,v:2})}
 function save(){try{localStorage.setItem(KEY,snap())}catch(e){}}
 function restore(){let j=null;try{j=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
-  if(!j||!j.S||!j.S.routes)return false;
-  S=j.S;if(S.dc.opts)S.dc.opts.forEach(x=>x.ic=DCI[x.k]);S.dc.pick=S.dc.pick>=0&&S.dc.opts?S.dc.opts[S.dc.pick]:null;S.gold=null;
+  if(!j||j.v!==2||!j.S||!j.S.routes||!j.S.cardLv)return false;
+  S=j.S;if(S.dc.opts)S.dc.opts.forEach(x=>x.ic=DCI[x.k]);S.dc.pick=S.dc.pick>=0&&S.dc.opts?S.dc.opts[S.dc.pick]:null;S.offerAt=0;
   prestiged=!!j.prestiged;guide=j.guide;scans=j.scans;lastKey="";return true}
-(function loopA(){try{tickA()}catch(e){}setTimeout(loopA,Math.max(60,600/SPD))})();
-setInterval(()=>{for(let i=0;i<SPD;i++)tickB()},1000);
 setInterval(save,3000);window.addEventListener("pagehide",save);
 document.getElementById("t-reset").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}load(1);save()});
-document.getElementById("t-away").addEventListener("click",()=>{over={t:"back"};tab="depo";render()});
+document.getElementById("t-away").addEventListener("click",()=>{away(7200);if(S.pendRet>0){over={t:"back"};tab="depo"}render()});
 document.querySelectorAll("#tbar [data-s]").forEach(b=>b.addEventListener("click",()=>{SPD=+b.dataset.s;document.querySelectorAll("#tbar [data-s]").forEach(x=>x.classList.toggle("on",x===b))}));
 const hs=(location.hash||"").slice(1).split("-");
 load(1);skin("plan");if(restore())render();

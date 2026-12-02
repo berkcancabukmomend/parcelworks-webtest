@@ -1,4 +1,4 @@
-Merhaba! Bu yeni bir oyunumuz: Parcel Works. Senin bulut Chrome'unda WebGL olmadığı için bu turda oyunun HTML sürümünü oynuyorsun (WebGL gerektirmez; kurallar, içerik ve denge 20261202a ile aynı):
+Merhaba! Bu yeni bir oyunumuz: Parcel Works. Senin bulut Chrome'unda WebGL olmadığı için bu turda oyunun HTML sürümünü oynuyorsun (WebGL gerektirmez; kurallar, içerik ve denge güncel Unity sürümüyle eşitlendi: 20261202b):
   https://berkcancabukmomend.github.io/parcelworks-webtest/proto/
 Chrome'da aç; kurulum ve giriş gerekmez. Oyun dikey bir pencere olarak ortada durur; pencereyi olabildiğince yüksek tut. Alt kısım ekrana sığmazsa oyunun içinde aşağı kaydır.
 
@@ -38,6 +38,6 @@ Rapor formatı (önceki turlardaki gibi): anlaşılır / kafa karıştıran, hat
 
 Öneri yazarken "buraya bir açıklama satırı ekle" deme: bu oyunda metin bilerek az tutuluyor. Sorunu yaz; çözümü ikon, renk, hareket ya da yerleşim olarak düşün.
 
-Rapor etme (bilinen): bu HTML sürümünde gündüz/gece döngüsü kısa tutulmuştur (20 sn); "Sıradaki ödül 3 sa 12 dk" yazısı ve günlük seri sabittir (gerçek saate bağlı değil); kamyon ve paket animasyonu hızlandırınca kesik görünebilir; ses yok; reklamlar ve satın almalar bu sürümde yok; ses kapalı; bildirim ve titreşim yok; köşedeki "Development Build" yazısı; üstteki TEST şeridi; sanal makinedeki FPS/akıcılık (telefonda ölçüyoruz); fareyle oynamak (telefonda parmakla).
+Rapor etme (bilinen): bu HTML sürümünde günlük seri ve günün kartı gerçek takvim gününe bağlıdır, hızlandırınca ilerlemez; kamyon ve paket animasyonu hızlandırınca kesik görünebilir; ses yok; reklamlar ve satın almalar bu sürümde yok; ses kapalı; bildirim ve titreşim yok; köşedeki "Development Build" yazısı; üstteki TEST şeridi; sanal makinedeki FPS/akıcılık (telefonda ölçüyoruz); fareyle oynamak (telefonda parmakla).
 
 Notları ve ekran görüntülerini indirilebilir dosya olarak ver: notlar-pw.md + olcumler-pw.csv + gorseller-pw.zip. Satın alma ya da gerçek para işlemi yapma.
