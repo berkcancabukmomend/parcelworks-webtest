@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel Works</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito+Sans:wght@600;700;800&display=swap">
+<style>
+/* Yerleşim: solda oynanabilir telefon, sağda o ekranda neyin neden değiştiği. Oyunun kendi Sinyal teması, tek (koyu) görünüm. */
+:root{
+  color-scheme:dark;
+  --page:#07080A; --ink:#F3F4F6; --muted:#9AA1AD; --rule:#2C3039;
+  --navy:#16181D; --panel:#0B0C0F; --card:#22252D; --card2:#2A2E37;
+  --mint:#C6FF2E; --mint-ink:#141A00; --blue:#4CC3FF; --orange:#FF8A1F; --yellow:#FFD23F; --red:#FF4D4D;
+  --display:"Nunito Sans",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ink2:#E8ECEF; --line:#2A2F36; --dim:#7C8590; --warn:#FFD23F; --black:#050607; --tint:#12200A;
+  --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.head h1{font-family:var(--mono);font-weight:700;font-size:26px;line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.head p{color:var(--muted);max-width:62ch;margin:0}
+.layout{display:flex;flex-wrap:wrap;gap:32px;margin-top:24px;align-items:flex-start}
+.stagecol{flex:0 0 auto;width:min(380px,100%)}
+.notes{flex:1 1 320px;min-width:0}
+.seg{display:flex;background:var(--navy);border:1px solid var(--rule);border-radius:999px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);font:700 13px var(--body);padding:8px 6px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:focus-visible,.pw button:focus-visible,.demo button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.demo{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.demo button{border:1px solid var(--rule);background:var(--navy);color:var(--ink);font:700 12px var(--body);padding:7px 12px;border-radius:999px;cursor:pointer}
+.notes h2{font-family:var(--mono);font-size:18px;margin:0 0 4px}
+.notes .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.note{border-top:1px solid var(--rule);padding:12px 0}
+.note b{display:block;font-size:15px}
+.note span{display:block;color:var(--muted);font-size:14px}
+.note i{font-style:normal;color:var(--orange);font-weight:700}
+.port{margin-top:18px;padding:14px 16px;background:var(--navy);border-radius:14px;font-size:13.5px;color:var(--muted)}
+.port b{color:var(--ink)}
+.port code{font-family:ui-monospace,Menlo,monospace;color:var(--mint);font-size:12.5px}
+
+/* ===== Telefon içi: yalnız UI Toolkit'e birebir taşınabilen özellikler (flex, margin, border, radius, düz renk, transition). Sahne SVG'si hariç grid, gap, gradient, gölge, ::before yok. ===== */
+.pw{position:relative;display:flex;flex-direction:column;height:860px;max-height:96vh;background:var(--black);border-radius:30px;border:2px solid var(--line);overflow:hidden;font-family:var(--mono);color:var(--ink2);text-transform:none}
+.pw button{font-family:var(--mono);cursor:pointer}
+.pw svg{display:block}
+.pw-top{display:flex;flex-direction:row;align-items:center;padding:16px 14px 10px;border-bottom:1px solid var(--line)}
+.pw-top__l{flex:1;display:flex;flex-direction:column;font-size:12px;color:var(--dim)}
+.pw-top__l span{display:flex;flex-direction:row;align-items:center;color:var(--ink2);margin-top:3px}
+.pw-top__l svg{margin-right:5px;color:var(--blue)}
+.pw-top__c{flex:1;display:flex;flex-direction:column;align-items:center}
+.pw-top__n{font-size:13px;letter-spacing:.08em}
+.pw-top__k{font-size:10px;color:var(--dim);letter-spacing:.1em;margin-top:2px}
+.pw-rate{font-size:17px;font-weight:700;color:var(--mint);transition:transform .25s}
+.pw-rate--bump{transform:scale(1.18)}
+.pw-top__r{flex:1;display:flex;flex-direction:column;align-items:flex-end}
+.pw-cash__amt{font-size:20px;font-weight:700;color:var(--mint);line-height:1.1}
+.pw-top__r span{font-size:12px;color:var(--blue);margin-top:3px}
+.pw-body{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding:0 12px;min-height:0}
+.pw-scene{flex:1;min-height:250px;width:100%;font-family:var(--mono)}
+.pw-h{display:flex;flex-direction:row;align-items:center;margin:14px 0 10px}
+.pw-h__t{font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.pw-h__r{margin-left:auto;display:flex;flex-direction:row}
+
+.pw-seg3{display:flex;flex-direction:row;border:1px solid var(--line);margin-top:6px}
+.pw-seg3 button{flex:1;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink2);font-size:13px;letter-spacing:.08em;padding:9px 0}
+.pw-seg3 button.is-on{background:var(--mint);color:var(--mint-ink);font-weight:700}
+.pw-seg3 button.is-locked{color:var(--lock)}
+.pw-ups{display:flex;flex-direction:row;margin:12px -4px 10px}
+.pw-up{flex:1;min-width:0;margin:0 4px;padding:0;border:1px solid var(--line);background:transparent;color:var(--ink2);display:flex;flex-direction:column;text-align:left;transition:border-color .2s,opacity .2s,transform .1s}
+.pw-up:active{transform:scale(.97)}
+.pw-up__t{font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:7px 7px 0;line-height:1.25;min-height:34px}
+.pw-up__lv{font-size:10px;color:var(--dim);padding:0 7px}
+.pw-up__v{font-size:11.5px;color:var(--blue);padding:7px 7px 0}
+.pw-up__s{font-size:10px;color:var(--dim);padding:2px 7px 8px}
+.pw-up__p{font-size:13px;font-weight:700;text-align:center;padding:7px 2px;border-top:1px solid var(--line);color:var(--dim);margin-top:auto}
+.pw-up--on{border-color:var(--mint)} .pw-up--on .pw-up__p{border-color:var(--mint);background:var(--tint);color:var(--mint)} .pw-up--on .pw-up__s{color:var(--mint)}
+.pw-up--best .pw-up__p{background:var(--mint);color:var(--mint-ink)}
+.pw-up--soft{border-color:var(--softb);opacity:.75} .pw-up--soft .pw-up__p{border-color:var(--softb);color:var(--softt)}
+.pw-up--off{opacity:.55}
+.pw-up--hot{border-color:var(--warn)} .pw-up--hot .pw-up__t{color:var(--warn)}
+.pw-up--empty{opacity:.3}
+
+.pw-goal{display:flex;flex-direction:column;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink2);padding:9px 14px 8px;text-align:left;width:100%}
+.pw-goal__r{display:flex;flex-direction:row;align-items:center;font-size:12px;letter-spacing:.04em}
+.pw-goal__r b{color:var(--mint);margin-right:8px;font-weight:700}
+.pw-goal__r span{margin-left:auto;color:var(--dim)}
+.pw-goal--buy{background:var(--mint)}
+.pw-goal--buy .pw-goal__r,.pw-goal--buy .pw-goal__r b,.pw-goal--buy .pw-goal__r span{color:var(--mint-ink);font-weight:700}
+.pw-goal .pw-bar{margin-top:7px}
+.pw-goal__ic{width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-right:10px;color:var(--dim)}
+.pw-goal__m{flex:1;min-width:0}
+
+.pw-tabs{display:flex;flex-direction:row;border-top:1px solid var(--line);padding-bottom:10px}
+.pw-tab{position:relative;flex:1;border:0;border-top:2px solid transparent;background:transparent;color:var(--dim);display:flex;flex-direction:column;align-items:center;padding:14px 0 10px}
+.pw-tab.is-on{color:var(--mint);border-top-color:var(--mint);background:var(--tabon)}
+.pw-tab--locked{color:var(--lock)}
+.pw-badge{position:absolute;top:8px;left:50%;margin-left:14px;width:8px;height:8px;border-radius:4px;background:var(--mint)}
+
+.pw-bar{height:3px;background:var(--track);overflow:hidden}
+.pw-bar__f{height:100%;background:var(--blue);transition:width .4s}
+.pw-bar__f--b{background:var(--orange)} .pw-bar__f--mint{background:var(--mint)} .pw-bar__f--red{background:var(--red)} .pw-bar__f--yellow{background:var(--warn)}
+.pw-chip{display:flex;flex-direction:row;align-items:center;font-size:12px;margin-left:8px}
+.pw-chip svg{margin-right:4px}
+.pw-mult{display:flex;flex-direction:row;border:1px solid var(--line)}
+.pw-mult button{border:0;border-left:1px solid var(--line);background:transparent;color:var(--dim);font-size:11px;padding:5px 9px}
+.pw-mult button.is-on{background:var(--ink2);color:var(--black);font-weight:700}
+.pw-tri{display:flex;flex-direction:row;border:1px solid var(--line);margin-top:10px}
+.pw-tri button{flex:1;border:0;border-right:1px solid var(--line);background:transparent;color:var(--dim);font-size:12px;letter-spacing:.06em;padding:8px 0}
+.pw-tri button.is-on{background:var(--mint);color:var(--mint-ink);font-weight:700}
+
+.pw-btn{border:1px solid var(--mint);background:var(--tint);color:var(--mint);font-size:13px;font-weight:700;padding:9px 6px;width:100%;margin-top:8px;transition:transform .1s}
+.pw-btn:active{transform:scale(.97)}
+.pw-btn--soft{border-color:var(--softb);color:var(--softt);background:transparent}
+.pw-btn--off{border-color:var(--line);color:var(--dim);background:transparent}
+.pw-btn--best{background:var(--mint);color:var(--mint-ink)}
+.pw-btn--row{display:flex;flex-direction:row;align-items:center;justify-content:center}
+.pw-btn--row svg{margin-right:8px}
+
+.pw-route{display:flex;flex-direction:row;align-items:center;border:1px solid var(--line);padding:9px;margin-bottom:8px}
+.pw-route__stripe{width:3px;align-self:stretch;background:var(--blue);margin-right:10px}
+.pw-route__stripe--b{background:var(--orange)}
+.pw-route__m{flex:1;min-width:0;border:0;background:transparent;color:var(--ink2);text-align:left;padding:0}
+.pw-route__n{display:flex;flex-direction:row;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.pw-route__n svg{margin-left:6px;color:var(--blue)}
+.pw-route__v{font-size:16px;font-weight:700;color:var(--mint);margin-top:2px}
+.pw-route__v small{font-size:10px;font-weight:400;color:var(--dim)}
+.pw-cap{position:relative;height:3px;background:var(--track);margin:8px 10px 2px 0}
+.pw-cap__f{height:3px;background:var(--mint);transition:width .4s}
+.pw-cap__f--short{background:var(--warn)}
+.pw-cap__mark{position:absolute;top:-4px;width:2px;height:11px;background:var(--ink2)}
+.pw-act{width:78px;margin-left:6px;border:1px solid var(--mint);background:var(--tint);color:var(--mint);padding:6px 2px;display:flex;flex-direction:column;align-items:center;transition:transform .1s}
+.pw-act:active{transform:scale(.96)}
+.pw-act__p{font-size:12px;font-weight:700;margin-top:3px}
+.pw-act__g{font-size:9.5px;margin-top:1px}
+.pw-act--soft{border-color:var(--softb);color:var(--softt);background:transparent}
+.pw-act--off{border-color:var(--line);color:var(--dim);background:transparent}
+.pw-act--best{background:var(--mint);color:var(--mint-ink)}
+.pw-route--locked{border-style:dashed}
+.pw-more{display:flex;flex-direction:row;align-items:center;justify-content:center;color:var(--dim);font-size:11px;letter-spacing:.08em;padding:10px}
+.pw-more svg{margin-right:6px}
+
+.pw-card{border:1px solid var(--line);padding:11px;margin-bottom:10px}
+.pw-card__h{display:flex;flex-direction:row;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pw-card__h svg{margin-right:8px;color:var(--mint)}
+.pw-card__h span{margin-left:auto;color:var(--dim);font-size:10.5px;font-weight:400;letter-spacing:0;text-transform:none}
+.pw-card__row{display:flex;flex-direction:row;margin:4px -4px 0}
+.pw-card__row>*{flex:1;margin-left:4px;margin-right:4px}
+.pw-keys{display:flex;flex-direction:row;margin-top:9px;align-items:center}
+.pw-key{width:22px;height:22px;border:1px solid var(--line);margin-right:8px;display:flex;align-items:center;justify-content:center;color:var(--dim)}
+.pw-key.is-on{border-color:var(--blue);color:var(--blue)}
+.pw-prestige{background:var(--mint);color:var(--mint-ink);border:0;padding:14px;width:100%;margin-bottom:10px;display:flex;flex-direction:row;align-items:center}
+.pw-prestige b{font-size:24px;margin-left:auto}
+.pw-prestige span{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+
+.pw-inbox{display:flex;flex-direction:row;align-items:center;border-top:1px solid var(--line);padding:10px 0;margin-top:8px;font-size:11.5px}
+.pw-inbox svg{margin-right:10px;color:var(--dim)}
+.pw-inbox b{margin-left:auto;font-size:13px;color:var(--mint)}
+.pw-streak{display:flex;flex-direction:row;justify-content:space-between;margin-top:10px}
+.pw-day{width:34px;height:34px;border:1px solid var(--line);color:var(--dim);display:flex;align-items:center;justify-content:center;font-size:12px}
+.pw-day.is-done{background:var(--tint);border-color:var(--mint);color:var(--mint)} .pw-day.is-now{border-color:var(--warn);color:var(--warn)}
+.pw-crates{display:flex;flex-direction:row;margin:10px -4px 0}
+.pw-crate{flex:1;margin:0 4px;height:62px;border:1px solid var(--line);background:transparent;color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;transition:transform .2s,background-color .2s}
+.pw-crate.is-hit{background:var(--mint);color:var(--mint-ink);border-color:var(--mint);transform:scale(1.05)} .pw-crate.is-miss{opacity:.35}
+.pw-empty{display:flex;flex-direction:column;align-items:center;color:var(--dim);padding:24px 0;font-size:12px}
+.pw-empty svg{color:var(--mint);margin-bottom:8px}
+.pw-empty span{margin-top:4px;font-size:11px}
+
+.pw-cycle{display:flex;flex-direction:row;align-items:center;justify-content:space-between;margin-top:10px}
+.pw-cycle__s{width:50px;height:50px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--dim)}
+.pw-cycle__s.is-now{border-color:var(--warn);color:var(--warn)}
+.pw-cycle__a{color:var(--dim)}
+.pw-stock{position:relative;height:8px;background:var(--track);margin-top:12px;display:flex;flex-direction:row}
+.pw-diag{display:flex;flex-direction:row;align-items:center;font-size:11.5px;margin-top:12px}
+.pw-diag svg{margin-right:8px}
+
+.pw-slot{padding:0}
+.pw-event{border-top:1px solid var(--warn);padding:10px 14px}
+.pw-event__h{display:flex;flex-direction:row;align-items:center;font-size:12px;letter-spacing:.06em;color:var(--warn);margin-bottom:7px}
+.pw-event__h span{margin-left:auto;color:var(--dim)}
+.pw-event__opts{display:flex;flex-direction:row;margin:9px -4px 0}
+.pw-event__opts button{flex:1;margin:0 4px;border:1px solid var(--ink2);background:transparent;color:var(--ink2);padding:8px 4px;font-weight:700;font-size:13px}
+.pw-event__opts small{display:block;color:var(--dim);font-weight:400;font-size:10px;margin-top:2px}
+
+.pw-over{position:absolute;left:0;top:0;right:0;bottom:0;background:var(--scrim);display:flex;flex-direction:column;justify-content:flex-end}
+.pw-sheet{background:var(--black);border-top:1px solid var(--mint);padding:18px 14px 22px}
+.pw-sheet__h{display:flex;flex-direction:row;align-items:center;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.pw-x{margin-left:auto;width:32px;height:32px;border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:13px}
+.pw-stats{display:flex;flex-direction:row;margin:0 -4px}
+.pw-stat{flex:1;margin:0 4px;border:1px solid var(--line);padding:10px 4px;display:flex;flex-direction:column;align-items:center;color:var(--dim)}
+.pw-stat--warn{border-color:var(--warn);color:var(--warn)}
+.pw-stat b{font-size:18px;color:var(--ink2);margin-top:5px}
+.pw-stat small{font-size:10px}
+.pw-pcols{display:flex;flex-direction:row;margin:0 -4px}
+.pw-pcol{flex:1;margin:0 4px;border:1px solid var(--line);padding:10px}
+.pw-pcol__t{font-size:10.5px;letter-spacing:.1em;color:var(--dim);margin-bottom:6px}
+.pw-pitem{display:flex;flex-direction:row;align-items:center;font-size:12px;margin:7px 0}
+.pw-pitem svg{margin-right:8px}
+.pw-pitem--lose{color:var(--red)} .pw-pitem--keep{color:var(--mint)}
+.pw-big{display:flex;flex-direction:row;align-items:center;justify-content:center;font-size:36px;font-weight:700;margin:16px 0 12px}
+.pw-big span{color:var(--dim);font-size:22px;margin:0 14px}
+.pw-big b{color:var(--mint)}
+.pw-hold{position:relative;height:50px;border:1px solid var(--mint);background:transparent;overflow:hidden;width:100%;color:var(--mint);font-weight:700;font-size:13px;letter-spacing:.04em}
+.pw-hold__f{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--mint)}
+.pw-hold__t{position:relative}
+.pw-hold.is-holding .pw-hold__f{width:100%;transition:width 1.2s linear}
+.pw-hold.is-holding{color:var(--mint-ink)}
+.pw-trk{transition:transform .6s ease-in,opacity .5s}
+.pw-trk.is-out{transform:translateY(-250px);opacity:0}
+.pw-pay{opacity:0;transition:opacity .35s,transform 1s ease-out}
+.pw-pay.is-on{opacity:1;transform:translateY(-46px)}
+.pw-chain{display:flex;flex-direction:row;margin:2px -3px 8px}
+.pw-link{flex:1;min-width:0;margin:0 3px;border:0;background:transparent;color:var(--dim);padding:0;text-align:left}
+.pw-link__n{font-size:10px;letter-spacing:.08em}
+.pw-link__b{height:5px;background:var(--track);margin:5px 0 4px}
+.pw-link__f{height:5px;background:var(--ink2);transition:width .5s}
+.pw-link__v{font-size:13px;font-weight:700;color:var(--ink2)}
+.pw-link__v span{font-size:9.5px;font-weight:400;color:var(--dim)}
+.pw-link.is-hot .pw-link__n,.pw-link.is-hot .pw-link__v{color:var(--warn)}
+.pw-link.is-hot .pw-link__f{background:var(--warn)}
+.pw-up__t{font-size:11px;min-height:36px}
+.pw-up__lv{font-size:10.5px}
+.pw-up__v{font-size:12.5px;padding-top:9px}
+.pw-up__s{font-size:10.5px;padding-bottom:10px}
+.pw-up__p{font-size:14px;padding:9px 2px}
+.pw-seg3 button{font-size:13.5px;padding:10px 0}
+.pw-scene{min-height:300px}
+.pw-up{position:relative;align-items:center;text-align:center;padding-top:14px}
+.pw-up__ic{color:var(--ink2)}
+.pw-up__n{font-size:11px;letter-spacing:.06em;margin-top:7px;max-width:100%;overflow:hidden;white-space:nowrap;padding:0 4px}
+.pw-up .pw-pips{display:flex;flex-direction:row;height:8px;margin-top:8px}
+.pw-up .pw-pip{width:3px;height:8px;margin:0 1px;background:var(--track)}
+.pw-up .pw-pip.is-on{background:var(--ink2)}
+.pw-up__g{font-size:21px;font-weight:700;color:var(--mint);margin-top:12px;line-height:1}
+.pw-up__u{font-size:10px;color:var(--dim);margin:4px 0 12px}
+.pw-up__p{align-self:stretch}
+.pw-up--soft .pw-up__g,.pw-up--off .pw-up__g{color:var(--dim)}
+.pw-up--hot .pw-up__ic,.pw-up--hot .pw-up__n{color:var(--warn)}
+.pw-up--empty .pw-up__ic{color:var(--lock)}
+.pw-hand{position:absolute;right:4px;bottom:-16px;width:36px;height:36px;animation:pwtap 1s ease-in-out infinite}
+.pw-hand--goal{right:18px;bottom:auto;top:14px}
+.pw-goal{position:relative;min-height:52px;justify-content:center}
+@keyframes pwtap{50%{transform:translateY(-9px)}}
+.pw-up__bang{position:absolute;top:-1px;right:-1px;width:20px;height:20px;background:var(--warn);color:var(--warnink);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pw-tip{font-size:12px;letter-spacing:.08em;color:var(--warn);text-align:center;padding:0 0 8px}
+.pw-up__i{position:absolute;top:0;right:0;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim);border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pw-buybest{margin:0 0 10px;padding:11px 6px;display:flex;flex-direction:column;align-items:center}
+.pw-buybest small{font-size:9.5px;font-weight:400;margin-top:2px}
+.pw-ups{margin-bottom:8px}
+.pw-arrow{border:0;background:transparent;color:var(--blue);font-size:18px;line-height:1;padding:0 8px}
+.pw-top__n{display:flex;flex-direction:row;align-items:center;white-space:nowrap}
+.pw-top__c{flex:1.7}
+.pw-route__s{font-size:10.5px;color:var(--dim);margin-top:3px}
+.pw-route__s.is-on{color:var(--mint)}
+.pw-tip{color:var(--blue)}
+.pw-top{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.pw-tabs{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.pw-scene{min-height:150px}
+.pw-arrow{min-width:44px;height:44px}
+.pw-x{width:44px;height:44px}
+.pw-seg3 button{min-height:48px;padding:0}
+.pw-seg3 button.is-on{background:transparent;color:var(--ink2);font-weight:700;border-bottom:3px solid var(--mint)}
+.pw-btn,.pw-act{min-height:48px;justify-content:center}
+.pw-goal__r{flex-wrap:wrap}
+.pw-route__n small{font-size:10px;color:var(--blue);text-transform:none}
+.pw-up--off{opacity:1}
+.pw-up--off .pw-up__ic,.pw-up--off .pw-up__n{color:var(--dim)}
+.pw-up--best{border-width:2px}
+.pw-up--best .pw-up__p{background:var(--tint);color:var(--mint)}
+.pw-hint{font-size:10px;color:var(--dim);text-align:center;padding:0 0 6px}
+@media (max-height:760px){.pw-scene{min-height:96px}.pw-up__u{display:none}.pw-up__g{margin-bottom:8px}.pw-ups{margin-top:8px}.pw-up{padding-top:8px}.pw-up__ic{display:none}.pw-up__n{margin-top:0}.pw-up .pw-pips{margin-top:5px}.pw-up__g{margin-top:7px;font-size:18px}.pw-up__u{margin:2px 0 6px}.pw-buybest{padding:6px}.pw-tip,.pw-hint{display:none}.pw-top{padding-bottom:6px}}
+@media (prefers-reduced-motion:reduce){.pw .pw-hold.is-holding .pw-hold__f{transition:width 1.2s linear!important}}
+@media (prefers-reduced-motion:reduce){.pw-hand{animation:none}}
+@media (prefers-reduced-motion:reduce){.pw *{transition:none!important}}
+.pw{--track:#1B1F24;--softb:#3A4A14;--softt:#7E9A2A;--tabon:#0D1114;--lock:#333941;--scrim:rgba(5,6,7,.88);--ln2:#3A4048;--ln3:#5A626C;--wire:#C9CED4;--warnink:#221A00}
+.pw[data-skin="gunduz"]{--black:#F3F5FA;--ink2:#172033;--dim:#5A6579;--line:#D3DAE6;--wire:#26324D;--ln2:#B9C3D4;--ln3:#8792A8;--track:#DDE3EE;--mint:#0A7A45;--mint-ink:#FFFFFF;--tint:#DDF5E8;--blue:#1463C4;--orange:#C25A00;--warn:#D92D4A;--warnink:#FFFFFF;--red:#D92D4A;--softb:#A9D9BF;--softt:#2F7A55;--tabon:#E6EBF4;--lock:#B4BDCC;--scrim:rgba(23,32,51,.55)}
+.pw[data-skin="plan"]{--black:#0A2342;--ink2:#EAF2FF;--dim:#8FA9CC;--line:#1E4170;--wire:#C4DBFF;--ln2:#2F5C97;--ln3:#5F86BD;--track:#143460;--mint:#FFD23F;--mint-ink:#2B2000;--tint:#3A3410;--blue:#5CC8FF;--orange:#FF9F5A;--warn:#FF5D73;--warnink:#3A0010;--red:#FF5D73;--softb:#6B5A1E;--softt:#B39A3C;--tabon:#0F2E55;--lock:#2A4A78;--scrim:rgba(4,16,33,.86)}
+.pw[data-skin="seker"]{--black:#24163F;--ink2:#F6EEFF;--dim:#A796C9;--line:#45326F;--wire:#EADBFF;--ln2:#5A4590;--ln3:#8672B5;--track:#35245A;--mint:#FFCB2E;--mint-ink:#33240A;--tint:#4A3A1A;--blue:#3FD6FF;--orange:#FF6FA8;--warn:#FF8A3D;--warnink:#3A1600;--red:#FF5C7A;--softb:#7A6226;--softt:#C2A44A;--tabon:#2E1D50;--lock:#4A3877;--scrim:rgba(20,10,40,.86)}
+.pw-alb{display:flex;flex-direction:row;margin:10px -3px 0}
+.pw-albc{flex:1;min-width:0;margin:0 3px;padding:9px 0 7px;border:1px solid var(--line);background:transparent;color:var(--ink2);display:flex;flex-direction:column;align-items:center;transition:transform .1s}
+.pw-albc.is-on{border-color:var(--mint);background:var(--tint);color:var(--mint)}
+.pw-albc.is-on:active{transform:scale(.96)}
+.pw-albc__n{font-size:9px;letter-spacing:.03em;margin-top:6px;color:var(--dim)}
+.pw-albc .pw-pips{display:flex;flex-direction:row;height:6px;margin-top:6px}
+.pw-albc .pw-pip{width:5px;height:6px;margin:0 1px;background:var(--track)}
+.pw-albc .pw-pip.is-on{background:var(--mint)}
+.pw-albc__v{font-size:10px;font-weight:700;margin-top:5px}
+.pw-map{flex:0 0 auto;width:100%;font-family:var(--mono);margin-bottom:8px}
+
+/* oynanabilir test sayfası */
+.head,.notes,.seg,.demo{display:none!important}
+html,body{margin:0;height:100%}
+.wrap{max-width:none;padding:0;height:100%;display:flex;flex-direction:column;align-items:center}
+.layout{margin-top:0;flex:1;min-height:0;justify-content:center;width:100%}
+.stagecol{width:min(380px,100%);height:100%;display:flex;flex-direction:column}
+.pw{height:auto;flex:1;min-height:0;max-height:none;border-radius:0;border-width:0 1px}
+.tbar{display:flex;flex-direction:row;align-items:center;background:#143460;border-bottom:1px solid #1E4170;padding:0 6px 0 10px;font:700 10px "Space Mono",monospace;color:#8FA9CC;letter-spacing:.08em;flex:0 0 auto}
+.tbar span{flex:1}
+.tbar button{min-width:40px;height:28px;margin-left:4px;border:1px solid #2F5C97;background:transparent;color:#EAF2FF;font:12px "Space Mono",monospace;cursor:pointer}
+.tbar button.w{min-width:58px;font-size:10px}
+.tbar button.on{background:#FFD23F;color:#2B2000;border-color:#FFD23F;font-weight:700}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <h1>Parcel Works UI Prototipi</h1>
+    <p>Dört oyuncu profilinin playtest bulgularına göre sadeleştirilmiş arayüz; oyun yapısı Traffic Flow'daki gibi: her rota kendi sahnesi ve dokuz yükseltmesi. Sahne ve renkler Parcel Works'ün kendisinden. Telefon tıklanabilir; sayılar örnek, ekonomi kodundan gelmiyor. Aşamayı değiştirince hangi sistemlerin ne zaman göründüğünü izle.</p>
+  </header>
+  <div class="layout">
+    <div class="stagecol">
+      <div class="seg" role="group" aria-label="Oyun aşaması">
+        <button id="stage-1" aria-pressed="true">İlk dakika</button>
+        <button id="stage-2" aria-pressed="false">Orta oyun</button>
+        <button id="stage-3" aria-pressed="false">Geç oyun</button>
+      </div>
+      <div class="seg" role="group" aria-label="Renk paleti">
+        <button id="skin-sinyal" aria-pressed="true">Sinyal</button>
+        <button id="skin-gunduz" aria-pressed="false">Gündüz</button>
+        <button id="skin-plan" aria-pressed="false">Plan</button>
+        <button id="skin-seker" aria-pressed="false">Şeker</button>
+      </div>
+      <div class="tbar" id="tbar"><span>TEST</span><button class="w" id="t-reset">SIFIRLA</button><button class="w" id="t-away">+2 SA</button><button data-s="1" class="on">1×</button><button data-s="5">5×</button><button data-s="10">10×</button><button data-s="20">20×</button></div>
+      <div class="pw" id="pw" lang="tr"></div>
+      <div class="demo">
+        <button id="demo-event">Olay kartı göster</button>
+        <button id="demo-back">Dönüş ekranı göster</button>
+        <button id="demo-reset">Aşamayı sıfırla</button>
+      </div>
+    </div>
+    <aside class="notes">
+      <h2 id="notes-title"></h2>
+      <p class="sub" id="notes-sub"></p>
+      <div id="notes-list"></div>
+      <div class="port">
+        <b>UI Toolkit'e taşıma.</b> Telefonun içindeki her şey yalnız flex, margin, border, radius, düz renk ve transition kullanıyor; grid, gap, gradient, gölge ve sözde-eleman yok. Sınıf adları (<code>.pw-route__n</code>, <code>.pw-btn--soft</code>) USS'e aynen geçer, her <code>div</code> bir <code>VisualElement</code>, her <code>button</code> bir <code>Button</code> olur. İkonlar SVG; Unity'de sprite ya da Vector Graphics olarak içeri alınır. Nabız ve basılı tutma gibi sürekli animasyonlar C# tarafında sınıf değiştirerek sürülür.
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+const I={
+  box:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>`,
+  truck:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h5l4 3v3h-9z"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg>`,
+  tag:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>`,
+  lock:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>`,
+  home:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg>`,
+  route:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-10 5 8 4-10 4 6"/></svg>`,
+  up:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V4M6 10l6-6 6 6M4 21h16"/></svg>`,
+  gift:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-5 0-5-6 0-3 5-3 5 3 0 3z"/></svg>`,
+  seal:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg>`,
+  key:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4"/></svg>`,
+  check:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>`,
+  sun:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>`,
+  moon:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M20 14A8 8 0 1110 4a6 6 0 0010 10z"/></svg>`,
+  coin:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9c-1-2-6-2-6 1s6 1 6 4-5 3-6 1M12 6v12"/></svg>`,
+  star:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.6 5.6 21.5l1.7-7.2L2 9.6 9 9z"/></svg>`,
+  flask:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-6 11h16L14 9V3"/></svg>`,
+  user:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 16-5 16 0"/></svg>`,
+  queue:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="5" height="6" rx="1"/></svg>`,
+  inbox:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8 9l4 4 4-4M3 14v5h18v-5"/></svg>`,
+  split:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7M12 14L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>`,
+  hand:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M9 12V4.5a2 2 0 014 0V10l5.2 1a2 2 0 011.6 2.2l-.8 5.8a3.4 3.4 0 01-3.4 3h-4.2a4 4 0 01-3.3-1.7l-3.6-5.2a1.7 1.7 0 012.4-2.3L9 14.4" fill="var(--ink2)" stroke="var(--black)" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  crowd:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-6 12-6 12 0M14 19c1-4 8-4 8 0"/></svg>`
+};
+I.bolt=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>`;
+I.fast=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l7 6-7 6M13 6l7 6-7 6"/></svg>`;
+I.play=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>`;
+I.map=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>`;
+const fmt=n=>{n=Math.max(0,n);if(n<10000)return"$"+Math.round(n).toLocaleString("en-US");const u=n<1e6?[1e3,"K"]:n<1e9?[1e6,"M"]:[1e9,"B"];const v=n/u[0];return"$"+(v>=100?v.toFixed(0):(v>=10?v.toFixed(1):v.toFixed(2)).replace(/\.?0+$/,""))+u[1]};
+const fmt2=n=>n<100?"$"+n.toFixed(n<10?2:1):fmt(n);
+const RT=[["Merkez",0,8,2,4],["Sahil",1000,20,2,4],["Sanayi",4000,45,3,4],["Kuzey Liman",12000,100,3,4],["Kent Merkezi",40000,240,3,5],["Dağ Hattı",80000,420,4,4],["Hava Kargo",220000,1100,3,5],["Ada Terminali",400000,1800,4,5],["Körfez Ekspres",1200000,5000,4,5],["Gece Pazarı",1200000,4000,3,4,1],["Hastane Nöbeti",2000000,6000,4,4,1]].map((r,i)=>({i,n:r[0],open:r[1],b:r[2],cols:r[3],rows:r[4],night:!!r[5],c:r[5]?"var(--mint)":i%2?"var(--orange)":"var(--blue)"}));
+const DAY=RT.filter(r=>!r.night).length;
+const RES=[["HIZ",I.fast,"Tüm rotalar: hız +%10"],["GELİR",I.coin,"Tüm rotalar: gelir +%10"],["MOLA",I.moon,"Çevrimdışı kazanç süresi +2 sa"]];
+const PRE={
+ 1:{cash:160,own:1,lv:0,permits:0,inbox:[["Günlük ödül · 1. gün",200]],day:1,turn:0},
+ 2:{cash:41500,own:5,lv:7,permits:2,inbox:[["Günlük ödül · 2. gün",1200],["Ödül yolu · 3. basamak",2400],["Sevk hedefi · 5,000 paket",900]],day:2,turn:6200000},
+ 3:{cash:10400000,own:9,lv:16,permits:3,inbox:[],day:5,turn:55000000}};
+const CW=[.35,.19,1,.082,.14,.46,.28,.13,1.2];
+const STG=["KABUL","AYIRMA","YÜKLEME"];
+const UP=[["HIZ",I.fast,"Daha hızlı kabul",v=>v.tK.toFixed(2)+" sn"],["ANINDA",I.bolt,"Anında kabul şansı",v=>"%"+(v.pK*100).toFixed(1)],["GELİR",I.coin,"Kabul geliri",v=>fmt2(v.iK)+" / paket"],
+ ["BANT",I.fast,"Daha hızlı bant",v=>v.tB.toFixed(2)+" sn"],["TARAMA",I.split,"Daha hızlı tarama",v=>v.tS.toFixed(2)+" sn"],["GELİR",I.coin,"Ayırma geliri",v=>fmt2(v.iA)+" / paket"],
+ ["HIZ",I.fast,"Daha hızlı yükleme",v=>v.tY.toFixed(2)+" sn"],["ANINDA",I.bolt,"Anında yükleme şansı",v=>"%"+(v.pY*100).toFixed(1)],["GELİR",I.coin,"Yükleme geliri",v=>fmt2(v.iY)+" / paket"]];
+let lastKey="";
+const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+let S,stage=1,tab="depo",over=null,eventOn=false,prestiged=false,crate=null,scans=5,dtab=0,guide=2,lastCards=[],held=false,la=0,msel=null,goldMsg=null,bought=null,boughtT=0;
+function load(n){stage=n;const p=PRE[n];S={cash:p.cash,own:p.own,cur:0,permits:p.permits,up:0,inbox:p.inbox.map(x=>[...x]),day:p.day,turn:p.turn,hub:0,mult:1,mgr:n===1?[-1,-1,-1]:n===2?[1,-1,-1]:[5,7,-1],res:n===1?[0,0,0]:n===2?[1,0,0]:[2,2,1],resRun:null,clock:0,contract:n===1?null:{r:n===2?2:6,need:6,done:2,acc:0},
+  routes:RT.map((r,i)=>({...r,owned:!r.night&&i<p.own,lv:Array.from({length:9},(_,j)=>p.lv&&!r.night?Math.max(0,p.lv-i+[2,0,1,1,0,2,0,1,0][j]):0)}))};
+  S.dc={opts:null,pick:null,ref:false};S.x2=0;S.adScan=false;S.alb=n===1?{c:0,f:0,e:0,d:0,g:0}:n===2?{c:140,f:0,e:35,d:60,g:2}:{c:900,f:420,e:700,d:1300,g:12};S.albLv=n===3?{c:2,f:1,e:2,d:2,g:1}:{c:0,f:0,e:0,d:0,g:0};S.cur=n===1?0:n===2?1:5;S.goal=50000000;S.pc=0;if(n>1){const m=income();S.inbox.forEach((x,k)=>x[1]=m*[5,3,2][k])}tab="depo";over=null;eventOn=false;prestiged=false;crate=null;scans=5;guide=n===1?0:2;la=0;msel=null;goldMsg=null;bought=null;{const b0=bestOf(S.routes[S.cur]);dtab=b0?Math.floor(b0.j/3):0}
+  for(const b of [1,2,3])document.getElementById("stage-"+b).setAttribute("aria-pressed",b===n);render()}
+const V=(r,l=r.lv)=>({tK:3.4*.965**l[0],pK:Math.min(.6,.02+.019*l[1]),iK:r.b*1.12**l[2],tB:8*.965**l[3],tS:1.2*.96**l[4],iA:r.b*.5*1.11**l[5],tY:2.4*.96**l[6],pY:Math.min(.6,.02+.019*l[7]),iY:r.b*1.2*1.12**l[8]});
+const perPk=v=>v.iK+v.iA+v.iY;
+const rate=v=>60/(v.tK*(1-v.pK)+v.tB*.1+v.tS+v.tY*(1-v.pY));
+const own=()=>S.routes.filter(r=>r.owned);
+const isNight=()=>S.clock%40>=20;
+const mgrN=()=>(S.own>=2)+(S.own>=4)+(S.own>=6);
+const hasMgr=r=>S.mgr.slice(0,mgrN()).includes(r.i);
+const boost=r=>S.mult*(hasMgr(r)?1.2:1)*1.1**(S.res[0]+S.res[1])*1.05**S.hub*1.01**albN()*(dcOn("r")&&S.dc.pick.r===r.i?1.25:1)*(S.x2>0?2:1);
+const rIncRaw=(r,l)=>{const v=V(r,l);return rate(v)*perPk(v)*boost(r)};
+const rInc=(r,l)=>r.night&&!isNight()?0:rIncRaw(r,l);
+const income=()=>own().reduce((a,r)=>a+rInc(r),0);
+const price=(r,j)=>7.5*r.b*CW[j]*1.25**r.lv[j];
+const resPrice=j=>6000*6**S.res[j]*(1+j*.6);
+const hubPrice=()=>5000*2.2**S.hub;
+const gain=(r,j)=>{const l=[...r.lv];l[j]++;return (rIncRaw(r,l)-rIncRaw(r))*(r.night?.5:1)};
+const ready=r=>r.lv.filter((l,j)=>l<30&&price(r,j)<=S.cash).length;
+const up=x=>x.toLocaleUpperCase("tr");
+
+function top(){const r=S.routes[S.cur],nav=tab==="depo"&&own().length>1;
+  return `<div class="pw-top"><div class="pw-top__l">ŞİRKET<span>${fmt(income())}/dk</span>${S.permits?`<span>${I.key(13)}${S.permits} izin</span>`:""}</div>
+ <div class="pw-top__c"><div class="pw-top__n">${nav?`<button class="pw-arrow" data-a="cur" data-v="-1" aria-label="Önceki rota">‹</button>`:""}${tab==="depo"?up(r.n):({rotalar:"ŞEHİR",gelisim:"GELİŞİM",oduller:"ÖDÜLLER"})[tab]}${nav?`<button class="pw-arrow" data-a="cur" data-v="1" aria-label="Sonraki rota">›</button>`:""}</div><div class="pw-top__k">${tab==="depo"?"ROTA /DK":"ŞİRKET /DK"}</div><div class="pw-rate" id="rate">${fmt(tab==="depo"?rIncRaw(r):income())}</div></div>
+ <div class="pw-top__r"><div class="pw-cash__amt" id="cash">${fmt(S.cash)}</div>${S.mult>1?`<span>gelir ×${S.mult}</span>`:""}${prestiged?`<span style="color:var(--dim)">${isNight()?"gece":"gündüz"} ${20-S.clock%20} sn</span>`:""}${S.up?`<span>${S.up} puan</span>`:""}</div></div>`}
+const PK={c:"SOĞUK",f:"KIRILGAN",e:"EKSPRES",d:"DEV KOLİ",g:"ALTIN"};
+const AT=[50,200,600,1500,4000],AG=[3,10,25,60,150],ALB=["c","f","e","d","g"];
+const mmss=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
+const goldV=()=>Math.max(20,income()/(S.x2>0?2:1)/3)*(dcOn("g")?1.5:1);
+const dcOn=k=>!!S.dc.pick&&S.dc.pick.k===k;
+const dcReady=()=>S.own>=2&&!S.dc.pick;
+function dcSet(b){const day=own().filter(r=>!r.night),r1=day[day.length-1],r2=day[Math.max(0,day.length-2)],ty=["c","f","e","d"].filter(t=>own().some(r=>RTY[r.i].includes(t)))[0]||"c";
+  return b?[{k:"s",ic:I.seal,n:"SÖZLEŞME",big:"×2",u:"ödül"},{k:"t",ic:I.flask,n:"ARAŞTIRMA",big:"×2",u:"hız"},{k:"r",r:r2.i,ic:I.coin,n:up(r2.n),big:"+%25",u:"gelir"}]
+   :[{k:"r",r:r1.i,ic:I.coin,n:up(r1.n),big:"+%25",u:"gelir"},{k:"a",t:ty,ic:I.box,n:PK[ty],big:"×2",u:"albüm"},{k:"g",ic:I.star,n:"ALTIN",big:"+%50",u:"ödül"}]}
+function dcCard(){if(S.own<2)return"";const d=S.dc;if(!d.opts)d.opts=dcSet(0);
+  return `<div class="pw-card"><div class="pw-card__h">${I.sun(18)}Günün kartı<span>${d.pick?"bugün etkin":"birini seç"}</span></div><div class="pw-ups" style="margin-bottom:0">${d.opts.map((c,k)=>`<button class="pw-up ${d.pick?(d.pick===c?"pw-up--on pw-up--best":"pw-up--empty"):"pw-up--on"}" data-a="${d.pick?"noop":"dc"}" data-v="${k}" aria-label="${c.n} ${c.big} ${c.u}"><div class="pw-up__ic">${c.ic(28)}</div><div class="pw-up__n">${c.n}</div><div class="pw-up__g">${c.big}</div><div class="pw-up__u">${c.u} · bugün</div><div class="pw-up__p">${d.pick?(d.pick===c?"ETKİN":"—"):"SEÇ"}</div></button>`).join("")}</div>${d.pick||d.ref?`<button class="pw-btn pw-btn--off" data-a="noop">yarın üç yeni kart</button>`:`<button class="pw-btn pw-btn--soft pw-btn--row" data-a="dcref">${I.play(16)}BAŞKA ÜÇ KART · reklam</button>`}</div>`}
+const albT=t=>(t==="g"?AG:AT)[S.albLv[t]];
+const albN=()=>ALB.reduce((a,t)=>a+S.albLv[t],0);
+const albReady=()=>ALB.filter(t=>S.albLv[t]<5&&S.alb[t]>=albT(t)).length;
+const RTY=["n","nnc","nd","ddn","ne","nf","een","cn","e","fn","ccnf"];
+const pkT=(r,k)=>{const m=RTY[r.i];return m[k%m.length]};
+const pkS=(t,x,y,h,a,bg)=>t==="c"?`<circle cx="${x}" cy="${y}" r="${h}" ${a}/>`:t==="f"?`<path d="M${x} ${y-h}L${x+h} ${y}L${x} ${y+h}L${x-h} ${y}Z" ${a}/>`:t==="e"?`<path d="M${x-h} ${y+h}L${x} ${y-h}L${x+h} ${y+h}Z" ${a}/>`:`<rect x="${x-h}" y="${y-h}" width="${2*h}" height="${2*h}" rx="${t==="d"?0:Math.min(2,h/3)}" ${a}/>`+(t==="d"?`<path d="M${x-h} ${y}H${x+h}M${x} ${y-h}V${y+h}" stroke="${bg}" stroke-width="${h>8?2:1.2}" pointer-events="none"/>`:"");
+function scene(){const r=S.routes[S.cur],LN="var(--ln2)",BG="var(--black)",WH="var(--wire)",AC="var(--mint)",f=dtab,col=(i,d)=>f===i?AC:d;
+  const ch=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${BG}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const of=r.cols*r.rows,w=r.cols*22+(r.cols-1)*5+14,x=173-w/2,bh=r.rows*27+8,by=70+bh,n=Math.min(la,of);
+  const sy=by+34,IN=`M62 398 H306 Q322 398 322 382 V368 Q322 352 306 352 H56 Q40 352 40 336 V${sy+56} Q40 ${sy+40} 56 ${sy+40} H157 Q173 ${sy+40} 173 ${sy+38}`,PT=`M173 ${sy} V${by+2}`;
+  const dots=(d,dur,k0,cols)=>RM?"":Array.from({length:k0},(_,k)=>{const t=pkT(r,k);return `<g>${pkS(t,0,0,t==="d"?6.5:4.5,`fill="${cols}"`,BG)}<animateMotion dur="${dur}s" begin="${(-dur/k0*k).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></g>`}).join("");
+  let g=`<g class="pw-trk" id="ta"><rect x="148" y="34" width="50" height="32" rx="10" fill="${BG}" stroke="${col(2,WH)}" stroke-width="1.6"/><rect x="157" y="40" width="32" height="10" rx="3" fill="none" stroke="${col(2,LN)}" stroke-width="1.2"/><path d="M148 56h-5M198 56h5" stroke="${col(2,WH)}" stroke-width="1.6"/><rect x="${x}" y="70" width="${w}" height="${bh}" rx="5" fill="${BG}" stroke="${col(2,WH)}" stroke-width="${f===2?2.4:1.6}"/>`;
+  for(let k=0;k<of;k++){const cx=x+7+(k%r.cols)*27,cy=77+Math.floor(k/r.cols)*27;g+=pkS(pkT(r,k),cx+11,cy+11,11,`class="sa" fill="${k<n?r.c:"none"}" stroke="${k<n?r.c:LN}" stroke-width="1" data-c="${r.c}"`,BG)}
+  g+=`</g><text x="173" y="22" text-anchor="middle" font-size="13" fill="var(--dim)" letter-spacing="1">KAMYON <tspan id="san" fill="var(--ink2)">${n}/${of}</tspan></text><text class="pw-pay" id="sap" x="173" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="var(--mint)"></text>`;
+  const wait=stage===1?13:stage===2?38:55;let grid="";
+  for(let k=0;k<66;k++){const gx=14+(k%22)*14.6,gy=420+Math.floor(k/22)*13,on=k<wait;grid+=`<rect x="${gx}" y="${gy}" width="9" height="9" fill="${on?r.c:"none"}" stroke="${on?"none":"var(--line)"}" stroke-width="1"/>`}
+  const v=V(r);
+  const goldG=(S.gold?`<g data-a="gold" style="cursor:pointer" role="button" aria-label="Altın paket"${RM?' transform="translate(100 352)"':""}>${RM?"":`<animateMotion dur="14s" begin="${((S.gold.t0-performance.now())/1000).toFixed(2)}s" fill="freeze" path="${IN}"/>`}<circle r="22" fill="transparent"/><circle r="13" fill="none" stroke="var(--yellow)" stroke-width="2">${RM?"":`<animate attributeName="r" values="11;17;11" dur="1s" repeatCount="indefinite"/>`}</circle><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.6 5.6 21.5l1.7-7.2L2 9.6 9 9z" transform="translate(-12 -12)" fill="var(--yellow)" stroke="${BG}" stroke-width="1.2"/></g>`:"")+(S.goldW?`<g data-a="goldw" style="cursor:pointer" role="button" aria-label="Bekleyen altın paket" transform="translate(108 ${sy+19})"><circle r="22" fill="transparent"/><circle r="13" fill="none" stroke="var(--yellow)" stroke-width="2">${RM?"":`<animate attributeName="r" values="11;16;11" dur="1.4s" repeatCount="indefinite"/>`}</circle><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.6 5.6 21.5l1.7-7.2L2 9.6 9 9z" transform="translate(-12 -12)" fill="var(--yellow)" stroke="${BG}" stroke-width="1.2"/>${S.goldW>1?`<text x="13" y="-9" font-size="12" font-weight="700" fill="var(--yellow)" stroke="${BG}" stroke-width="3" paint-order="stroke">×${S.goldW}</text>`:""}</g>`:"")+(goldMsg?`<text x="173" y="${by+24}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--yellow)" stroke="${BG}" stroke-width="4" paint-order="stroke">ALTIN PAKET ${goldMsg}</text>`:"");
+  const x2G=S.own>=2?`<g data-a="${S.x2>0?"noop":"adx2"}" style="cursor:pointer" role="button" aria-label="Gelir ×2, 10 dakika, reklam"><rect x="14" y="88" width="82" height="34" rx="3" fill="${BG}" stroke="${S.x2>0?AC:"var(--ln3)"}" stroke-width="1.4"/>${S.x2>0?`<text x="55" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="${AC}">GELİR ×2</text><text id="x2t" x="55" y="116" text-anchor="middle" font-size="10" fill="${AC}">${mmss(S.x2)}</text>`:`<path d="M21 98v14l10-7z" fill="var(--blue)"/><text x="63" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink2)">GELİR ×2</text><text x="63" y="116" text-anchor="middle" font-size="9.5" fill="var(--dim)">10 dk · reklam</text>`}</g>`:"";
+  return `<svg class="pw-scene" viewBox="0 0 346 462" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${r.n} rotası: kabul, bant ve kamyon">
+   ${ch(IN,col(1,LN))}${ch(PT,col(2,LN))}${dots(IN,16,10,r.c)}${dots(PT,2.6,1,r.c)}${g}${goldG}${x2G}
+   <g data-a="mgr" style="cursor:pointer"><circle cx="241" cy="50" r="27" fill="transparent"/><path d="M203 50H226" stroke="var(--ln3)" stroke-width="1"/>${!hasMgr(r)&&S.mgr.slice(0,mgrN()).some(m=>m<0)?`<circle cx="241" cy="50" r="15" fill="none" stroke="${AC}" stroke-width="2">${RM?"":`<animate attributeName="r" values="15;21;15" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>`}</circle><text x="262" y="54" font-size="12" fill="${AC}">BOŞTA</text>`:""}<circle cx="241" cy="50" r="15" fill="${BG}" stroke="${hasMgr(r)?AC:"var(--ln3)"}" stroke-width="1.4" stroke-dasharray="${hasMgr(r)?"0":"3 3"}"/>${hasMgr(r)?`<circle cx="241" cy="46" r="4.5" fill="none" stroke="${AC}" stroke-width="1.5"/><path d="M233 59c0-8 16-8 16 0" fill="none" stroke="${AC}" stroke-width="1.5"/><text x="262" y="54" font-size="12" fill="${AC}">+%20</text>`:`<path d="M235 50h12M241 44v12" stroke="var(--blue)" stroke-width="1.7"/>`}</g>
+   ${S.contract&&S.contract.r===r.i?`<text x="14" y="44" font-size="12" fill="var(--blue)" letter-spacing="1">SÖZLEŞME</text><text x="14" y="62" font-size="15" font-weight="700" fill="var(--ink2)">${S.contract.done}/${S.contract.need}</text><rect x="14" y="70" width="70" height="3" fill="var(--track)"/><rect x="14" y="70" width="${70*S.contract.done/S.contract.need}" height="3" fill="var(--blue)"/>`:""}
+   ${r.night&&!isNight()?`<rect x="92" y="188" width="162" height="26" fill="${BG}" stroke="var(--ln3)" stroke-width="1"/><text x="173" y="205" text-anchor="middle" font-size="12" fill="var(--dim)" letter-spacing="1">GECE BEKLENİYOR</text>`:""}
+   <rect x="128" y="${sy}" width="90" height="38" rx="4" fill="${BG}" stroke="${col(1,WH)}" stroke-width="${f===1?2.4:1.6}"/><text x="173" y="${sy+23}" text-anchor="middle" font-size="12" fill="${col(1,"var(--ink2)")}" letter-spacing="1.5">TARAYICI</text>
+   <rect x="14" y="386" width="48" height="24" rx="3" fill="${BG}" stroke="${col(0,WH)}" stroke-width="${f===0?2.4:1.6}"/><text x="38" y="402" text-anchor="middle" font-size="11" fill="${col(0,"var(--ink2)")}" letter-spacing="1">KABUL</text>
+   <text x="332" y="${sy+10}" text-anchor="end" font-size="12" fill="var(--dim)" letter-spacing="1">PAKET</text><text x="332" y="${sy+28}" text-anchor="end" font-size="16" font-weight="700" fill="var(--ink2)">${rate(v).toFixed(1)}<tspan font-size="12" font-weight="400" fill="var(--dim)"> /dk</tspan></text>
+   <text x="14" y="${sy+10}" font-size="12" fill="var(--dim)" letter-spacing="1">PAKET BAŞI</text><text x="14" y="${sy+28}" font-size="16" font-weight="700" fill="var(--ink2)">${fmt2(perPk(v)*S.mult)}</text>
+   <text x="332" y="414" text-anchor="end" font-size="12" fill="${col(0,"var(--dim)")}" letter-spacing="1">BEKLEYEN ${wait}</text>${grid}</svg>`}
+function upCard(c,bestId,k,hand){
+  const can=c.price===undefined||c.price<=S.cash,st=c.done||!can?"off":"on";
+  return `<button class="pw-up pw-up--${st}${bestId&&bestId===c.id?" pw-up--best":""}" data-k="${k}" ${c.a?`data-a="${c.a}" data-v="${c.v}"`:'data-a="noop"'} aria-label="${c.t}"><div class="pw-up__ic">${c.ic(28)}</div><div class="pw-up__n">${c.n}</div>
+   <div class="pw-pips">${Array.from({length:15},(_,j)=>`<div class="pw-pip${j<c.pip?" is-on":""}"></div>`).join("")}</div>
+   <div class="pw-up__g">${c.big}</div><div class="pw-up__u">${c.unit}</div><div class="pw-up__p">${c.foot}</div>${hand?`<div class="pw-hand">${I.hand(36)}</div>`:""}</button>`}
+function depoCards(){const r=S.routes[S.cur],v=V(r);
+  return [0,1,2].map(k=>{const j=dtab*3+k,max=r.lv[j]>=30,l2=[...r.lv];l2[j]++;const g=gain(r,j),f=UP[j][3];
+    return {id:"u"+j,ic:UP[j][1],n:UP[j][0],pip:Math.ceil(r.lv[j]/2),big:max?"TAVAN":"+"+fmt2(g),unit:"gelir /dk",t:UP[j][2],lv:`${r.lv[j]} / 30`,val:max?f(v):`${f(v)} → ${f(V(r,l2))}`,sub:`${r.n} rotasının geliri +${g<10?"$"+g.toFixed(1):fmt(g)}/dk artar.`,price:max?undefined:price(r,j),gain:g,foot:max?"TAMAM":fmt(price(r,j)),a:max?null:"up",v:j,done:max}})}
+function bestOf(r){let b=null;for(let j=0;j<9;j++){if(r.lv[j]>=30)continue;const p=price(r,j),g=gain(r,j);if(p<=S.cash&&(!b||g/p>b.s))b={s:g/p,j}}return b}
+function coBest(){const c=[],inc=income();
+  for(const r of own()){const b=bestOf(r);if(b)c.push({key:"r"+r.i,ri:r.i,j:b.j,label:up(r.n)+" · "+STG[Math.floor(b.j/3)]+" "+UP[b.j][0],gain:gain(r,b.j),price:price(r,b.j)})}
+  if(!S.resRun)for(const j of [0,1]){const pr=resPrice(j);if(S.res[j]<3&&pr<=S.cash)c.push({key:"g",g:"r"+j,label:"ARAŞTIRMA · "+RES[j][0],gain:inc*.1,price:pr})}
+  if(S.permits&&S.cash>=hubPrice())c.push({key:"g",g:"hub",label:"EK DEPO",gain:inc*.05,price:hubPrice()});
+  if(S.own<DAY&&S.cash>=S.routes[S.own].open)c.push({key:"o",label:"YENİ ROTA · "+up(S.routes[S.own].n),gain:rIncRaw(S.routes[S.own]),price:S.routes[S.own].open});
+  const mg=Math.max(0,...c.map(x=>x.gain)),ok=c.filter(x=>x.gain>0&&x.gain>=mg*.1);if(!ok.length)return null;
+  const pb=x=>x.price/x.gain,b=ok.reduce((a,x)=>pb(x)<pb(a)?x:a);
+  return ok.reduce((a,x)=>pb(x)<=pb(b)*1.1&&x.gain>a.gain?x:a,b)}
+function buyBest(){const r=S.routes[S.cur],b=bestOf(r);if(!b)return false;S.cash-=price(r,b.j);r.lv[b.j]++;bought=[STG[Math.floor(b.j/3)]+" "+UP[b.j][0],performance.now()];clearTimeout(boughtT);boughtT=setTimeout(()=>{if(!over&&!pdown)render()},1700);if(guide===0)guide=1;const nb=bestOf(r);if(nb)dtab=Math.floor(nb.j/3);return true}
+function depo(){const r=S.routes[S.cur],cards=depoCards();lastCards=cards;const b=bestOf(r),bt=b?Math.floor(b.j/3):-1;
+  return scene()+`${guide<2?`<div class="pw-tip">${guide===0?"BİR KART AL · HER KART GELİRİ ARTIRIR":"PARA BİRİKİNCE YENİ ROTA AÇ"}</div>`:""}<div class="pw-seg3">${STG.map((n,k)=>`<button data-a="dtab" data-v="${k}" class="${dtab===k?"is-on":""}">${n}${dtab!==k&&bt===k?' <span style="color:var(--mint)">●</span>':""}</button>`).join("")}</div>
+  <div class="pw-ups">${cards.map((c,k)=>upCard(c,b&&"u"+b.j,k,guide===0&&b&&c.id==="u"+b.j)).join("")}</div>
+  ${guide>1?`<div class="pw-hint">${bought&&performance.now()-bought[1]<1600?`<span style="color:var(--mint)">alındı: ${bought[0]}</span>`:"karta basılı tut: ayrıntı"}</div>`:""}${b&&guide>0?`<button class="pw-btn pw-btn--best pw-buybest" data-a="buybest">EN İYİYİ AL · ${fmt(price(r,b.j))}<small>basılı tut: art arda al</small></button>`:""}`}
+const MP=[[173,180],[280,180],[62,180],[276,72],[173,84],[62,72],[62,388],[284,392],[173,392],[62,285],[276,285]];
+const MR=["","H280","H62","H226V72H276","V84","H120V72H62","V236H112V388H62","V236H226V392H284","V392","V236H112V285H62","V236H226V285H276"].map(d=>"M173 180"+d);
+const LM=["M1 7l7-5 7 5v8H1zM6 15v-5h4v5","M1 6q2-3 4 0t4 0 4 0M1 11q2-3 4 0t4 0 4 0","M1 15V8l4 3V8l4 3V3h4v12z","M8 2v12M4 6h8M2 10c0 6 12 6 12 0","M2 15V6h4v9M8 15V2h5v13M1 15h14","M1 14l5-9 3 5 2-3 4 7z","M8 1v14M8 6l-7 4M8 6l7 4M8 13l-3 2M8 13l3 2","M6 15l1-9h2l1 9zM5 6h6M8 2v2M3 3l2 1M13 3l-2 1","M9 1L3 9h4l-1 6 7-9H9z","M1 7l7-5 7 5zM3 7v8M13 7v8M1 15h14","M6 2h4v4h4v4h-4v4H6v-4H2V6h4z"];
+const litN=r=>r.owned?Math.max(2,Math.min(12,Math.ceil(12*Math.sqrt(r.lv.reduce((a,b)=>a+b,0)/270)))):0;
+const at=(ic,x,y,s,c)=>ic(s).replace("<svg",`<svg x="${x}" y="${y}" style="color:${c}"`);
+function cityMap(sel,cb,nxD,nxN){const night=prestiged&&isNight(),BG="var(--black)",AC="var(--mint)";let rd0="",rd1="",vans="",d="";
+  const pulse=RM?"":`<animate attributeName="opacity" values="1;.15;1" dur="1.2s" repeatCount="indefinite"/>`;
+  for(const r of S.routes){const [cx,cy]=MP[r.i],on=r.owned,nx=r===nxD||r===nxN,can=nx&&S.cash>=r.open,n=litN(r),asleep=r.night&&!night,known=!on&&!!r.built,pk=r.peak||0,isSel=r.i===sel,best=cb&&(cb.key==="r"+r.i||cb.key==="o"&&r===nxD);
+    if(r.i){if(on){rd1+=`<path d="${MR[r.i]}" fill="none" stroke="var(--ln3)" stroke-width="3" stroke-linejoin="round"/>`;if(!RM&&!asleep)vans+=[0,1].map(k=>`<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="${r.c}"><animateMotion dur="7s" begin="${-3.5*k-r.i*.6}s" repeatCount="indefinite" path="${MR[r.i]}"/></rect>`).join("")}
+      else rd0+=`<path d="${MR[r.i]}" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 5"/>`}
+    d+=`<g data-a="msel" data-v="${r.i}" style="cursor:pointer" role="button" aria-label="${r.n}"><rect x="${cx-36}" y="${cy-40}" width="72" height="80" fill="transparent"/>`;
+    if(best||can)d+=`<rect x="${cx-36}" y="${cy-26}" width="72" height="52" rx="6" fill="none" stroke="${AC}" stroke-width="2">${pulse}</rect>`;
+    d+=`<rect x="${cx-32}" y="${cy-22}" width="64" height="44" rx="4" fill="${BG}" stroke="${isSel?"var(--wire)":on?"var(--ln3)":nx?"var(--ln2)":"var(--line)"}" stroke-width="${isSel?2.4:1.2}"${on||known?"":' stroke-dasharray="4 3"'}/>`;
+    if(nx&&!on)d+=(known?"":at(I.lock,cx-9,cy-11,18,can?AC:"var(--dim)"))+`<rect x="${cx-32}" y="${cy+19}" width="${64*Math.min(1,S.cash/r.open)}" height="3" fill="${AC}"/><text x="${cx+32}" y="${cy-28}" text-anchor="end" font-size="10.5" font-weight="700" fill="${can?AC:"var(--dim)"}">${fmt(r.open)}</text>`;
+    if(on||known||!nx)for(let k=0;k<12;k++){const o=(k*5+r.i)%12,l=on&&o<n,gh=!l&&o<pk;d+=`<rect x="${cx-26.5+(k%4)*14}" y="${cy-16.5+Math.floor(k/4)*12}" width="11" height="9" rx="1" fill="${l&&!asleep||gh?r.c:"none"}" stroke="${l||gh?r.c:on||known?"var(--ln2)":"var(--line)"}" stroke-width="1"${gh?' opacity=".3"':l&&night&&!r.night?' opacity=".4"':""}/>`}
+    d+=`<path d="${LM[r.i]}" transform="translate(${cx-32} ${cy-40})" fill="none" stroke="${on||known?r.c:nx?"var(--dim)":"var(--lock)"}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(on)d+=`<text x="${cx}" y="${cy+46}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${asleep?"var(--dim)":AC}">${asleep?"gece":fmt(rInc(r))+"/dk"}</text>`;
+    if(on&&dcOn("r")&&S.dc.pick.r===r.i)d+=`<text x="${cx+32}" y="${cy-28}" text-anchor="end" font-size="10.5" font-weight="700" fill="${AC}">+%25</text>`;
+    d+=`<text x="${cx}" y="${cy+35}" text-anchor="middle" font-size="9.5" letter-spacing=".3" fill="${on?"var(--ink2)":nx||known?"var(--dim)":"var(--lock)"}">${up(r.n)}</text></g>`}
+  return `<svg class="pw-map" viewBox="0 0 346 452" role="img" aria-label="Şehir haritası: ${S.own} bölge açık">
+   <path d="M324 0C316 120 320 250 316 318C300 338 250 332 234 352C224 380 228 420 226 452H346V0Z" fill="var(--track)" stroke="var(--ln2)" stroke-width="1"/>
+   <path d="M330 130q3-4 6 0M328 250q3-4 6 0M250 420q3-4 6 0M318 350q3-4 6 0M300 432q3-4 6 0" fill="none" stroke="var(--ln3)" stroke-width="1.2" stroke-linecap="round"/>
+   <ellipse cx="284" cy="390" rx="44" ry="36" fill="${BG}" stroke="var(--ln2)" stroke-width="1"/>
+   ${prestiged?at(night?I.moon:I.sun,8,8,16,"var(--dim)"):""}${rd0}${rd1}${vans}${d}</svg>`}
+function rotalar(){const cb=coBest();const row=r=>{const n=ready(r),c=S.contract&&S.contract.r===r.i,bb=bestOf(r),top=cb&&cb.key==="r"+r.i;return `<div class="pw-route"><div class="pw-route__stripe" style="background:${r.c}"></div><button class="pw-route__m" data-a="watch" data-v="${r.i}"><div class="pw-route__n">${r.n}${[...new Set(RTY[r.i])].filter(t=>t!=="n").map(t=>`<svg width="12" height="12" viewBox="-7 -7 14 14" style="color:${r.c}" role="img" aria-label="${PK[t]}">${pkS(t,0,0,5,'fill="currentColor"',"var(--black)")}</svg>`).join("")}${hasMgr(r)?I.user(14):""}${c?I.seal(14)+`<small>&nbsp;${S.contract.done}/${S.contract.need}</small>`:""}</div><div class="pw-route__v">${fmt(rInc(r))}<small> /dk</small></div><div class="pw-route__s${n?" is-on":""}">${bb?`en iyi +${fmt(gain(r,bb.j))}/dk · ${fmt(price(r,bb.j))}`:"para biriktir"}</div></button>
+   <button class="pw-act${top?" pw-act--best":r.i===S.cur?"":" pw-act--soft"}" style="width:104px" data-a="watch" data-v="${r.i}">${I.truck(18)}<div class="pw-act__p">${top?"EN İYİ ALIM":r.i===S.cur?"İZLENİYOR":"İZLE"}</div></button></div>`};
+  const lock=(r,a)=>{const can=S.cash>=r.open,p=Math.min(1,S.cash/r.open);return `<div class="pw-route pw-route--locked"><div class="pw-goal__ic">${I.lock(18)}</div><div class="pw-goal__m"><div class="pw-route__n">${r.n}</div><div class="pw-route__s is-on">gelir +${fmt(rIncRaw(r))}/dk</div><div class="pw-bar" style="margin:7px 10px 0 0"><div class="pw-bar__f pw-bar__f--mint" style="width:${p*100}%"></div></div></div>
+   <button class="pw-act${can?" pw-act--best":" pw-act--off"}" style="width:104px" data-a="${a}" data-v="${r.i}">${I.lock(16)}<div class="pw-act__p">${fmt(r.open)}</div></button></div>`};
+  const nxD=S.own<DAY?S.routes[S.own]:null,nxN=prestiged?S.routes.find(r=>r.night&&!r.owned)||null:null;
+  if(msel===null)msel=cb&&cb.key[0]==="r"?cb.ri:nxD&&S.cash>=nxD.open?nxD.i:S.cur;
+  const r=S.routes[msel],lit=S.routes.reduce((a,x)=>a+litN(x),0);
+  let h=`<div class="pw-h"><div class="pw-h__t">Şehir</div><div class="pw-h__r" style="font-size:11px;color:var(--dim)">${S.own} / ${DAY} gündüz${prestiged?" · "+S.routes.filter(r=>r.night&&r.owned).length+" / "+(RT.length-DAY)+" gece":""}</div></div>`+cityMap(msel,cb,nxD,nxN);
+  h+=r.owned?row(r):r===nxD?lock(r,"open"):r===nxN?lock(r,"openn"):`<div class="pw-route pw-route--locked"><div class="pw-goal__ic">${r.night?I.moon(18):I.lock(18)}</div><div class="pw-goal__m"><div class="pw-route__n">${r.n}</div><div class="pw-route__s">${r.night&&!prestiged?"ilk prestijle açılır":"önce "+(r.night?nxN:nxD).n}</div></div></div>`;
+  return h}
+function resCards(){return RES.map((x,j)=>{const lv=S.res[j],max=lv>=3,run=S.resRun&&S.resRun.j===j,busy=S.resRun&&!run,pr=resPrice(j);
+  return {id:"r"+j,ic:x[1],n:x[0],pip:lv*5,big:j<2?"+"+fmt(income()*.1):"+2 sa",unit:j<2?"gelir /dk":"çevrimdışı",t:x[2],lv:`${lv} / 3`,val:x[2],sub:run?"Araştırma sürüyor.":busy?"Aynı anda tek araştırma yürür.":"Kalıcıdır, prestijde sıfırlanmaz.",price:max||run||busy?undefined:pr,gain:1,foot:max?"TAMAM":run?S.resRun.left+" sn":fmt(pr),a:max||run||busy?null:"res",v:j,done:max||busy||run}})}
+function gelisim(){const rdy=S.turn>=S.goal,p=Math.min(1,S.turn/S.goal),newMult=S.mult*2;
+  let h=`<div class="pw-h"><div class="pw-h__t">Gelişim</div></div>`;
+  if(rdy)h+=`<button class="pw-prestige" data-a="prestige">${I.star(26)}<span style="margin-left:10px">Prestij hazır</span><b>×${newMult}</b></button>`;
+  else h+=`<div class="pw-card"><div class="pw-card__h">${I.star(18)}Prestij<span>${fmt(S.turn)} / ${fmt(S.goal)}</span></div><div class="pw-bar" style="height:8px;margin-top:10px"><div class="pw-bar__f pw-bar__f--mint" style="width:${p*100}%"></div></div><div class="pw-diag" style="color:var(--dim)">${S.pc?"Gelir yine ikiye katlanır.":"Gelir kalıcı olarak ikiye katlanır; gece rotaları açılır."} Kasa, kartlar ve gündüz rotaları sıfırlanır.</div></div>`;
+  if(prestiged)h+=`<div class="pw-card"><div class="pw-card__h">${I.star(18)}Uzmanlık<span>${S.up} puan</span></div><div class="pw-card__row"><button class="pw-btn${S.up?"":" pw-btn--off"}" data-a="spec">GÜNDÜZ +%15</button><button class="pw-btn${S.up?"":" pw-btn--off"}" data-a="spec">GECE +%15</button></div></div>`;
+  const cards=resCards();lastCards=cards;const cb=coBest(),bg=cb&&cb.key==="g"?cb.g:null;
+  h+=`<div class="pw-h" style="margin-top:6px"><div class="pw-h__t" style="font-size:12px">Araştırma</div><div class="pw-h__r" style="font-size:11px;color:var(--dim)">kalıcı · tüm rotalar</div></div><div class="pw-ups" style="margin-top:0">${cards.map((c,k)=>upCard(c,bg,k,false)).join("")}</div>`;
+  h+=`<div class="pw-card"><div class="pw-card__h">${I.home(18)}Ek depo<span>seviye ${S.hub} · her seviye gelir +%5</span></div><div class="pw-keys"><div class="pw-key${S.permits>=1?" is-on":""}">${I.key(14)}</div><span style="color:var(--dim);font-size:11.5px">1 izin gerekir · ${S.permits} var · izin sözleşmeden gelir</span></div>
+   <button class="pw-btn${S.cash>=hubPrice()&&S.permits?bg==="hub"?" pw-btn--best":"":" pw-btn--off"}" data-a="hub">${bg==="hub"?"EN İYİ · ":""}${fmt(hubPrice())} · +${fmt(income()*.05)}/dk</button></div>`;
+  return h}
+function album(){return `<div class="pw-card"><div class="pw-card__h">${I.box(18)}Albüm<span>gelir +%${albN()} · kalıcı</span></div><div class="pw-alb">${ALB.map(t=>{const lv=S.albLv[t],max=lv>=5,need=max?0:albT(t),n=Math.floor(S.alb[t]),ok=!max&&n>=need;
+  return `<button class="pw-albc${ok?" is-on":""}" data-a="${ok?"alb":"noop"}" data-v="${t}" aria-label="${PK[t]}">${t==="g"?`<svg width="26" height="26" viewBox="0 0 24 24" style="color:var(--yellow)"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.6 5.6 21.5l1.7-7.2L2 9.6 9 9z" fill="currentColor"/></svg>`:`<svg width="26" height="26" viewBox="-12 -12 24 24">${pkS(t,0,0,9,'fill="currentColor"',"var(--black)")}</svg>`}<div class="pw-albc__n">${PK[t]}</div><div class="pw-pips">${[0,1,2,3,4].map(k=>`<div class="pw-pip${k<lv?" is-on":""}"></div>`).join("")}</div><div class="pw-bar" style="align-self:stretch;margin:6px 5px 0"><div class="pw-bar__f pw-bar__f--mint" style="width:${max?100:Math.min(100,n/need*100)}%"></div></div><div class="pw-albc__v">${max?"TAMAM":ok?"AL +%1":n+"/"+need}</div></button>`}).join("")}</div></div>`}
+function oduller(){const total=S.inbox.reduce((a,x)=>a+x[1],0);
+  let h=`<div class="pw-h"><div class="pw-h__t">Ödüller</div></div>`+dcCard();
+  h+=`<div class="pw-card"><div class="pw-card__h">${I.gift(18)}Toplanacaklar<span>${S.inbox.length}</span></div>`+
+   (S.inbox.length?S.inbox.map(x=>`<div class="pw-inbox">${x[2]?I.seal(20):I.coin(20)}${x[0]}<b>+${fmt(x[1])}${x[2]?" · +"+x[2]+" izin":""}</b></div>`).join("")+`<button class="pw-btn" style="margin-top:10px;padding:12px" data-a="collect">HEPSİNİ TOPLA · ${fmt(total)}</button>`
+    :`<div class="pw-empty">${I.check(34)}Hepsi toplandı<span>Sıradaki ödül 3 sa 12 dk sonra</span></div>`)+`</div>`;
+  h+=album();
+  h+=`<div class="pw-card"><div class="pw-card__h">${I.sun(18)}Günlük seri<span>sezon bitimine ${8-S.day} gün</span></div><div class="pw-streak">${[1,2,3,4,5,6,7].map(d=>`<div class="pw-day${d<S.day?" is-done":d===S.day?" is-now":""}">${d<S.day?I.check(16):d}</div>`).join("")}</div></div>`;
+  if(S.own>=4)h+=`<div class="pw-card"><div class="pw-card__h">${I.box(18)}Kayıp Kargo<span>${scans} tarama</span></div><div class="pw-crates">${[0,1,2].map(k=>`<button class="pw-crate${crate===null?(scans?"":" is-miss"):crate===k?" is-hit":" is-miss"}" data-a="crate" data-v="${k}" aria-label="Kutu ${k+1}">${crate===k?"+"+fmt(income()*.5):I.box(28)}</button>`).join("")}</div>${!scans&&crate===null&&!S.adScan?`<button class="pw-btn pw-btn--soft pw-btn--row" data-a="adscan">${I.play(16)}+3 TARAMA · reklam</button>`:""}</div>`;
+  return h}
+function overlay(){if(!over)return"";
+  if(over.t==="up"){const c=over.c;return `<div class="pw-over" data-a="close"><div class="pw-sheet" data-a="noop"><div class="pw-sheet__h">${c.t}<button class="pw-x" data-a="close" aria-label="Kapat">✕</button></div>
+    <div class="pw-inbox" style="margin-top:0">Seviye<b style="color:var(--ink2)">${c.lv}</b></div><div class="pw-inbox">Değişim<b style="color:var(--blue)">${c.val}</b></div><div class="pw-diag" style="color:var(--dim)">${c.sub}</div></div></div>`}
+  if(over.t==="mgr"){const r=S.routes[S.cur],n=mgrN();
+   return `<div class="pw-over" data-a="close"><div class="pw-sheet" data-a="noop"><div class="pw-sheet__h">Yönetici<button class="pw-x" data-a="close" aria-label="Kapat">✕</button></div>
+    <div class="pw-diag" style="margin:0 0 10px;color:var(--dim)">Atandığı rotanın geliri +%20. Her yönetici tek rotada çalışır.</div>
+    ${[0,1,2].map(k=>{const at=S.mgr[k],here=at===r.i,net=.2*rIncRaw(r)/(hasMgr(r)?1.2:1)-(at>=0?.2*rIncRaw(S.routes[at])/1.2:0);return k<n?`<div class="pw-route"><div class="pw-goal__ic" style="color:var(--mint)">${I.user(18)}</div><div class="pw-goal__m"><div class="pw-route__n">Yönetici ${k+1}</div><div class="pw-route__s">${at<0?"boşta":S.routes[at].n+" rotasında"}</div></div><button class="pw-act${here?" pw-act--off":net>0?" pw-act--best":" pw-act--soft"}" style="width:112px" data-a="assign" data-v="${k}"><div class="pw-act__p">${here?"BURADA":"BURAYA ATA"}</div>${here?"":`<div class="pw-act__g">${net>=0?"+":"−"}${fmt(Math.abs(net))}/dk</div>`}</button></div>`
+      :`<div class="pw-route pw-route--locked"><div class="pw-goal__ic">${I.lock(18)}</div><div class="pw-goal__m"><div class="pw-route__n">Yönetici ${k+1}</div><div class="pw-route__s">${[2,4,6][k]}. rotayla gelir</div></div></div>`}).join("")}</div></div>`}
+  if(over.t==="prestige"){const m=S.mult*2;
+   return `<div class="pw-over"><div class="pw-sheet"><div class="pw-sheet__h">Prestij<button class="pw-x" data-a="close" aria-label="Kapat">✕</button></div>
+    <div class="pw-pcols"><div class="pw-pcol"><div class="pw-pcol__t">SIFIRLANIR</div>${[[I.coin,"Kasa "+fmt(S.cash)],[I.box,"Yükseltmeler"],[I.route,"Gündüz rotaları ("+own().filter(r=>!r.night).length+")"],[I.user,"Yönetici atamaları"]].map(x=>`<div class="pw-pitem pw-pitem--lose">${x[0](18)}${x[1]}</div>`).join("")}</div>
+    <div class="pw-pcol"><div class="pw-pcol__t">KALIR</div>${[[I.flask,"Araştırma"],[I.home,"Ek depo"],[I.map,"Şehir · −%75"],[I.box,"Albüm"],[I.up,"Kartlar sv "+Math.min(20,2*(S.pc+1))+"'den"]].concat(S.pc?[[I.moon,"Gece rotaları"]]:[]).map(x=>`<div class="pw-pitem pw-pitem--keep">${x[0](18)}${x[1]}</div>`).join("")}</div></div>
+    <div class="pw-diag" style="color:var(--dim)">Gelir sıfırdan başlar (şimdi ${fmt(income())}/dk). Bölgeler kurulu kalır, yeniden açmak %75 ucuz. Bütün kartlar ${Math.min(20,2*(S.pc+1))}. seviyeden başlar. Sonraki eşik ${fmt(S.goal*4)}.${S.pc?"":" Gece rotaları satın alınabilir olur."}</div>
+    <div class="pw-big">×${S.mult}<span>→</span><b>×${m}</b></div>
+    <button class="pw-hold" id="hold" data-a="noop"><div class="pw-hold__f"></div><div class="pw-hold__t">Onaylamak için basılı tut</div></button></div></div>`}
+  if(over.t==="back"){const v=income()*30/(S.x2>0?2:1);return `<div class="pw-over"><div class="pw-sheet"><div class="pw-sheet__h">Sen yokken<button class="pw-x" data-a="back" data-v="1" aria-label="Topla ve kapat">✕</button></div><div class="pw-diag" style="margin:0;color:var(--dim)">${I.moon(18)}2 saat · çevrimdışı kazanç %25</div><div class="pw-big"><b>+${fmt(v)}</b></div><div class="pw-card__row"><button class="pw-btn" data-a="back" data-v="1">TOPLA</button><button class="pw-btn pw-btn--best pw-btn--row" data-a="back" data-v="2">${I.play(16)}×2 · reklam</button></div></div></div>`}
+  if(over.t==="done")return `<div class="pw-over"><div class="pw-sheet"><div class="pw-big"><b>×${S.mult}</b></div><div class="pw-diag" style="justify-content:center;color:var(--blue)">${I.star(20)}+1 uzmanlık puanı</div><div class="pw-diag" style="justify-content:center;color:var(--mint)">${I.up(20)}Kartlar ${Math.min(20,2*S.pc)}. seviyeden başlıyor</div><button class="pw-btn" style="margin-top:14px;padding:12px" data-a="tab" data-v="gelisim">PUANI HARCA</button></div></div>`;
+  return""}
+function goal(){let t,s,to=null,buy=0,cb=null;const nx=S.own<DAY?S.routes[S.own]:null,pr=S.turn>=S.goal,bar=nx&&!pr?Math.min(1,S.cash/nx.open):null;
+  if(pr){t="PRESTİJ HAZIR";s="gelir ×"+S.mult*2;to="gelisim"}
+  else if(nx&&S.cash>=nx.open){t="YENİ ROTA: "+up(nx.n);buy=1}
+  else if(guide>1&&S.mgr.slice(0,mgrN()).some(m=>m<0)&&!over){t="BOŞTA YÖNETİCİ";s="gelir +%20 ›";to="mgr"}
+  else if((cb=coBest())&&cb.key!=="o"&&guide>1&&!(nx&&cb.price/cb.gain>=Math.max(0,nx.open-S.cash)/Math.max(1,income()))&&!(cb.ri===S.cur&&tab==="depo")){t="EN İYİ: "+cb.label;if(cb.key==="g"&&tab==="gelisim")s="bu ekranda ↑";else{s="+"+fmt(cb.gain)+"/dk · "+fmt(cb.price)+" ›";to="best"}}
+  else if(nx){t="YENİ ROTA: "+up(nx.n);s=fmt(S.cash)+" / "+fmt(nx.open);to="rotalar"}
+  else if(S.inbox.length){t="ÖDÜL HAZIR";s=S.inbox.length+" ödül";to="oduller"}
+  else{t="TÜM ROTALAR AÇIK";s="kartları yükselt"}
+  if(to===tab)to=null;
+  return `<button class="pw-goal${buy?" pw-goal--buy":""}" ${buy?'data-a="open"':to==="best"?'data-a="gobest"':to==="mgr"?'data-a="freemgr"':to?`data-a="tab" data-v="${to}"`:'data-a="noop"'}><div class="pw-goal__r"><b>▸</b>${t}<span>${buy?"AÇ · "+fmt(nx.open):s}</span></div>${guide===1&&(to||buy)?`<div class="pw-hand pw-hand--goal">${I.hand(36)}</div>`:""}${bar!==null?`<div class="pw-bar"><div class="pw-bar__f pw-bar__f--mint" style="width:${bar*100}%"></div></div>`:""}</button>`}
+function tabs(){const other=own().some(r=>r.i!==S.cur&&ready(r)>0)||(S.own<DAY&&S.cash>=S.routes[S.own].open),cb=coBest();
+  const defs=[["depo",I.home,true,0],["rotalar",I.map,true,other?1:0],["gelisim",I.up,stage>1||S.own>1,(S.turn>=S.goal?1:0)+(S.up?1:0)+(cb&&cb.key==="g"?1:0)],["oduller",I.gift,true,S.inbox.length+albReady()+(dcReady()?1:0)]];
+  return `<div class="pw-tabs">${defs.map(([id,ic,on,n])=>on?`<button class="pw-tab${tab===id?" is-on":""}" data-a="tab" data-v="${id}" aria-label="${id}">${ic(26)}${n&&tab!==id?`<div class="pw-badge"></div>`:""}</button>`:`<div class="pw-tab pw-tab--locked">${I.lock(26)}</div>`).join("")}</div>`}
+function render(){const ob=document.querySelector("#pw .pw-body"),keep=ob&&ob.dataset.tab===tab?ob.scrollTop:0;const body={depo,rotalar,gelisim,oduller}[tab]();
+  lastGoal=eventOn?"":goal();
+  document.getElementById("pw").innerHTML=top()+`<div class="pw-body" data-tab="${tab}">${body}</div><div class="pw-slot">${eventOn?`<div class="pw-event"><div class="pw-event__h">${I.box(16)}&nbsp;ACİL SİPARİŞ<span>18 sn</span></div><div class="pw-bar"><div class="pw-bar__f pw-bar__f--yellow" style="width:70%"></div></div><div class="pw-event__opts"><button data-a="event" data-v="${income()*.5}">+${fmt(income()*.5)}<small>kesin</small></button><button data-a="event" data-v="${Math.random()<.5?income():0}">+${fmt(income())}<small>%50 şans</small></button></div></div>`:""}${lastGoal}</div>`+tabs()+overlay();
+  if(keep)document.querySelector("#pw .pw-body").scrollTop=keep;
+  notes();const hold=document.getElementById("hold");
+  if(hold){let t;const stop=()=>{clearTimeout(t);hold.classList.remove("is-holding")};
+   hold.onpointerdown=()=>{hold.classList.add("is-holding");t=setTimeout(()=>{S.routes.forEach(r=>{if(r.owned){r.peak=Math.max(r.peak||0,litN(r));if(!r.night){r.built=1;r.open=RT[r.i].open*.25}}});S.mult*=2;S.pc++;S.goal*=4;S.cash=160;S.routes.forEach(r=>{r.lv=r.lv.map(()=>Math.min(20,2*S.pc));if(!r.night)r.owned=r.i===0});S.own=1;S.mgr=[-1,-1,-1];S.contract=null;S.turn=0;S.up++;S.cur=0;dtab=0;prestiged=true;over={t:"done"};render()},1200)};
+   hold.onpointerup=stop;hold.onpointerleave=stop;hold.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")hold.onpointerdown()};hold.onkeyup=stop}}
+function openNext(){const r=S.routes[S.own];if(S.cash>=r.open){S.cash-=r.open;r.owned=true;S.cur=S.own;S.own++;la=0;tab="depo";dtab=0;guide=2;if(!S.contract)S.contract={r:S.cur,need:6,done:0,acc:0}}}
+function bump(){const r=document.getElementById("rate");if(!r)return;r.classList.add("pw-rate--bump");setTimeout(()=>r.classList.remove("pw-rate--bump"),260)}
+const pwEl=document.getElementById("pw");let holdT=0;
+let repT=0,lastGoal="",pdown=false;const stopRep=()=>{clearTimeout(holdT);clearInterval(repT)};
+for(const ev of ["pointerup","pointercancel"])window.addEventListener(ev,()=>{pdown=false});
+pwEl.addEventListener("pointerdown",e=>{pdown=true;held=false;stopRep();const cd=e.target.closest(".pw-up[data-k]");if(cd){const c=lastCards[+cd.dataset.k];if(c)holdT=setTimeout(()=>{held=true;over={t:"up",c};render()},480);return}
+  if(!e.target.closest('[data-a="buybest"]'))return;holdT=setTimeout(()=>{held=true;repT=setInterval(()=>{if(buyBest()){render();bump()}else stopRep()},150)},380)});
+for(const ev of ["pointerup","pointerleave","pointercancel"])pwEl.addEventListener(ev,stopRep);
+pwEl.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,v=el.dataset.v;
+  if(held){held=false;return}
+  if(a==="noop"){e.stopPropagation();return}
+  if(a==="close")over=null;
+  else if(a==="tab"){tab=v;over=null;msel=null;if(guide===1&&v==="rotalar")guide=2}
+  else if(a==="dtab")dtab=+v;
+  else if(a==="info")over={t:"up",c:lastCards[+el.dataset.k]};
+  else if(a==="buybest")buyBest();
+  else if(a==="gobest"){const cb=coBest();if(cb){if(cb.key==="g")tab="gelisim";else if(cb.ri!==undefined){S.cur=cb.ri;la=0;tab="depo";dtab=Math.floor(cb.j/3)}}}
+  else if(a==="cur"){const o=own(),k=o.findIndex(r=>r.i===S.cur);S.cur=o[(k+ +v+o.length)%o.length].i;la=0}
+  else if(a==="mgr")over={t:"mgr"};
+  else if(a==="assign"){S.mgr[+v]=S.cur;over=null}
+  else if(a==="res"){const j=+v,pr=resPrice(j);if(!S.resRun&&S.cash>=pr&&S.res[j]<3){S.cash-=pr;S.resRun={j,left:(dcOn("t")?6:12)*(S.res[j]+1)}}}
+  else if(a==="openn"){const r=S.routes[+v];if(S.cash>=r.open){S.cash-=r.open;r.owned=true;S.cur=r.i;la=0;tab="depo"}}
+  else if(a==="msel"){const r=S.routes[+v];if(msel===+v&&r.owned){S.cur=+v;la=0;tab="depo";dtab=0}else if(msel===+v&&!r.night&&S.own<DAY&&r.i===S.own&&S.cash>=r.open)openNext();else msel=+v}
+  else if(a==="gold"){if(S.gold){const g=goldV();S.cash+=g;S.gold=null;S.alb.g++;goldMsg="+"+fmt(g);setTimeout(()=>{goldMsg=null;render()},1500)}}
+  else if(a==="freemgr"){const c=own().filter(r=>!hasMgr(r)&&!(r.night&&!isNight()));if(c.length){S.cur=c.reduce((x,y)=>rIncRaw(y)>rIncRaw(x)?y:x).i;la=0;tab="depo";over={t:"mgr"}}}
+  else if(a==="adx2"){if(S.x2<=0)S.x2=600}
+  else if(a==="adscan"){if(!S.adScan){S.adScan=true;scans+=3}}
+  else if(a==="back"){const g=income()*30/(S.x2>0?2:1)*(+v);S.cash+=g;S.turn+=g;over=null}
+  else if(a==="dc"){if(!S.dc.pick)S.dc.pick=S.dc.opts[+v]}
+  else if(a==="dcref"){if(!S.dc.pick&&!S.dc.ref){S.dc.ref=true;S.dc.opts=dcSet(1)}}
+  else if(a==="alb"){if(S.albLv[v]<5&&S.alb[v]>=albT(v))S.albLv[v]++}
+  else if(a==="goldw"){if(S.goldW){const g=goldV()*S.goldW;S.cash+=g;S.alb.g+=S.goldW;S.goldW=0;goldMsg="+"+fmt(g);setTimeout(()=>{goldMsg=null;render()},1500)}}
+  else if(a==="watch"){S.cur=+v;la=0;tab="depo";const b=bestOf(S.routes[S.cur]);dtab=b?Math.floor(b.j/3):0}
+  else if(a==="gomgr"){S.cur=+v;la=0;tab="depo";over={t:"mgr"}}
+  else if(a==="up"){const r=S.routes[S.cur],j=+v,p=price(r,j);if(p<=S.cash&&r.lv[j]<30){S.cash-=p;r.lv[j]++;if(guide===0)guide=1}}
+  else if(a==="open")openNext();
+  else if(a==="prestige")over={t:"prestige"};
+  else if(a==="collect"){S.cash+=S.inbox.reduce((x,y)=>x+y[1],0);S.permits+=S.inbox.reduce((x,y)=>x+(y[2]||0),0);S.inbox=[]}
+  else if(a==="hub"){if(S.cash>=hubPrice()&&S.permits){S.cash-=hubPrice();S.permits--;S.hub++}}
+  else if(a==="spec"){if(S.up){S.up--;S.mult=Math.round(S.mult*1.15*100)/100}}
+  else if(a==="crate"){if(scans&&crate===null){scans--;crate=+v;S.cash+=income()*.5;setTimeout(()=>{crate=null;render()},1100)}}
+  else if(a==="event"){S.cash+=+v;eventOn=false}
+  render();bump()});
+for(const n of [1,2,3])document.getElementById("stage-"+n).addEventListener("click",()=>load(n));
+const SK=["sinyal","gunduz","plan","seker"];
+function skin(n){pwEl.dataset.skin=n;for(const x of SK)document.getElementById("skin-"+x).setAttribute("aria-pressed",x===n)}
+for(const x of SK)document.getElementById("skin-"+x).addEventListener("click",()=>skin(x));
+document.getElementById("demo-event").addEventListener("click",()=>{eventOn=true;tab="depo";over=null;render()});
+document.getElementById("demo-back").addEventListener("click",()=>{over={t:"back"};render()});
+document.getElementById("demo-reset").addEventListener("click",()=>load(stage));
+function contractStep(){const c=S.contract;if(!c)return;c.done++;if(c.done>=c.need){const r=S.routes[c.r];S.inbox.push(["Sözleşme · "+r.n,rIncRaw(r)*(dcOn("s")?4:2),1]);const o=own().filter(x=>!x.night),k=o.findIndex(x=>x.i===c.r);S.contract={r:o[(k+1)%o.length].i,need:6,done:0,acc:0}}lastKey=""}
+const tickA=()=>{if(tab!=="depo")return;const r=S.routes[S.cur],of=r.cols*r.rows;if(r.night&&!isNight())return;la=la>=of+2?0:la+1;const n=Math.min(la,of);
+  document.querySelectorAll(".sa").forEach((el,k)=>{const c=el.dataset.c;el.setAttribute("fill",k<n?c:"none");el.setAttribute("stroke",k<n?c:"var(--ln2)")});
+  const t=document.getElementById("san");if(t)t.textContent=n+"/"+of;
+  const g=document.getElementById("ta"),p=document.getElementById("sap");if(!g||!p)return;
+  if(la===of+1){if(S.contract&&S.contract.r===r.i)contractStep();g.classList.add("is-out");p.textContent="+"+fmt(of*perPk(V(r))*S.mult);p.classList.add("is-on")}
+  else if(la===0){g.classList.remove("is-out");p.classList.remove("is-on")}};
+const tickB=()=>{const inc=income()/60;S.cash+=inc;S.turn+=inc;S.clock++;
+  if(S.x2>0){S.x2--;const e=document.getElementById("x2t");if(e)e.textContent=mmss(S.x2);if(!S.x2)lastKey=""}
+  for(const r of own()){if(r.night&&!isNight())continue;const m=RTY[r.i],pk=rate(V(r))/60;for(const t of m)if(t!=="n")S.alb[t]+=pk/m.length*(dcOn("a")&&S.dc.pick.t===t?2:1)}
+  {const cr=S.routes[S.cur],now=performance.now();S.goldW=S.goldW||0;if(S.gold&&now-S.gold.t0>14000){S.gold=null;S.goldW=Math.min(3,S.goldW+1);lastKey=""}else if(!S.gold&&S.goldW<3&&S.clock%60===6){if(tab==="depo"&&!(cr.night&&!isNight()))S.gold={t0:now};else S.goldW++;lastKey=""}}
+  if(S.resRun&&--S.resRun.left<=0){S.res[S.resRun.j]++;S.resRun=null;lastKey=""}
+  if(S.contract&&S.contract.r!==S.cur){const cr=S.routes[S.contract.r];S.contract.acc+=rate(V(cr))/(cr.cols*cr.rows)/60;if(S.contract.acc>=1){S.contract.acc=0;contractStep()}}
+  const r=S.routes[S.cur],cb=coBest(),key=[r.lv.map((l,j)=>price(r,j)<=S.cash?1:0).join(""),S.own<DAY&&S.cash>=S.routes[S.own].open,S.turn>=S.goal,prestiged&&S.clock%20===0?S.clock:"",S.resRun?S.resRun.left:"",S.inbox.length,albReady(),cb?cb.label:"-",S.permits&&S.cash>=hubPrice(),[0,1,2].map(j=>resPrice(j)<=S.cash?1:0).join(""),own().map(x=>{const b=bestOf(x);return b?b.j:"-"}).join("")].join("|");
+  if(key!==lastKey&&!pdown&&!document.querySelector(".pw-hold.is-holding")&&!over){lastKey=key;render()}
+  else{const c=document.getElementById("cash");if(c)c.textContent=fmt(S.cash);const sl=document.querySelector("#pw .pw-slot");if(sl&&!eventOn&&!pdown){const g=goal();if(g!==lastGoal){lastGoal=g;sl.innerHTML=g}}}};
+const NOTES={
+ depo:["Rota sahnesi","Traffic Flow'un yapısı: her rota kendi sahnesi, üç aşama, aşama başına üç kart. Ortak depo darboğazı yok.",[
+  ["Her kart gelir artırır","Dokuz yükseltmenin hiçbiri \"+0\" vermez; kartın üstündeki sayı o alımın rotaya kazandıracağı dakikalık gelirdir. <i>Bulgu:</i> eski yapıda dört oyuncudan dördü etkisiz alıma para harcadı."],
+  ["Bir seferde tek rota","Sahne yalnız izlenen rotayı gösterir: kabul, bant ve tarayıcı, kamyon. Üstteki oklarla ya da rota listesinden başka rotaya geçilir."],
+  ["Seçili aşama sahnede yanar","KABUL, AYIRMA, YÜKLEME sekmesine dokununca sahnedeki karşılığı vurgulanır; sekme adının neyi kastettiği görünür."],
+  ["En iyi alım işaretli","Parası yeten kartlar arasında parayı en hızlı geri kazandıran dolu renkle gösterilir; başka sekmedeyse sekmede nokta çıkar."],
+  ["EN İYİYİ AL düğmesi","Kartların altındaki tek düğme o rotanın en hızlı geri kazandıran kartını alır; basılı tutunca art arda alır ve en iyi kart değiştikçe onu izler; hangi kartı aldığı düğmenin üstünde kısa süre yazar. <i>Bulgu:</i> kasa $697K iken $180'lik karta 11 kez basıldı, en iyi kart parmağın altından kaydı."],
+  ["Şirket geneli en iyi alım","Alt şerit bütün rotalar, araştırma ve ek depo arasında en hızlı geri kazandıranı gösterir ve oraya götürür (›). En büyük getirili adayın onda birinden az getiren alım önerilmez; geri ödemeler %10 içindeyse büyük getirili seçilir. Gelişim'deki en iyi alım kalın çerçeveyle işaretlenir. <i>Bulgu:</i> şirket $1,1M/dk iken şerit 12 dakika +$46/dk'lık kartı önerdi."],
+  ["Şerit rotayı saklamaz","Rota birikim çubuğu şeridin altında hep durur, para yetince şerit AÇ olur. Ödüller hediye ikonundaki noktayla bildirilir, şeridi işgal etmez. <i>Bulgu:</i> kasada rota parası varken şerit ÖDÜL HAZIR yazıyordu."],
+  ["Ayrıntı basılı tutunca","Kartta ikon, seviye, tek sayı ve fiyat var. Süre, şans ve paket geliri değerleri önce → sonra olarak karta basılı tutunca açılır. Köşedeki i düğmesi 23 piksellik hedefi yüzünden kaldırıldı."],
+  ["Biriktirmeyi de önerir","Yeni rota birikmeden önce kendini ödemeyecek bir alım şeritte önerilmez; şerit rota birikimini gösterir. <i>Simülasyon:</i> şeridi harfiyen izleyen oyuncu ilk rotayı 50. dakikada açıyordu."],
+  ["Yönetici sahnedeki yuvada","Kamyonun yanındaki halkaya dokun, yöneticiyi bu rotaya ata: gelir +%20. İki rampa arasında seçim yerine hangi rotaya koyacağın kararı."],
+  ["Sözleşme rotanın köşesinde","Sözleşmeli rotada sahnenin sol üstünde sayaç var; kamyon kalktıkça dolar, ödülü Ödüller'e düşer ve izin verir."],
+  ["Paket türü rotanın kimliği","Bantta ve kamyonda dört özel tür ayrı şekille görünür: soğuk (daire), kırılgan (eşkenar), ekspres (üçgen), dev koli (şeritli kare). Hangi rotada hangisinin aktığı sabit; şehir satırında rota adının yanında da durur. Kartları değiştirmez, karar istemez; teslim edilen türler Ödüller'deki albümde sayılır."],
+  ["Altın paket","Yaklaşık yarım dakikada bir bantta yanıp sönen altın paket geçer; dokununca şirketin 20 saniyelik geliri kadar ödül verir (dakikada bir gelir). Dokunulmazsa tarayıcının yanında bekler, en çok üç tane birikir; başka sekmedeyken de birikir. <i>Bulgu:</i> arada bir bakan oyuncu yedi paketin çoğunu kaçırdı. <i>Yorum bulgusu:</i> Traffic Flow oyuncuları yapacak bir şey olmamasından ve ödülün reklama bağlanmasından şikâyetçi; bu ödül reklamsız."],
+  ["Gelir ×2: sahnede tek düğme","İkinci rotadan sonra sahnenin solunda durur; isteğe bağlı reklamla 10 dakika bütün gelir ikiye katlanır, sayaç düğmenin içinde. Kendiliğinden açılan pencere yok. <i>Yorum bulgusu:</i> Traffic Flow'da uzun reklama kısa ödül ve gelmeyen ödül en sık reklam şikâyetiydi; burada ödül anında başlar. Reklamsız paketi alan oyuncuda aynı düğme reklamsız çalışır."],
+  ["Kazanç anı sahnede","Kamyon dolunca kalkar ve taşıdığı yükün tutarı üstünde belirir."]]],
+ rotalar:["Şehir haritası","Rota listesi yerine tek şehir: her rota bir bölge. Kural eklenmedi; aynı bilgiler haritadan okunuyor.",[
+  ["Her rota bir bölge","Merkez depodan on bölgeye yol çıkar. Açık rotanın yolunda araçlar gider; kilitli bölge kesik çizgili boş arsadır."],
+  ["Yükselttikçe bölge aydınlanır","Bölgedeki on iki binadan kaçının yandığı o rotanın toplam kart seviyesine bağlı. Açık bölgenin altında dakikalık geliri yazar; rotaları karşılaştırmak için dokunmak gerekmez. <i>Bulgu:</i> optimizasyoncu beş rotayı görmek için beş kez dokundu."],
+  ["Sıradaki bölge fiyatıyla görünür","Kilit, fiyat ve birikim çubuğu arsanın üstünde; para yetince çerçeve yanıp söner ve bölgeye ikinci dokunuş rotayı açar. <i>Bulgu:</i> yeni oyuncu kutuya dokunup açmayı denedi, yol bulamadı."],
+  ["Dokun: bilgi, tekrar dokun: sahne","Seçilen bölgenin geliri ve en iyi alımı haritanın altındaki tek satırda. Liste dokuz satırdı, şimdi bir satır."],
+  ["En iyi alım haritada","Şirket genelinde en iyi alımın olduğu bölge yanıp söner. Köşedeki nokta ve aydınlık yüzdesi kaldırıldı; playtestte kimse çözemedi."],
+  ["Gece haritası","İlk prestijden sonra gece bölgeleri yalnız gece yanar, gündüz bölgeleri gece soluklaşır."],
+  ["Prestijde şehir kurulu kalır","Kapanan bölgelerin binaları soluk renkte durur ve yeniden açmak %75 ucuzdur; prestij ekranı gelirin sıfırdan başlayacağını yazar. <i>Bulgu:</i> prestijde harita 9/9'dan 1/9'a düştü, gelir $1.41M'den $494'e; ajan ikinci prestiji yapmazdı. <i>Simülasyon:</i> %75 indirimle şeridi izleyen oyuncu eski gelirine 21 dakikada, dikkatsiz oyuncu 25 dakikada dönüyor (indirimsiz 33 ve 36); %90 ile yapılan testte ajan 6,5 dakikada dönmüştü."],
+  ["Yeni rota eskisini etkilemez","Her rota kendi paketini işler; yeni rota açmak başka rotanın gelirini düşürmez. <i>Bulgu:</i> eski yapıda Hava Kargo açılınca Kent Merkezi akışı 28'den 9'a düştü."]]],
+ gelisim:["Gelişim","Bütün şirketi etkileyen kalıcı güçler tek ekranda: prestij, araştırma, ek depo.",[
+  ["Araştırma rota kartlarıyla aynı kalıpta","Üç kart: hız, gelir, çevrimdışı süre. Etkisi tüm rotalara ve kalıcı; aynı anda biri yürür, süresi kartın altında sayar."],
+  ["Ek depo iznin harcandığı yer","İzin sözleşmeden gelir, burada harcanır: her seviye tüm rotalara +%5. Eski yapıda bilgisi bir sekmede, düğmesi başka sekmedeydi."],
+  ["Prestij tekrarlanır","Her prestij geliri ikiye katlar; kasa, kartlar ve gündüz rotaları sıfırlanır, araştırma, ek depo ve gece rotaları kalır. Eşik her turda büyür. Hazır olunca giden ve kalan yan yana, basılı tutarak onay."],
+  ["Her prestij bir öncekinden ileriden başlar","Her prestijde bütün kartlar iki seviye daha yukarıdan başlar (2, 4, 6 ...) ve eşik 5 yerine 4 kat büyür. <i>Simülasyon:</i> eski sayılarla turlar 39, 49, 62 dakika sürüyor ve her turun 22–45 dakikası eski gelire dönmekle geçiyordu; yeni sayılarla turlar 30, 30, 33 dakika, toparlanma 5–14 dakika. İki rota açık başlamak hiçbir şey değiştirmedi, eklenmedi. <i>Bulgu:</i> üç testte de ajan ikinci prestiji yapmadı."],
+  ["Uzmanlık ilk prestijden sonra","Öncesinde hiç görünmez; sonra tek soru sorar: gündüz mü, gece mi."]]],
+ oduller:["Ödüller","Toplanacak her şey tek gelen kutusunda; sözleşme ödülü de buraya düşer.",[
+  ["Tek TOPLA","Günlük, ödül yolu, sevk hedefi ve sözleşme ödülleri aynı listede. Sözleşme satırı izin de verir."],
+  ["Boşken ölü ekran yok","Sıradaki ödüle kalan süre ve sezon sayacı görünür."],
+  ["Günün kartı: üçünden biri, bedelsiz","İkinci rota açılınca belirir. Günde bir kez üç kart çıkar, biri seçilir, etkisi gün boyu sürer; ceza yok, bedel seçilmeyen iki kart. Kartlar farklı şeyleri ödüllendirir (bir rotanın geliri, albüm, altın paket, sözleşme, araştırma) ki her gün aynı kart seçilmesin. Seçilen rota haritada +%25 etiketi taşır. <i>Bulgu:</i> +%50 rota kartı şirket gelirini %26 artırıyor, diğer kartları anlamsız kılıyordu."],
+  ["Bir kez yenileme, isteğe bağlı reklamla","Seçmeden önce BAŞKA ÜÇ KART düğmesi üç farklı kart getirir; günde bir kez. Prototipte reklam oynatılmaz, düğme doğrudan yeniler. <i>Yorum bulgusu:</i> Traffic Flow'da en sık övgü zorunlu reklam olmaması, en sık reklam şikâyeti ödülün gelmemesi; bu yüzden reklam yalnız isteğe bağlı ve ödülü kesin."],
+  ["Kayıp Kargo'da ek tarama","Taramalar bitince kutular söner ve +3 TARAMA · reklam düğmesi çıkar; günde bir kez. <i>Bulgu:</i> 0 taramada kutular parlak kalıyor, dokununca tepki vermiyordu."],
+  ["Dönüş ekranı","Alttaki Dönüş ekranı göster düğmesiyle açılır: çevrimdışı kazanç tek sayı, TOPLA ya da reklamla ×2. Reklamsız ödül %25 verimle hesaplanır, reklam bunu %50'ye çıkarır. <i>Simülasyon:</i> %50 ile bir dönüş sıradaki rota fiyatının 10–34 katını verip ilk dakikada 3 rota açtırıyordu; %25 ile ilk prestij günü değişmiyor (aktif 2. gün, idle 4. gün). Kapatma düğmesi de kazancı verir; reklam izlemeyen bir şey kaybetmez."],
+  ["Albüm paket türlerine anlam verir","Her özel türden ve altın paketten teslim ettikçe sayaç dolar; eşik dolunca kutu yanar, dokununca kalıcı +%1 gelir verir. Tür başına beş basamak, toplam en çok +%25; prestijde sıfırlanmaz. Karar istemez, yalnız toplanır. <i>Bulgu:</i> dört oyuncu da şekilleri gördü, hiçbiri anlam veremedi. Eşikler ve +%1 denge denetiminden geçmedi."],
+  ["Kayıp Kargo açılınca belirir","Kilitliyken gösterilmez; ödülü gelire oranlı."]]]};
+function notes(){const n=NOTES[tab];document.getElementById("notes-title").textContent=n[0]+" ekranında ne değişti";document.getElementById("notes-sub").textContent=n[1];
+  document.getElementById("notes-list").innerHTML=n[2].map(x=>`<div class="note"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}
+
+/* --- oynanabilir test sayfası: hız, kayıt, test düğmeleri --- */
+let SPD=1;const KEY="parcelworks-proto-save";
+const DCI={r:I.coin,a:I.box,g:I.star,s:I.seal,t:I.flask};
+function snap(){const d=S.dc,o=d.opts?d.opts.map(x=>({...x,ic:undefined})):null;
+  return JSON.stringify({S:{...S,gold:null,dc:{...d,opts:o,pick:d.pick?d.opts.indexOf(d.pick):-1}},prestiged,guide,scans,v:1})}
+function save(){try{localStorage.setItem(KEY,snap())}catch(e){}}
+function restore(){let j=null;try{j=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(!j||!j.S||!j.S.routes)return false;
+  S=j.S;if(S.dc.opts)S.dc.opts.forEach(x=>x.ic=DCI[x.k]);S.dc.pick=S.dc.pick>=0&&S.dc.opts?S.dc.opts[S.dc.pick]:null;S.gold=null;
+  prestiged=!!j.prestiged;guide=j.guide;scans=j.scans;lastKey="";return true}
+(function loopA(){try{tickA()}catch(e){}setTimeout(loopA,Math.max(60,600/SPD))})();
+setInterval(()=>{for(let i=0;i<SPD;i++)tickB()},1000);
+setInterval(save,3000);window.addEventListener("pagehide",save);
+document.getElementById("t-reset").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}load(1);save()});
+document.getElementById("t-away").addEventListener("click",()=>{over={t:"back"};tab="depo";render()});
+document.querySelectorAll("#tbar [data-s]").forEach(b=>b.addEventListener("click",()=>{SPD=+b.dataset.s;document.querySelectorAll("#tbar [data-s]").forEach(x=>x.classList.toggle("on",x===b))}));
+const hs=(location.hash||"").slice(1).split("-");
+load(1);skin("plan");if(restore())render();
+})();
+</script>

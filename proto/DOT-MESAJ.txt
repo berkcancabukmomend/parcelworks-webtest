@@ -1,0 +1,43 @@
+Merhaba! Bu yeni bir oyunumuz: Parcel Works. Senin bulut Chrome'unda WebGL olmadığı için bu turda oyunun HTML sürümünü oynuyorsun (WebGL gerektirmez; kurallar, içerik ve denge 20261202a ile aynı):
+  https://berkcancabukmomend.github.io/parcelworks-webtest/proto/
+Chrome'da aç; kurulum ve giriş gerekmez. Oyun dikey bir pencere olarak ortada durur; pencereyi olabildiğince yüksek tut. Alt kısım ekrana sığmazsa oyunun içinde aşağı kaydır.
+
+Ekranın en üstündeki TEST şeridi (oyunun parçası değil, test aracı):
+  SIFIRLA  kaydı siler, oyunu sıfırdan başlatır (teste başlarken bir kez bas)
+  +2 SA    oyunu iki saat kapalı kalmış sayar ve dönüş ekranını açar
+  1x 5x 10x 20x  oyun hızı
+İlerleme tarayıcıda saklanır; sayfayı yenileyince kaldığın yerden devam eder.
+
+Oyun ne: telefon için yapılmış, dikey ekranlı bir idle / tycoon oyunu (kargo temalı). Hepsi fareyle oynanır; klavye yok. Bir yere basılı tutmak gerektiğinde fare düğmesini basılı tut.
+
+Bu turdaki rolün: oyunu ilk kez açan, hiçbir şey bilmeyen bir oyuncu. Sana hiçbir sistem ANLATILMIYOR; bu bilerek böyle. Kimseye sormadan, oyunun sana gösterdiğiyle ilerle. Anlamadığın yerde tahmin et, tahminini ve sonradan doğru çıkıp çıkmadığını yaz. Toplam ~60-90 dk.
+
+Hız: ilk 5 dakikayı 1x oyna; sonra beklemeleri 10x ya da 20x ile geç, yavaş oynamana gerek yok.
+
+A. İlk 5 dakika (1x, en önemli kısım): açılıştan itibaren her ekranda ne gördüğünü, ne anladığını, ne beklediğini kısa kısa yaz.
+  - İlk dokunuşunu neye, neden yaptın? Ne olacağını bekledin, ne oldu?
+  - Para nereden geliyor, neye harcanıyor: ne zaman anladın?
+  - Ekrandaki sahnede (hareket eden şekiller, araç) ne olduğunu kendi cümlenle anlat.
+  - Bir sonraki hedefin her an belli miydi?
+
+B. Baştan sona ilerleme (hızlandırarak): açabildiğin her yeni şeyi aç ve oyunun sonuna kadar git. Her önemli an için CSV satırı: oyun-içi geçen süre (tahmin), hız, ne açıldı / ne oldu, o andaki dakikalık gelir, kasa.
+  - Alt menüdeki her sekmeyi ve içindeki her bölümü en az bir kez kullan. Sonradan beliren yeni bölümleri not et.
+  - Açılan her paneli (alttan çıkan pencereler) en az bir kez aç; kapatmayı dene.
+  - "reklam" yazan her düğmeyi bir kez dene (bu sürümde reklam oynatmaz, ödülü hemen verir). Her biri için: gerçekte 30 sn reklam izler miydin, ödül değer miydi?
+  - Oyun sana büyük bir "sıfırla ve güçlen" kararı sunduğunda: ekran neyi kaybedip neyi koruyacağını anlattı mı, yaptın mı, sonrası beklediğin gibi miydi? Bunu en az İKİ kez yapana kadar oyna; ikincisi ilkinden farklı hissettirdi mi?
+
+C. Ekran ekran anlaşılırlık: her sekme ve her bölüm için tek satır: amacını anladın mı (EVET / KISMEN / HAYIR), kafanı ne karıştırdı. Hiç anlamadığın her kelime, işaret, şekil, renk ve sayıyı ayrı bir listede topla.
+
+D. Geri dönüş ve kayıt:
+  - Bir kez üstteki "+2 SA" düğmesine bas (oyunu iki saat kapalı kalmış sayar): çıkan ekranı anladın mı, ödül büyük mü küçük mü hissettirdi?
+  - Sayfayı yenile (F5): kaldığın yerden devam etti mi?
+
+E. "Burada kapatırdım" anları: her biri için süre, ekran görüntüsü ve tek cümle neden. Sıkıldığın, yapacak bir şey kalmadığını düşündüğün anlar dahil.
+
+Rapor formatı (önceki turlardaki gibi): anlaşılır / kafa karıştıran, hatalar (adım adım, beklenen / gerçek, ekran görüntüsü), denge ve tempo hissi, süreler; yapamadığını "YAPILAMADI" diye nedeniyle yaz. En sonda: eğlence puanı (1-10), oyunu tek cümleyle nasıl tarif edersin, en önemli 5 sorun, en iyi 3 şey, yarın tekrar açar mıydın ve neden.
+
+Öneri yazarken "buraya bir açıklama satırı ekle" deme: bu oyunda metin bilerek az tutuluyor. Sorunu yaz; çözümü ikon, renk, hareket ya da yerleşim olarak düşün.
+
+Rapor etme (bilinen): bu HTML sürümünde gündüz/gece döngüsü kısa tutulmuştur (20 sn); "Sıradaki ödül 3 sa 12 dk" yazısı ve günlük seri sabittir (gerçek saate bağlı değil); kamyon ve paket animasyonu hızlandırınca kesik görünebilir; ses yok; reklamlar ve satın almalar bu sürümde yok; ses kapalı; bildirim ve titreşim yok; köşedeki "Development Build" yazısı; üstteki TEST şeridi; sanal makinedeki FPS/akıcılık (telefonda ölçüyoruz); fareyle oynamak (telefonda parmakla).
+
+Notları ve ekran görüntülerini indirilebilir dosya olarak ver: notlar-pw.md + olcumler-pw.csv + gorseller-pw.zip. Satın alma ya da gerçek para işlemi yapma.
